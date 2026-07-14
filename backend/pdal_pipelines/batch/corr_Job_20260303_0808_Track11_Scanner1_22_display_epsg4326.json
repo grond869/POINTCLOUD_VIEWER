@@ -1,0 +1,23 @@
+[
+  {
+    "type": "readers.las",
+    "filename": "C:/Users/ahmet.kurt/Desktop/POINTCLOUD_VIEWER/data/POINTCLOUD/corr_Job_20260303_0808_Track11_Scanner1_22.laz"
+  },
+  {
+    "type": "filters.reprojection",
+    "in_srs": "EPSG:28992",
+    "out_srs": "EPSG:4326"
+  },
+  {
+    "type": "writers.copc",
+    "filename": "C:/Users/ahmet.kurt/Desktop/POINTCLOUD_VIEWER/data/catalog/pointclouds/display/corr_Job_20260303_0808_Track11_Scanner1_22_DISPLAY_EPSG4326.copc.laz",
+    "a_srs": "EPSG:4326",
+    "scale_x": 1e-08,
+    "scale_y": 1e-08,
+    "scale_z": 0.001,
+    "offset_x": "auto",
+    "offset_y": "auto",
+    "offset_z": 0,
+    "software_id": "POINTCLOUD_VIEWER_DISPLAY"
+  }
+]

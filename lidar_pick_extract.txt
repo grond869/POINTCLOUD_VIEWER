@@ -1,0 +1,205 @@
+==================================================
+FILE: C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js
+MATCH LINE: 42526
+==================================================
+42446:       const date = new Date(utcTime);
+42447:       return date.toISOString().replace("T", " ").slice(0, 19);
+42448:     }
+42449:     return gpsTime.toFixed(6);
+42450:   }
+42451:   /**
+42452:    * Formats a value for display in the tooltip.
+42453:    */
+42454:   _formatAttributeValue(name, value) {
+42455:     const lowerName = name.toLowerCase();
+42456:     if (lowerName === "gpstime") {
+42457:       return this._formatGpsTime(value);
+42458:     }
+42459:     if (lowerName === "intensity") {
+42460:       return `${(value * 100).toFixed(1)}%`;
+42461:     }
+42462:     if (lowerName === "classification") {
+42463:       return this._getClassificationName(value);
+42464:     }
+42465:     if (lowerName.includes("angle")) {
+42466:       return `${value.toFixed(1)}°`;
+42467:     }
+42468:     if (["synthetic", "keypoint", "withheld", "overlap", "edgeofflightline", "scandirectionflag"].includes(lowerName)) {
+42469:       return value === 0 ? "0" : "1";
+42470:     }
+42471:     if (Number.isInteger(value) || ["returnnumber", "numberofreturns", "pointsourceid", "userdata", "scannerchannel"].includes(lowerName)) {
+42472:       return Math.round(value).toString();
+42473:     }
+42474:     if (Math.abs(value) < 0.01 || Math.abs(value) > 1e5) {
+42475:       return value.toExponential(4);
+42476:     }
+42477:     return value.toFixed(2);
+42478:   }
+42479:   /**
+42480:    * Gets the classification name for a code.
+42481:    */
+42482:   _getClassificationName(code) {
+42483:     const classNames2 = {
+42484:       0: "Never Classified",
+42485:       1: "Unassigned",
+42486:       2: "Ground",
+42487:       3: "Low Vegetation",
+42488:       4: "Medium Vegetation",
+42489:       5: "High Vegetation",
+42490:       6: "Building",
+42491:       7: "Low Point",
+42492:       8: "Reserved",
+42493:       9: "Water",
+42494:       10: "Rail",
+42495:       11: "Road Surface",
+42496:       12: "Reserved",
+42497:       13: "Wire - Guard",
+42498:       14: "Wire - Conductor",
+42499:       15: "Transmission Tower",
+42500:       16: "Wire - Connector",
+42501:       17: "Bridge Deck",
+42502:       18: "High Noise"
+42503:     };
+42504:     return classNames2[code] || `Class ${code}`;
+42505:   }
+42506:   /**
+42507:    * Checks if an attribute should be shown based on pickInfoFields config.
+42508:    */
+42509:   _shouldShowAttribute(name) {
+42510:     const fields = this._state.pickInfoFields;
+42511:     if (!fields || fields.length === 0) {
+42512:       return true;
+42513:     }
+42514:     return fields.some((f) => f.toLowerCase() === name.toLowerCase());
+42515:   }
+42516:   /**
+42517:    * Handles point hover events from the point cloud layer.
+42518:    *
+42519:    * @param info - Picked point information or null if no point
+42520:    */
+42521:   _handlePointHover(info2) {
+42522:     var _a;
+42523:     if (!this._tooltip) return;
+42524:     if (info2 && this._state.pickable) {
+42525:       let html = `
+42526:         <div style="margin-bottom: 4px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px;">Point Info</div>
+42527:       `;
+42528:       if (this._shouldShowAttribute("X") || this._shouldShowAttribute("Longitude")) {
+42529:         html += `<div>X: ${info2.longitude.toFixed(6)}</div>`;
+42530:       }
+42531:       if (this._shouldShowAttribute("Y") || this._shouldShowAttribute("Latitude")) {
+42532:         html += `<div>Y: ${info2.latitude.toFixed(6)}</div>`;
+42533:       }
+42534:       if (this._shouldShowAttribute("Z") || this._shouldShowAttribute("Elevation")) {
+42535:         html += `<div>Z: ${info2.elevation.toFixed(2)}</div>`;
+42536:       }
+42537:       if (info2.intensity !== void 0 && this._shouldShowAttribute("Intensity")) {
+42538:         html += `<div>Intensity: ${this._formatAttributeValue("Intensity", info2.intensity)}</div>`;
+42539:       }
+42540:       if (info2.classification !== void 0 && this._shouldShowAttribute("Classification")) {
+42541:         html += `<div>Classification: ${this._getClassificationName(info2.classification)}</div>`;
+42542:       }
+42543:       if (info2.red !== void 0 && this._shouldShowAttribute("Red")) {
+42544:         html += `<div>Red: ${info2.red}</div>`;
+42545:       }
+42546:       if (info2.green !== void 0 && this._shouldShowAttribute("Green")) {
+42547:         html += `<div>Green: ${info2.green}</div>`;
+42548:       }
+42549:       if (info2.blue !== void 0 && this._shouldShowAttribute("Blue")) {
+42550:         html += `<div>Blue: ${info2.blue}</div>`;
+42551:       }
+42552:       if (info2.attributes) {
+42553:         for (const [name, value] of Object.entries(info2.attributes)) {
+42554:           if (this._shouldShowAttribute(name)) {
+42555:             const formattedValue = this._formatAttributeValue(name, value);
+42556:             html += `<div>${name}: ${formattedValue}</div>`;
+42557:           }
+42558:         }
+42559:       }
+42560:       this._tooltip.innerHTML = html;
+42561:       this._tooltip.style.display = "block";
+42562:       const containerRect = (_a = this._mapContainer) == null ? void 0 : _a.getBoundingClientRect();
+42563:       const offsetX = (containerRect == null ? void 0 : containerRect.left) ?? 0;
+42564:       const offsetY = (containerRect == null ? void 0 : containerRect.top) ?? 0;
+42565:       this._tooltip.style.left = `${info2.x + offsetX + 15}px`;
+42566:       this._tooltip.style.top = `${info2.y + offsetY + 15}px`;
+42567:     } else {
+42568:       this._tooltip.style.display = "none";
+42569:     }
+42570:   }
+42571:   /**
+42572:    * Sets which fields to display in the pick point info panel.
+42573:    *
+42574:    * @param fields - Array of attribute names to show, or undefined/empty to show all
+42575:    */
+42576:   setPickInfoFields(fields) {
+42577:     this._state.pickInfoFields = fields;
+42578:     this._emit("statechange");
+42579:   }
+42580:   /**
+42581:    * Gets the current list of fields shown in pick point info.
+42582:    */
+42583:   getPickInfoFields() {
+42584:     return this._state.pickInfoFields;
+42585:   }
+42586:   // ==================== Classification Visibility API ====================
+42587:   /**
+42588:    * Toggles visibility of a specific classification.
+42589:    *
+42590:    * @param code - Classification code to toggle
+42591:    * @param visible - Whether to show the classification
+42592:    */
+42593:   _toggleClassification(code, visible) {
+42594:     var _a;
+42595:     const newHidden = new Set(this._state.hiddenClassifications);
+42596:     if (visible) {
+42597:       newHidden.delete(code);
+42598:     } else {
+42599:       newHidden.add(code);
+42600:     }
+42601:     (_a = this._pointCloudManager) == null ? void 0 : _a.setHiddenClassifications(newHidden);
+42602:     this.setState({ hiddenClassifications: newHidden });
+42603:     this._emit("stylechange");
+42604:   }
+42605:   /**
+42606:    * Shows all classifications.
+42607:    */
+42608:   _showAllClassifications() {
+42609:     var _a;
+42610:     const newHidden = /* @__PURE__ */ new Set();
+42611:     (_a = this._pointCloudManager) == null ? void 0 : _a.setHiddenClassifications(newHidden);
+42612:     this.setState({ hiddenClassifications: newHidden });
+42613:     this._emit("stylechange");
+42614:   }
+42615:   /**
+42616:    * Hides all classifications.
+42617:    */
+42618:   _hideAllClassifications() {
+42619:     var _a;
+42620:     const newHidden = new Set(this._state.availableClassifications);
+42621:     (_a = this._pointCloudManager) == null ? void 0 : _a.setHiddenClassifications(newHidden);
+42622:     this.setState({ hiddenClassifications: newHidden });
+42623:     this._emit("stylechange");
+42624:   }
+42625:   /**
+42626:    * Sets visibility for a specific classification.
+42627:    *
+42628:    * @param code - Classification code
+42629:    * @param visible - Whether to show the classification
+42630:    */
+42631:   setClassificationVisibility(code, visible) {
+42632:     this._toggleClassification(code, visible);
+42633:   }
+42634:   /**
+42635:    * Gets the set of hidden classification codes.
+42636:    *
+42637:    * @returns Array of hidden classification codes
+42638:    */
+42639:   getHiddenClassifications() {
+42640:     return Array.from(this._state.hiddenClassifications);
+42641:   }
+42642:   /**
+42643:    * Gets the set of available classification codes in the loaded data.
+42644:    *
+42645:    * @returns Array of available classification codes
+42646:    */

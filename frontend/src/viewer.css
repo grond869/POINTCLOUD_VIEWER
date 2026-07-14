@@ -1,0 +1,450 @@
+/* ─── Reset & Base ──────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #0d0d0f;
+  --surface:     #141417;
+  --surface-2:   #1a1a1e;
+  --surface-3:   #212126;
+  --border:      rgba(255,255,255,0.07);
+  --border-hover:rgba(255,255,255,0.14);
+
+  --text:        #e2e2e6;
+  --text-muted:  #8a8a94;
+  --text-faint:  #4a4a54;
+
+  --accent:      #4f9cf9;
+  --accent-dim:  rgba(79,156,249,0.15);
+  --accent-hover:#6aaeff;
+
+  --success:     #4ade80;
+  --error:       #f87171;
+  --warning:     #fb923c;
+
+  --radius:      6px;
+  --radius-sm:   4px;
+  --sidebar-w:   240px;
+  --transition:  150ms ease;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Shell ─────────────────────────────────────────────── */
+.viewer-shell {
+  display: flex;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.map-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.map-container {
+  position: absolute;
+  inset: 0;
+}
+
+/* ─── Sidebar ───────────────────────────────────────────── */
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 10;
+}
+
+.panel-closed .sidebar {
+  width: 28px;
+}
+
+.drawer-toggle {
+  position: absolute;
+  left: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  transition: background var(--transition), color var(--transition);
+}
+.drawer-toggle:hover {
+  background: var(--surface-3);
+  color: var(--text);
+}
+
+.sidebar-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
+  padding-bottom: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+/* ─── Header ────────────────────────────────────────────── */
+.sidebar-header {
+  padding: 14px 14px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sidebar-eyebrow {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+/* ─── Sections ──────────────────────────────────────────── */
+.tool-section {
+  padding: 10px 12px;
+}
+
+.section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 7px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.section-header .section-label { margin-bottom: 0; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 12px;
+}
+
+/* ─── Buttons ───────────────────────────────────────────── */
+.btn-group {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  border-radius: var(--radius-sm);
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.btn:hover {
+  background: var(--surface-3);
+  color: var(--text);
+  border-color: var(--border-hover);
+}
+
+.btn-active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-active:hover {
+  background: rgba(79,156,249,0.22);
+  color: var(--accent-hover);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d0d0f;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-faint);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--transition);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.btn-link:hover { color: var(--text-muted); }
+
+.mt-xs { margin-top: 5px; }
+
+/* ─── Badge ─────────────────────────────────────────────── */
+.badge {
+  font-size: 10px;
+  font-weight: 600;
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-radius: 10px;
+  padding: 1px 7px;
+  letter-spacing: 0.02em;
+}
+
+.badge-dim {
+  background: var(--surface-3);
+  color: var(--text-faint);
+}
+
+/* ─── Dataset List ──────────────────────────────────────── */
+.catalog-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.dataset-list {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 200px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface-3) transparent;
+}
+
+.empty-note {
+  font-size: 11px;
+  color: var(--text-faint);
+  padding: 8px 0;
+  text-align: center;
+}
+
+.dataset-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.dataset-item:hover {
+  background: var(--surface-2);
+}
+
+.dataset-item-active {
+  background: var(--accent-dim);
+  border-color: rgba(79,156,249,0.2);
+}
+
+.dataset-checkbox {
+  margin-top: 2px;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.dataset-info {
+  min-width: 0;
+}
+
+.dataset-name {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 168px;
+}
+
+.dataset-meta {
+  font-size: 10px;
+  color: var(--text-faint);
+  margin-top: 1px;
+}
+
+/* ─── Measurement ───────────────────────────────────────── */
+.measure-controls { display: flex; flex-direction: column; }
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+.toggle-label {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.toggle-btn {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-faint);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.toggle-on {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.measure-result {
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 6px 8px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+/* ─── Railway Analysis ──────────────────────────────────── */
+.coming-soon {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+}
+
+.coming-soon-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+
+.coming-soon-tools span {
+  font-size: 10px;
+  color: var(--text-faint);
+  background: var(--surface-3);
+  border-radius: var(--radius-sm);
+  padding: 3px 7px;
+  border: 1px solid var(--border);
+}
+
+.coming-soon-note {
+  font-size: 10px;
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* ─── Status Bar ────────────────────────────────────────── */
+.status-bar {
+  margin: 8px 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--text-faint);
+}
+
+.dot-loaded    { background: var(--success); box-shadow: 0 0 6px var(--success); }
+.dot-loading   { background: var(--accent);  animation: pulse 1.2s ease infinite; }
+.dot-error     { background: var(--error); }
+.dot-map-ready { background: var(--warning); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+.status-text {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-loaded .status-text  { color: var(--success); }
+.status-error  .status-text  { color: var(--error); }
+.status-loading .status-text { color: var(--accent); }
+
+/* Railway Analysis */
+.ra-tool { margin-bottom: 8px; }
+.ra-tool-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:6px; }
+.ra-tool-name { font-size:11px; font-weight:600; color:var(--text-muted); }
+.ra-note { font-size:10px; color:var(--accent); margin-top:4px; }
+
+/* Measure extra */
+.msr-meta { font-size:11px; color:var(--text-muted); }
+.msr-label { color:var(--text-faint); margin-right:2px; }
+.measure-pts-table { margin-top:6px; max-height:110px; overflow-y:auto; display:flex; flex-direction:column; gap:1px; scrollbar-width:thin; scrollbar-color:var(--surface-3) transparent; }
+.mpt-row { display:flex; gap:5px; align-items:center; font-size:10px; padding:2px 0; border-bottom:1px solid var(--border); color:var(--text-muted); }
+.mpt-idx { color:var(--accent); font-weight:600; min-width:22px; }
+.mpt-coord { flex:1; font-variant-numeric:tabular-nums; color:var(--text-faint); font-size:9px; }
+.mpt-z { font-variant-numeric:tabular-nums; white-space:nowrap; }
+
+/* Hide maplibre-gl-lidar default UI — engine still active */
+.maplibregl-ctrl-top-right { display: none !important; }

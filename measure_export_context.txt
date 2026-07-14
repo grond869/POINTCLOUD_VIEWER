@@ -1,0 +1,576 @@
+﻿
+  src\RailwayLidarViewer.tsx:14:
+  src\RailwayLidarViewer.tsx:15:type ViewerStatus = "idle"|"map-ready"|"loadin
+g"|"loaded"|"error";
+  src\RailwayLidarViewer.tsx:16:type BasemapMode  = "dark"|"osm"|"none";
+> src\RailwayLidarViewer.tsx:17:type MeasureType  = "length"|"area"|"volume";
+> src\RailwayLidarViewer.tsx:18:type ActiveMode   = "none"|"measure"|"xsection
+";
+  src\RailwayLidarViewer.tsx:19:interface MP { lon:number; lat:number; z:numbe
+r|null; }
+  src\RailwayLidarViewer.tsx:20:
+> src\RailwayLidarViewer.tsx:21:function calcResult(pts:MP[], type:MeasureType
+):string {
+> src\RailwayLidarViewer.tsx:22:  if (pts.length<2) return `${pts.length} pt —
+ click on point cloud`;
+  src\RailwayLidarViewer.tsx:23:
+> src\RailwayLidarViewer.tsx:24:  if (type==="length") {
+  src\RailwayLidarViewer.tsx:25:    let d2=0,d3=0;
+> src\RailwayLidarViewer.tsx:26:    for (let i=1;i<pts.length;i++){
+  src\RailwayLidarViewer.tsx:27:      const dH=new maplibregl.LngLat(pts[i-1].
+lon,pts[i-1].lat).distanceTo(new maplibregl.LngLat(pts[i].lon,pts[i].lat));
+  src\RailwayLidarViewer.tsx:28:      d2+=dH;
+  src\RailwayLidarViewer.tsx:29:      const dZ=(pts[i].z??0)-(pts[i-1].z??0);
+  src\RailwayLidarViewer.tsx:30:      d3+=Math.sqrt(dH*dH+dZ*dZ);
+  src\RailwayLidarViewer.tsx:31:    }
+  src\RailwayLidarViewer.tsx:32:    return pts.every(p=>p.z!=null)
+> src\RailwayLidarViewer.tsx:33:      ? `3D: ${d3.toFixed(3)} m  |  2D: ${d2.t
+oFixed(3)} m  |  ${pts.length} pts`
+> src\RailwayLidarViewer.tsx:34:      : `2D: ${d2.toFixed(3)} m  |  ${pts.leng
+th} pts  (no Z)`;
+  src\RailwayLidarViewer.tsx:35:  }
+  src\RailwayLidarViewer.tsx:36:
+> src\RailwayLidarViewer.tsx:37:  if (pts.length<3) return `${pts.length} pts 
+— need 3+ for ${type}`;
+  src\RailwayLidarViewer.tsx:38:  if (!pts.every(p=>p.z!=null)) return `Need Z
+ values for 3D ${type}`;
+  src\RailwayLidarViewer.tsx:39:
+  src\RailwayLidarViewer.tsx:40:  // Local meter coordinates.
+> src\RailwayLidarViewer.tsx:41:  const lat0=pts.reduce((s,p)=>s+p.lat,0)/pts.
+length;
+> src\RailwayLidarViewer.tsx:42:  const lon0=pts.reduce((s,p)=>s+p.lon,0)/pts.
+length;
+  src\RailwayLidarViewer.tsx:43:  const R=6378137;
+  src\RailwayLidarViewer.tsx:44:  const cosLat=Math.cos(lat0*Math.PI/180);
+  src\RailwayLidarViewer.tsx:45:
+  src\RailwayLidarViewer.tsx:46:  const p3=pts.map(p=>([
+  src\RailwayLidarViewer.tsx:47:    (p.lon-lon0)*Math.PI/180*R*cosLat,
+  src\RailwayLidarViewer.tsx:57:  ];
+  src\RailwayLidarViewer.tsx:58:  const norm=(a:[number,number,number])=>Math.
+sqrt(a[0]*a[0]+a[1]*a[1]+a[2]*a[2]);
+  src\RailwayLidarViewer.tsx:59:
+> src\RailwayLidarViewer.tsx:60:  // 3D polygon surface area by fan triangulat
+ion.
+> src\RailwayLidarViewer.tsx:61:  let area3d=0;
+> src\RailwayLidarViewer.tsx:62:  for(let i=1;i<p3.length-1;i++){
+> src\RailwayLidarViewer.tsx:63:    area3d += 0.5 * norm(cross(sub(p3[i],p3[0]
+), sub(p3[i+1],p3[0])));
+  src\RailwayLidarViewer.tsx:64:  }
+  src\RailwayLidarViewer.tsx:65:
+> src\RailwayLidarViewer.tsx:66:  if (type==="area") return `3D Area: ${area3d
+.toFixed(2)} m²`;
+  src\RailwayLidarViewer.tsx:67:
+  src\RailwayLidarViewer.tsx:68:  const zVals=p3.map(p=>p[2]);
+  src\RailwayLidarViewer.tsx:69:  const dZ=Math.max(...zVals)-Math.min(...zVal
+s);
+  src\RailwayLidarViewer.tsx:70:
+> src\RailwayLidarViewer.tsx:71:  // Still estimate only. True volume needs ba
+se plane/TIN.
+> src\RailwayLidarViewer.tsx:72:  return `3D Area: ${area3d.toFixed(2)} m²  | 
+ dZ: ${dZ.toFixed(3)} m  |  Est.Vol: ${(area3d*dZ).toFixed(2)} m³`;
+  src\RailwayLidarViewer.tsx:73:}
+  src\RailwayLidarViewer.tsx:74:
+  src\RailwayLidarViewer.tsx:75:function ElevChart({data}:{data:{d:number;z:nu
+mber}[]}) {
+> src\RailwayLidarViewer.tsx:76:  if (!data.length) return null;
+  src\RailwayLidarViewer.tsx:77:  const W=216,H=72,pX=24,pY=8;
+  src\RailwayLidarViewer.tsx:78:  const maxD=Math.max(...data.map(p=>p.d));
+  src\RailwayLidarViewer.tsx:79:  const minZ=Math.min(...data.map(p=>p.z)),max
+Z=Math.max(...data.map(p=>p.z)),dZ=maxZ-minZ||1;
+  src\RailwayLidarViewer.tsx:80:  const sx=(d:number)=>pX+(d/maxD)*(W-pX-4);
+  src\RailwayLidarViewer.tsx:81:  const sy=(z:number)=>H-pY-((z-minZ)/dZ)*(H-2
+*pY);
+  src\RailwayLidarViewer.tsx:82:  const pts=data.map(p=>`${sx(p.d).toFixed(1)}
+,${sy(p.z).toFixed(1)}`).join(" ");
+> src\RailwayLidarViewer.tsx:83:  const area=`${pX},${(H-pY).toFixed(1)} `+pts
++` ${sx(maxD).toFixed(1)},${(H-pY).toFixed(1)}`;
+  src\RailwayLidarViewer.tsx:84:  return (
+  src\RailwayLidarViewer.tsx:85:    <svg viewBox={`0 0 ${W} ${H}`} style={{wid
+th:"100%",background:"var(--surface-2)",borderRadius:"var(--radius-sm)",displa
+y:"block"}}>
+> src\RailwayLidarViewer.tsx:86:      <polygon points={area} fill="rgba(56,189
+,248,0.12)"/>
+  src\RailwayLidarViewer.tsx:87:      <polyline points={pts} fill="none" strok
+e="#38bdf8" strokeWidth="1.5"/>
+  src\RailwayLidarViewer.tsx:88:      <text x="2" y={pY+4} fontSize="7.5" fill
+="var(--text-faint)">{maxZ.toFixed(1)}m</text>
+  src\RailwayLidarViewer.tsx:89:      <text x="2" y={H-pY+1} fontSize="7.5" fi
+ll="var(--text-faint)">{minZ.toFixed(1)}m</text>
+  src\RailwayLidarViewer.tsx:90:      <text x={W/2} y={H-1} fontSize="7.5" fil
+l="var(--text-faint)" textAnchor="middle">{maxD.toFixed(0)}m</text>
+  src\RailwayLidarViewer.tsx:91:    </svg>
+  src\RailwayLidarViewer.tsx:110:  const [basemap,setBasemap]=useState<Basemap
+Mode>("dark");
+  src\RailwayLidarViewer.tsx:111:  const [colorScheme,setColorScheme]=useState
+("rgb");
+  src\RailwayLidarViewer.tsx:112:  const [activeMode,setActiveMode]=useState<A
+ctiveMode>("none");
+> src\RailwayLidarViewer.tsx:113:  const [msrType,setMsrType]=useState<Measure
+Type>("length");
+> src\RailwayLidarViewer.tsx:114:  const [msrPts,setMsrPts]=useState<MP[]>([])
+;
+> src\RailwayLidarViewer.tsx:115:  const [msrResult,setMsrResult]=useState("")
+;
+  src\RailwayLidarViewer.tsx:116:  const [xsPts,setXsPts]=useState<{lon:number
+,lat:number}[]>([]);
+  src\RailwayLidarViewer.tsx:117:  const [xsProfile,setXsProfile]=useState<{d:
+number,z:number}[]>([]);
+  src\RailwayLidarViewer.tsx:118:  const [xsLoading,setXsLoading]=useState(fal
+se);
+  src\RailwayLidarViewer.tsx:119:
+  src\RailwayLidarViewer.tsx:120:  const activeModeRef=useRef<ActiveMode>("non
+e");
+  src\RailwayLidarViewer.tsx:121:  const lidarPickRef=useRef<any>(null);
+> src\RailwayLidarViewer.tsx:122:  const msrTypeRef=useRef<MeasureType>("lengt
+h");
+  src\RailwayLidarViewer.tsx:123:  const selDsRef=useRef("");
+  src\RailwayLidarViewer.tsx:124:  const xsPtsRef=useRef<{lon:number,lat:numbe
+r}[]>([]);
+  src\RailwayLidarViewer.tsx:125:  useEffect(()=>{activeModeRef.current=active
+Mode;},[activeMode]);
+  src\RailwayLidarViewer.tsx:126:  useEffect(()=>{msrTypeRef.current=msrType;}
+,[msrType]);
+  src\RailwayLidarViewer.tsx:127:  useEffect(()=>{selDsRef.current=selDs;},[se
+lDs]);
+  src\RailwayLidarViewer.tsx:148:      const lidar=new LidarControl({title:"Li
+DAR",collapsed:true,pointSize:0.8,colorScheme:"rgb",
+  src\RailwayLidarViewer.tsx:149:        pickable:true,autoZoom:false,pointBud
+get:1_500_000,streamingPointBudget:8_000_000,copcLoadingMode:"dynamic"});
+  src\RailwayLidarViewer.tsx:150:
+> src\RailwayLidarViewer.tsx:151:      // Bridge real maplibre-gl-lidar picked
+ point into our Measure tool.
+  src\RailwayLidarViewer.tsx:152:      // Point Info is generated from _handle
+PointHover(info2), where info2 has real LiDAR lon/lat/elevation.
+  src\RailwayLidarViewer.tsx:153:      const originalLidarHover=(lidar as any)
+._handlePointHover?.bind(lidar);
+  src\RailwayLidarViewer.tsx:154:      if(originalLidarHover){
+  src\RailwayLidarViewer.tsx:155:        (lidar as any)._handlePointHover=(inf
+o2:any)=>{
+  src\RailwayLidarViewer.tsx:156:          if(!info2){
+  src\RailwayLidarViewer.tsx:179:      lidar.on("loaderror",()=>{setStatus("er
+ror");setMsg("Load failed.");});
+  src\RailwayLidarViewer.tsx:180:      map.addControl(lidar,"top-right");
+  src\RailwayLidarViewer.tsx:181:
+> src\RailwayLidarViewer.tsx:182:      // Measurement overlay must be added af
+ter LiDAR so it renders above point cloud.
+  src\RailwayLidarViewer.tsx:183:      const deck=new MapboxOverlay({interleav
+ed:false,layers:[]});
+  src\RailwayLidarViewer.tsx:184:      map.addControl(deck as unknown as mapli
+bregl.IControl);
+  src\RailwayLidarViewer.tsx:185:      deckRef.current=deck;
+  src\RailwayLidarViewer.tsx:186:      mapRef.current=map; lidarRef.current=li
+dar;
+  src\RailwayLidarViewer.tsx:187:      const dynSize=()=>{
+  src\RailwayLidarViewer.tsx:213:        }
+  src\RailwayLidarViewer.tsx:214:
+  src\RailwayLidarViewer.tsx:215:        setMsg(
+> src\RailwayLidarViewer.tsx:216:          `Catalog: ${dss.length} datasets | 
+Active: ${preferred?.id??"-"}`
+  src\RailwayLidarViewer.tsx:217:        );
+  src\RailwayLidarViewer.tsx:218:      }catch{}
+  src\RailwayLidarViewer.tsx:219:      // Startup auto-load disabled for faste
+r initial map/catalog load.
+  src\RailwayLidarViewer.tsx:220:      // User will load selected COPC dataset
+ manually from the Datasets panel.
+  src\RailwayLidarViewer.tsx:221:      setStatus("map-ready");
+  src\RailwayLidarViewer.tsx:223:    return()=>{deckRef.current=null;mapRef.cu
+rrent?.remove();mapRef.current=null;};
+  src\RailwayLidarViewer.tsx:224:  },[]);
+  src\RailwayLidarViewer.tsx:225:
+> src\RailwayLidarViewer.tsx:226:  // deck.gl measurement layers
+  src\RailwayLidarViewer.tsx:227:  useEffect(()=>{
+  src\RailwayLidarViewer.tsx:228:    const deck=deckRef.current; if(!deck) ret
+urn;
+> src\RailwayLidarViewer.tsx:229:    const valid=msrPts.filter(p=>p.z!=null);
+  src\RailwayLidarViewer.tsx:230:    const layers:any[]=[];
+  src\RailwayLidarViewer.tsx:231:
+> src\RailwayLidarViewer.tsx:232:    // No visual Z lift. Measurement marker/l
+ine must stay on exact picked LiDAR point.
+  src\RailwayLidarViewer.tsx:233:    const zLift=0.0;
+  src\RailwayLidarViewer.tsx:234:    const pos=(p:any):[number,number,number]=
+>[Number(p.lon),Number(p.lat),Number(p.z??0)+zLift];
+  src\RailwayLidarViewer.tsx:235:
+> src\RailwayLidarViewer.tsx:236:    if(msrPts.length>0){
+  src\RailwayLidarViewer.tsx:237:      layers.push(new ScatterplotLayer({
+  src\RailwayLidarViewer.tsx:238:        id:"msr-pick-ring",
+> src\RailwayLidarViewer.tsx:239:        data:msrPts,
+  src\RailwayLidarViewer.tsx:240:        getPosition:(p:any)=>pos(p),
+  src\RailwayLidarViewer.tsx:241:        radiusUnits:"pixels",
+  src\RailwayLidarViewer.tsx:242:        getRadius:0.1,
+  src\RailwayLidarViewer.tsx:243:        radiusMinPixels:0.1,
+  src\RailwayLidarViewer.tsx:244:        radiusMaxPixels:0.25,
+  src\RailwayLidarViewer.tsx:254:      }));
+  src\RailwayLidarViewer.tsx:255:    }
+  src\RailwayLidarViewer.tsx:256:
+> src\RailwayLidarViewer.tsx:257:    if(valid.length>=2&&msrType==="length"){
+  src\RailwayLidarViewer.tsx:258:      layers.push(new PathLayer({
+  src\RailwayLidarViewer.tsx:259:        id:"msr-line",
+  src\RailwayLidarViewer.tsx:260:        data:[{path:valid.map((p:any)=>pos(p)
+)}],
+  src\RailwayLidarViewer.tsx:261:        getPath:(d:any)=>d.path,
+  src\RailwayLidarViewer.tsx:262:        getColor:[249,115,22,255],
+  src\RailwayLidarViewer.tsx:273:      }));
+  src\RailwayLidarViewer.tsx:274:    }
+  src\RailwayLidarViewer.tsx:275:
+> src\RailwayLidarViewer.tsx:276:    if(valid.length>=3&&msrType!=="length"){
+  src\RailwayLidarViewer.tsx:277:      const ring=[...valid.map((p:any)=>pos(p
+)),pos(valid[0])];
+  src\RailwayLidarViewer.tsx:278:      layers.push(new PathLayer({
+  src\RailwayLidarViewer.tsx:279:        id:"msr-poly",
+  src\RailwayLidarViewer.tsx:280:        data:[{path:ring}],
+  src\RailwayLidarViewer.tsx:281:        getPath:(d:any)=>d.path,
+  src\RailwayLidarViewer.tsx:294:    }
+  src\RailwayLidarViewer.tsx:295:
+  src\RailwayLidarViewer.tsx:296:    deck.setProps({layers});
+> src\RailwayLidarViewer.tsx:297:  },[msrPts,msrType]);
+  src\RailwayLidarViewer.tsx:298:
+  src\RailwayLidarViewer.tsx:299:  // Exact LiDAR point click from patched map
+libre-gl-lidar/deck.gl PointCloudLayer
+  src\RailwayLidarViewer.tsx:300:  useEffect(()=>{
+  src\RailwayLidarViewer.tsx:301:    const onExactPointClick=(ev:any)=>{
+> src\RailwayLidarViewer.tsx:302:      if(activeModeRef.current!=="measure") r
+eturn;
+  src\RailwayLidarViewer.tsx:303:      const p=ev.detail;
+  src\RailwayLidarViewer.tsx:304:      if(!p) return;
+  src\RailwayLidarViewer.tsx:305:
+  src\RailwayLidarViewer.tsx:306:      const lon=Number(p.longitude);
+  src\RailwayLidarViewer.tsx:307:      const lat=Number(p.latitude);
+  src\RailwayLidarViewer.tsx:312:        return;
+  src\RailwayLidarViewer.tsx:313:      }
+  src\RailwayLidarViewer.tsx:314:
+> src\RailwayLidarViewer.tsx:315:      setMsrPts(prev=>{
+  src\RailwayLidarViewer.tsx:316:        const curType=msrTypeRef.current;
+  src\RailwayLidarViewer.tsx:317:
+> src\RailwayLidarViewer.tsx:318:        // Area/Volume polygon için aynı yata
+y konuma çok yakın ikinci nokta geometriyi bozar.
+  src\RailwayLidarViewer.tsx:319:        // Yaklaşık 0.15 m altındaki XY tekra
+rlarını reddediyoruz.
+> src\RailwayLidarViewer.tsx:320:        if(curType!=="length"){
+  src\RailwayLidarViewer.tsx:321:          for(const q of prev){
+  src\RailwayLidarViewer.tsx:322:            const dxy=new maplibregl.LngLat(q
+.lon,q.lat).distanceTo(new maplibregl.LngLat(lon,lat));
+  src\RailwayLidarViewer.tsx:323:            if(dxy<0.15){
+> src\RailwayLidarViewer.tsx:324:              setMsg("Rejected: area/volume p
+oint too close to an existing XY point. Pick a different footprint vertex.");
+  src\RailwayLidarViewer.tsx:325:              return prev;
+  src\RailwayLidarViewer.tsx:326:            }
+  src\RailwayLidarViewer.tsx:327:          }
+  src\RailwayLidarViewer.tsx:328:        }
+  src\RailwayLidarViewer.tsx:329:
+  src\RailwayLidarViewer.tsx:330:        const next=[...prev,{lon,lat,z}];
+> src\RailwayLidarViewer.tsx:331:        setMsrResult(calcResult(next,curType)
+);
+  src\RailwayLidarViewer.tsx:332:        return next;
+  src\RailwayLidarViewer.tsx:333:      });
+  src\RailwayLidarViewer.tsx:334:
+  src\RailwayLidarViewer.tsx:335:      setMsg(`Picked exact LiDAR point: X ${l
+on.toFixed(6)}, Y ${lat.toFixed(6)}, Z ${z.toFixed(2)} m`);
+  src\RailwayLidarViewer.tsx:336:    };
+  src\RailwayLidarViewer.tsx:345:    const canvas=map.getCanvas();
+  src\RailwayLidarViewer.tsx:346:    const container=map.getContainer();
+  src\RailwayLidarViewer.tsx:347:
+> src\RailwayLidarViewer.tsx:348:    if(activeMode==="measure"||activeMode==="
+xsection"){
+  src\RailwayLidarViewer.tsx:349:      canvas.style.cursor="crosshair";
+  src\RailwayLidarViewer.tsx:350:      container.style.cursor="crosshair";
+  src\RailwayLidarViewer.tsx:351:      try{map.dragPan.disable();}catch{}
+  src\RailwayLidarViewer.tsx:352:    }else{
+  src\RailwayLidarViewer.tsx:353:      canvas.style.cursor="grab";
+  src\RailwayLidarViewer.tsx:358:    const onClick=async(e:MapMouseEvent)=>{
+  src\RailwayLidarViewer.tsx:359:      const mode=activeModeRef.current;
+  src\RailwayLidarViewer.tsx:360:
+> src\RailwayLidarViewer.tsx:361:      if(mode==="measure"){ return; }
+  src\RailwayLidarViewer.tsx:362:
+  src\RailwayLidarViewer.tsx:363:      if(mode==="xsection"){
+  src\RailwayLidarViewer.tsx:364:        const lon=e.lngLat.lng;
+  src\RailwayLidarViewer.tsx:365:        const lat=e.lngLat.lat;
+  src\RailwayLidarViewer.tsx:366:        const cur=xsPtsRef.current;
+  src\RailwayLidarViewer.tsx:369:        const next=[...cur,{lon,lat}];
+  src\RailwayLidarViewer.tsx:370:        xsPtsRef.current=next;
+  src\RailwayLidarViewer.tsx:371:        setXsPts(next);
+> src\RailwayLidarViewer.tsx:372:        if(next.length===2){
+  src\RailwayLidarViewer.tsx:373:          xsMarkersRef.current.forEach(m=>m.r
+emove());xsMarkersRef.current=[];
+  src\RailwayLidarViewer.tsx:374:          setActiveMode("none");xsPtsRef.curr
+ent=[];setXsPts([]);
+  src\RailwayLidarViewer.tsx:375:          doFetchXS(next[0],next[1]);
+  src\RailwayLidarViewer.tsx:376:        }
+  src\RailwayLidarViewer.tsx:377:      }
+  src\RailwayLidarViewer.tsx:396:      const r=await fetch(url);if(!r.ok) thro
+w new Error();
+  src\RailwayLidarViewer.tsx:397:      const data=await r.json();
+  src\RailwayLidarViewer.tsx:398:      setXsProfile(data.profile);
+> src\RailwayLidarViewer.tsx:399:      setMsg(`XSection: ${data.line_length_m.
+toFixed(0)}m | ${data.points_used} pts`);
+  src\RailwayLidarViewer.tsx:400:    }catch{setMsg("Cross section failed. Load
+ a dataset first.");}
+  src\RailwayLidarViewer.tsx:401:    setXsLoading(false);
+  src\RailwayLidarViewer.tsx:402:  };
+  src\RailwayLidarViewer.tsx:403:
+  src\RailwayLidarViewer.tsx:404:  const setBasemapMode=(mode:BasemapMode)=>{
+  src\RailwayLidarViewer.tsx:419:      const r=await fetch(MANIFEST);if(!r.ok)
+ throw new Error();
+  src\RailwayLidarViewer.tsx:420:      const m=await r.json();const datasets=m
+.datasets??[];
+  src\RailwayLidarViewer.tsx:421:      setCatalog(datasets);
+> src\RailwayLidarViewer.tsx:422:      if(datasets.length>0&&!selDs){
+  src\RailwayLidarViewer.tsx:423:        setSelDs(datasets[0].id);setChecked([
+datasets[0].id]);
+  src\RailwayLidarViewer.tsx:424:        if(datasets[0]?.qa?.bbox_geojson_url)
+ setBboxUrl(datasets[0].qa.bbox_geojson_url);
+  src\RailwayLidarViewer.tsx:425:      }
+> src\RailwayLidarViewer.tsx:426:      setStatus("loaded");setMsg(`Catalog: ${
+datasets.length} datasets`);
+  src\RailwayLidarViewer.tsx:427:    }catch{setStatus("error");setMsg("Catalog
+ load failed.");}
+  src\RailwayLidarViewer.tsx:428:  };
+  src\RailwayLidarViewer.tsx:429:
+  src\RailwayLidarViewer.tsx:430:  const loadChecked=async()=>{
+  src\RailwayLidarViewer.tsx:431:    const lidar=lidarRef.current;if(!lidar) r
+eturn;
+  src\RailwayLidarViewer.tsx:432:    const datasets=catalog.filter(d=>checked.
+includes(d.id));
+> src\RailwayLidarViewer.tsx:433:    if(!datasets.length){setMsg("No datasets 
+checked.");return;}
+  src\RailwayLidarViewer.tsx:434:    setSelDs(datasets[0].id);
+  src\RailwayLidarViewer.tsx:435:    if(datasets[0]?.qa?.bbox_geojson_url) set
+BboxUrl(datasets[0].qa.bbox_geojson_url);
+> src\RailwayLidarViewer.tsx:436:    setStatus("loading");setMsg(`Loading ${da
+tasets.length}...`);
+  src\RailwayLidarViewer.tsx:437:    lidar.unloadPointCloud();
+  src\RailwayLidarViewer.tsx:438:    const ok:string[]=[],fail:string[]=[];
+  src\RailwayLidarViewer.tsx:439:    for(const ds of datasets){
+> src\RailwayLidarViewer.tsx:440:      try{await lidar.loadPointCloud(ds.displ
+ay.url,{loadingMode:datasets.length===1?"full":"dynamic"});ok.push(ds.id);}
+  src\RailwayLidarViewer.tsx:441:      catch{fail.push(ds.id);}
+  src\RailwayLidarViewer.tsx:442:    }
+  src\RailwayLidarViewer.tsx:443:    lidar.flyToPointCloud();
+> src\RailwayLidarViewer.tsx:444:    setStatus(fail.length?"error":"loaded");
+> src\RailwayLidarViewer.tsx:445:    setMsg(fail.length?`Loaded:${ok.length} F
+ailed:${fail.length}`:`${ok.length} loaded`);
+  src\RailwayLidarViewer.tsx:446:  };
+  src\RailwayLidarViewer.tsx:447:
+  src\RailwayLidarViewer.tsx:448:  const toggleChecked=(id:string)=>{
+  src\RailwayLidarViewer.tsx:449:    const ds=catalog.find(d=>d.id===id);
+  src\RailwayLidarViewer.tsx:450:    setSelDs(id);if(ds?.qa?.bbox_geojson_url)
+ setBboxUrl(ds.qa.bbox_geojson_url);
+  src\RailwayLidarViewer.tsx:451:    setChecked(prev=>prev.includes(id)?prev.f
+ilter(x=>x!==id):[...prev,id]);
+  src\RailwayLidarViewer.tsx:452:  };
+  src\RailwayLidarViewer.tsx:453:
+> src\RailwayLidarViewer.tsx:454:  const clearMsr=()=>{setMsrPts([]);setMsrRes
+ult("");};
+> src\RailwayLidarViewer.tsx:455:  const undoMsr=()=>{setMsrPts(prev=>{const n
+ext=prev.slice(0,-1);setMsrResult(next.length>0?calcResult(next,msrType):"");r
+eturn next;});};
+  src\RailwayLidarViewer.tsx:456:
+  src\RailwayLidarViewer.tsx:457:  const exportMsrGeoJSON=()=>{
+> src\RailwayLidarViewer.tsx:458:    if(!msrPts.length) return;
+> src\RailwayLidarViewer.tsx:459:    const feats:any[]=msrPts.map((p,i)=>({typ
+e:"Feature",geometry:{type:"Point",coordinates:p.z!=null?[p.lon,p.lat,p.z]:[p.
+lon,p.lat]},properties:{idx:i+1,z:p.z,type:msrType}}));
+> src\RailwayLidarViewer.tsx:460:    if(msrType==="length"&&msrPts.length>=2) 
+feats.push({type:"Feature",geometry:{type:"LineString",coordinates:msrPts.map(
+p=>p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat])},properties:{type:"line",result:
+msrResult}});
+> src\RailwayLidarViewer.tsx:461:    if(msrType!=="length"&&msrPts.length>=3){
+> src\RailwayLidarViewer.tsx:462:      const ring=[...msrPts.map(p=>p.z!=null?
+[p.lon,p.lat,p.z]:[p.lon,p.lat]),msrPts[0].z!=null?[msrPts[0].lon,msrPts[0].la
+t,msrPts[0].z]:[msrPts[0].lon,msrPts[0].lat]];
+> src\RailwayLidarViewer.tsx:463:      feats.push({type:"Feature",geometry:{ty
+pe:"Polygon",coordinates:[ring]},properties:{type:msrType,result:msrResult}});
+  src\RailwayLidarViewer.tsx:464:    }
+  src\RailwayLidarViewer.tsx:465:    const blob=new Blob([JSON.stringify({type
+:"FeatureCollection",features:feats},null,2)],{type:"application/json"});
+  src\RailwayLidarViewer.tsx:466:    const a=document.createElement("a");a.hre
+f=URL.createObjectURL(blob);a.download=`msr_${msrType}_${Date.now()}.geojson`;
+a.click();
+  src\RailwayLidarViewer.tsx:467:  };
+  src\RailwayLidarViewer.tsx:468:
+  src\RailwayLidarViewer.tsx:469:  const exportXSCSV=()=>{
+> src\RailwayLidarViewer.tsx:470:    if(!xsProfile.length) return;
+  src\RailwayLidarViewer.tsx:471:    const csv="distance_m,z_m\n"+xsProfile.ma
+p(p=>`${p.d},${p.z}`).join("\n");
+  src\RailwayLidarViewer.tsx:472:    const blob=new Blob([csv],{type:"text/csv
+"});
+  src\RailwayLidarViewer.tsx:473:    const a=document.createElement("a");a.hre
+f=URL.createObjectURL(blob);a.download=`xs_${Date.now()}.csv`;a.click();
+  src\RailwayLidarViewer.tsx:474:  };
+  src\RailwayLidarViewer.tsx:475:
+  src\RailwayLidarViewer.tsx:494:
+  src\RailwayLidarViewer.tsx:495:            <section className="tool-section"
+>
+  src\RailwayLidarViewer.tsx:496:              <div className="section-label">
+Display</div>
+> src\RailwayLidarViewer.tsx:497:              <div className="btn-group">
+  src\RailwayLidarViewer.tsx:498:                {(["dark","osm","none"] as Ba
+semapMode[]).map(m=>(
+  src\RailwayLidarViewer.tsx:499:                  <button key={m} className={
+basemap===m?"btn btn-active btn-sm":"btn btn-sm"} onClick={()=>setBasemapMode(
+m)}>{m==="dark"?"Dark":m==="osm"?"OSM":"None"}</button>
+  src\RailwayLidarViewer.tsx:500:                ))}
+  src\RailwayLidarViewer.tsx:501:              </div>
+> src\RailwayLidarViewer.tsx:502:              <div className="btn-group mt-xs
+">
+  src\RailwayLidarViewer.tsx:503:                {(["rgb","elevation","classif
+ication","intensity"] as const).map(cs=>(
+  src\RailwayLidarViewer.tsx:504:                  <button key={cs} className=
+{colorScheme===cs?"btn btn-active btn-sm":"btn btn-sm"} onClick={()=>setLidarC
+S(cs)}>
+  src\RailwayLidarViewer.tsx:505:                    {cs==="rgb"?"RGB":cs==="e
+levation"?"Elev":cs==="classification"?"Class":"Int"}
+  src\RailwayLidarViewer.tsx:506:                  </button>
+  src\RailwayLidarViewer.tsx:507:                ))}
+  src\RailwayLidarViewer.tsx:508:              </div>
+> src\RailwayLidarViewer.tsx:509:              <div className="btn-group mt-xs
+">
+  src\RailwayLidarViewer.tsx:510:                <button className="btn btn-sm
+" onClick={()=>setView("top")}>Top</button>
+  src\RailwayLidarViewer.tsx:511:                <button className="btn btn-sm
+" onClick={()=>setView("oblique")}>3D</button>
+  src\RailwayLidarViewer.tsx:512:                <button className="btn btn-sm
+" onClick={()=>setView("north")}>N</button>
+  src\RailwayLidarViewer.tsx:513:              </div>
+  src\RailwayLidarViewer.tsx:514:            </section>
+  src\RailwayLidarViewer.tsx:517:            <section className="tool-section"
+>
+  src\RailwayLidarViewer.tsx:518:              <div className="section-header"
+>
+  src\RailwayLidarViewer.tsx:519:                <div className="section-label
+">Datasets</div>
+> src\RailwayLidarViewer.tsx:520:                <span className="badge">{cata
+log.length}</span>
+  src\RailwayLidarViewer.tsx:521:              </div>
+> src\RailwayLidarViewer.tsx:522:              <div className="btn-group">
+  src\RailwayLidarViewer.tsx:523:                <button className="btn btn-sm
+" onClick={loadCatalog}>Refresh</button>
+> src\RailwayLidarViewer.tsx:524:                <button className="btn btn-pr
+imary btn-sm" onClick={loadChecked}>Load ({checked.length})</button>
+  src\RailwayLidarViewer.tsx:525:                <button className="btn btn-sm
+" onClick={()=>{try{lidarRef.current?.flyToPointCloud();}catch{}}}>Zoom</butto
+n>
+  src\RailwayLidarViewer.tsx:526:              </div>
+  src\RailwayLidarViewer.tsx:527:              <div className="catalog-actions
+ mt-xs">
+  src\RailwayLidarViewer.tsx:528:                <button className="btn-link" 
+onClick={()=>setChecked(catalog.map(d=>d.id))}>All</button>
+> src\RailwayLidarViewer.tsx:529:                <button className="btn-link" 
+onClick={()=>setChecked([])}>Clear</button>
+  src\RailwayLidarViewer.tsx:530:              </div>
+  src\RailwayLidarViewer.tsx:531:              <div className="dataset-list">
+> src\RailwayLidarViewer.tsx:532:                {catalog.length===0?(<div cla
+ssName="empty-note">Click Refresh to load catalog</div>):
+  src\RailwayLidarViewer.tsx:533:                  catalog.map(ds=>(
+  src\RailwayLidarViewer.tsx:534:                    <label key={ds.id} classN
+ame={`dataset-item ${selDs===ds.id?"dataset-item-active":""}`}>
+  src\RailwayLidarViewer.tsx:535:                      <input type="checkbox" 
+className="dataset-checkbox" checked={checked.includes(ds.id)} onChange={()=>t
+oggleChecked(ds.id)}/>
+  src\RailwayLidarViewer.tsx:536:                      <div className="dataset
+-info">
+  src\RailwayLidarViewer.tsx:537:                        <div className="datas
+et-name">{ds.name??ds.id}</div>
+  src\RailwayLidarViewer.tsx:545:            <div className="divider"/>
+  src\RailwayLidarViewer.tsx:546:
+  src\RailwayLidarViewer.tsx:547:            <section className="tool-section"
+>
+> src\RailwayLidarViewer.tsx:548:              <div className="section-label">
+Measure</div>
+> src\RailwayLidarViewer.tsx:549:              <div className="btn-group">
+> src\RailwayLidarViewer.tsx:550:                {(["length","area","volume"] 
+as MeasureType[]).map(t=>(
+  src\RailwayLidarViewer.tsx:551:                  <button key={t} className={
+msrType===t?"btn btn-active btn-sm":"btn btn-sm"}
+> src\RailwayLidarViewer.tsx:552:                    onClick={()=>{setMsrType(
+t);clearMsr();}}>
+> src\RailwayLidarViewer.tsx:553:                    {t==="length"?"Length":t=
+=="area"?"Area":"Volume"}
+  src\RailwayLidarViewer.tsx:554:                  </button>
+  src\RailwayLidarViewer.tsx:555:                ))}
+  src\RailwayLidarViewer.tsx:556:              </div>
+> src\RailwayLidarViewer.tsx:557:              <div className="btn-group mt-xs
+">
+> src\RailwayLidarViewer.tsx:558:                <button className={activeMode
+==="measure"?"btn btn-active btn-sm":"btn btn-primary btn-sm"}
+> src\RailwayLidarViewer.tsx:559:                  onClick={()=>{setActiveMode
+("measure");setMsrResult("Click on point cloud...");}}>
+> src\RailwayLidarViewer.tsx:560:                  {activeMode==="measure"?"Ac
+tive":"Start"}
+  src\RailwayLidarViewer.tsx:561:                </button>
+> src\RailwayLidarViewer.tsx:562:                <button className="btn btn-sm
+" onClick={undoMsr} disabled={msrPts.length===0}>Undo</button>
+  src\RailwayLidarViewer.tsx:563:                <button className="btn btn-sm
+" onClick={()=>setActiveMode("none")}>Stop</button>
+> src\RailwayLidarViewer.tsx:564:                <button className="btn btn-sm
+" onClick={clearMsr}>Clear</button>
+  src\RailwayLidarViewer.tsx:565:              </div>
+> src\RailwayLidarViewer.tsx:566:              <div className="btn-group mt-xs
+">
+> src\RailwayLidarViewer.tsx:567:                <button className="btn btn-sm
+" onClick={exportMsrGeoJSON} disabled={msrPts.length<2}>GeoJSON</button>
+  src\RailwayLidarViewer.tsx:568:              </div>
+  src\RailwayLidarViewer.tsx:569:              <div className="msr-meta mt-xs"
+>
+  src\RailwayLidarViewer.tsx:570:                <span className="msr-label">T
+ype:</span>{msrType}&nbsp;
+> src\RailwayLidarViewer.tsx:571:                <span className="msr-label">P
+ts:</span>{msrPts.length}&nbsp;
+  src\RailwayLidarViewer.tsx:572:                <span className="msr-label">Z
+:</span>{selDs?"API":"—"}
+  src\RailwayLidarViewer.tsx:573:              </div>
+> src\RailwayLidarViewer.tsx:574:              {msrResult&&<div className="mea
+sure-result">{msrResult}</div>}
+> src\RailwayLidarViewer.tsx:575:              {msrPts.length>0&&(
+> src\RailwayLidarViewer.tsx:576:                <div className="measure-pts-t
+able">
+> src\RailwayLidarViewer.tsx:577:                  {msrPts.map((p,i)=>(
+  src\RailwayLidarViewer.tsx:578:                    <div key={i} className="m
+pt-row">
+  src\RailwayLidarViewer.tsx:579:                      <span className="mpt-id
+x">#{i+1}</span>
+  src\RailwayLidarViewer.tsx:580:                      <span className="mpt-co
+ord">{p.lon.toFixed(5)},{p.lat.toFixed(5)}</span>
+  src\RailwayLidarViewer.tsx:581:                      <span className="mpt-z"
+>{p.z!=null?`${p.z.toFixed(3)}m`:"—"}</span>
+  src\RailwayLidarViewer.tsx:582:                    </div>
+  src\RailwayLidarViewer.tsx:597:                  <button
+  src\RailwayLidarViewer.tsx:598:                    className={activeMode==="
+xsection"?"btn btn-active btn-sm":"btn btn-sm"}
+  src\RailwayLidarViewer.tsx:599:                    onClick={()=>{setActiveMo
+de("xsection");setXsPts([]);xsPtsRef.current=[];setXsProfile([]);setMsg("Click
+ 2 points on map...");}}>
+> src\RailwayLidarViewer.tsx:600:                    {activeMode==="xsection"?
+`${xsPts.length}/2`:"Draw"}
+  src\RailwayLidarViewer.tsx:601:                  </button>
+  src\RailwayLidarViewer.tsx:602:                </div>
+  src\RailwayLidarViewer.tsx:603:                {xsLoading&&<div className="r
+a-note">Computing...</div>}
+> src\RailwayLidarViewer.tsx:604:                {xsProfile.length>0&&(
+  src\RailwayLidarViewer.tsx:605:                  <>
+  src\RailwayLidarViewer.tsx:606:                    <ElevChart data={xsProfil
+e}/>
+> src\RailwayLidarViewer.tsx:607:                    <div className="btn-group
+ mt-xs">
+  src\RailwayLidarViewer.tsx:608:                      <button className="btn 
+btn-sm" onClick={exportXSCSV}>CSV</button>
+> src\RailwayLidarViewer.tsx:609:                      <button className="btn 
+btn-sm" onClick={()=>{setXsProfile([]);setXsPts([]);}}>Clear</button>
+  src\RailwayLidarViewer.tsx:610:                    </div>
+  src\RailwayLidarViewer.tsx:611:                  </>
+  src\RailwayLidarViewer.tsx:612:                )}
+  src\RailwayLidarViewer.tsx:613:              </div>
+  src\RailwayLidarViewer.tsx:614:
+  src\RailwayLidarViewer.tsx:615:              <div className="coming-soon mt-
+xs">
+  src\RailwayLidarViewer.tsx:616:                <div className="coming-soon-t
+ools">
+> src\RailwayLidarViewer.tsx:617:                  <span>Corridor</span><span>
+Clearance</span><span>Drawing</span><span>E57</span>
+  src\RailwayLidarViewer.tsx:618:                </div>
+  src\RailwayLidarViewer.tsx:619:                <div className="coming-soon-n
+ote">Next steps</div>
+  src\RailwayLidarViewer.tsx:620:              </div>
+  src\RailwayLidarViewer.tsx:621:            </section>
+  src\RailwayLidarViewer.tsx:622:            <div className="divider"/>
+
+

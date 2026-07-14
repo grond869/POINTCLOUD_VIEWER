@@ -1,0 +1,3126 @@
+﻿===== PROJECT TOP LEVEL =====
+
+Name                       Mode   Length LastWriteTime      
+----                       ----   ------ -------------      
+backend                    d-----        19.05.2026 20:08:41
+data                       d-----        18.05.2026 20:13:15
+Download                   d-----        17.05.2026 12:52:08
+frontend                   d-----        21.06.2026 19:57:20
+clearance_context.txt      -a---- 34     21.06.2026 20:23:45
+lidar_hover_callsite.txt   -a---- 100052 21.06.2026 14:02:54
+lidar_pick_extract.txt     -a---- 8820   21.06.2026 01:49:05
+measure_export_context.txt -a---- 31962  21.06.2026 19:55:31
+start_backend.bat          -a---- 153    19.05.2026 13:16:01
+start_frontend.bat         -a---- 107    19.05.2026 13:16:01
+
+
+
+
+===== BACKEND FILES =====
+
+FullName                                                                      
+--------                                                                      
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.py 
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_f...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py   
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sa...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_samp...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\convert_copc_28992_to_43...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\convert_to_copc_epsg2899...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py      
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\lidar_api_scan_deep.txt    
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\lidar_api_scan_readable.txt
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\lidar_extent_api_scan.txt  
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\lidar_package_files.txt    
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\lidar_picking_api_scan.txt 
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py            
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py             
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py               
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselec...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py     
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.py
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py             
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.py
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py          
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_f...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py  
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py             
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_s...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py    
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_q...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py            
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py                
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_all_nearest_samples.ps1
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py    
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py           
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\logs\batch_conversion_pr...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\corr_Job_...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\corr_Job_...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\adj...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\adj...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\pdal_pipelines\batch\cor...
+C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\__pycache__\nearest_api....
+
+
+
+
+===== FRONTEND KEY TERMS =====
+
+  src\RailwayLidarViewer.tsx:15:type ViewerStatus = "idle"|"map-ready"|"loadin
+g"|"loaded"|"error";
+  src\RailwayLidarViewer.tsx:16:type BasemapMode  = "dark"|"osm"|"none";
+  src\RailwayLidarViewer.tsx:17:type MeasureType  = "length"|"area"|"volume";
+> src\RailwayLidarViewer.tsx:18:type ActiveMode   = "none"|"measure"|"xsection
+";
+  src\RailwayLidarViewer.tsx:19:interface MP { lon:number; lat:number; z:numbe
+r|null; }
+  src\RailwayLidarViewer.tsx:20:
+  src\RailwayLidarViewer.tsx:21:function calcResult(pts:MP[], type:MeasureType
+):string {
+  src\RailwayLidarViewer.tsx:22:  if (pts.length<2) return `${pts.length} pt —
+ click on point cloud`;
+  src\RailwayLidarViewer.tsx:23:
+  src\RailwayLidarViewer.tsx:24:  if (type==="length") {
+  src\RailwayLidarViewer.tsx:113:  const [msrType,setMsrType]=useState<Measure
+Type>("length");
+  src\RailwayLidarViewer.tsx:114:  const [msrPts,setMsrPts]=useState<MP[]>([])
+;
+  src\RailwayLidarViewer.tsx:115:  const [msrResult,setMsrResult]=useState("")
+;
+> src\RailwayLidarViewer.tsx:116:  const [xsPts,setXsPts]=useState<{lon:number
+,lat:number}[]>([]);
+> src\RailwayLidarViewer.tsx:117:  const [xsProfile,setXsProfile]=useState<{d:
+number,z:number}[]>([]);
+  src\RailwayLidarViewer.tsx:118:  const [xsLoading,setXsLoading]=useState(fal
+se);
+  src\RailwayLidarViewer.tsx:119:
+  src\RailwayLidarViewer.tsx:120:  const activeModeRef=useRef<ActiveMode>("non
+e");
+  src\RailwayLidarViewer.tsx:121:  const lidarPickRef=useRef<any>(null);
+  src\RailwayLidarViewer.tsx:122:  const msrTypeRef=useRef<MeasureType>("lengt
+h");
+  src\RailwayLidarViewer.tsx:123:  const selDsRef=useRef("");
+> src\RailwayLidarViewer.tsx:124:  const xsPtsRef=useRef<{lon:number,lat:numbe
+r}[]>([]);
+  src\RailwayLidarViewer.tsx:125:  useEffect(()=>{activeModeRef.current=active
+Mode;},[activeMode]);
+  src\RailwayLidarViewer.tsx:126:  useEffect(()=>{msrTypeRef.current=msrType;}
+,[msrType]);
+  src\RailwayLidarViewer.tsx:127:  useEffect(()=>{selDsRef.current=selDs;},[se
+lDs]);
+> src\RailwayLidarViewer.tsx:128:  useEffect(()=>{xsPtsRef.current=xsPts;},[xs
+Pts]);
+  src\RailwayLidarViewer.tsx:129:
+  src\RailwayLidarViewer.tsx:130:  // Map init
+  src\RailwayLidarViewer.tsx:131:  useEffect(()=>{
+  src\RailwayLidarViewer.tsx:132:    if (!mapContainerRef.current||mapRef.curr
+ent) return;
+  src\RailwayLidarViewer.tsx:133:    const map=new maplibregl.Map({
+  src\RailwayLidarViewer.tsx:134:      container:mapContainerRef.current,
+  src\RailwayLidarViewer.tsx:149:        pickable:true,autoZoom:false,pointBud
+get:1_500_000,streamingPointBudget:8_000_000,copcLoadingMode:"dynamic"});
+  src\RailwayLidarViewer.tsx:150:
+  src\RailwayLidarViewer.tsx:151:      // Bridge real maplibre-gl-lidar picked
+ point into our Measure tool.
+> src\RailwayLidarViewer.tsx:152:      // Point Info is generated from _handle
+PointHover(info2), where info2 has real LiDAR lon/lat/elevation.
+  src\RailwayLidarViewer.tsx:153:      const originalLidarHover=(lidar as any)
+._handlePointHover?.bind(lidar);
+  src\RailwayLidarViewer.tsx:154:      if(originalLidarHover){
+  src\RailwayLidarViewer.tsx:155:        (lidar as any)._handlePointHover=(inf
+o2:any)=>{
+  src\RailwayLidarViewer.tsx:156:          if(!info2){
+  src\RailwayLidarViewer.tsx:157:            lidarPickRef.current=null;
+  src\RailwayLidarViewer.tsx:158:            return originalLidarHover(info2);
+  src\RailwayLidarViewer.tsx:159:          }
+  src\RailwayLidarViewer.tsx:160:
+> src\RailwayLidarViewer.tsx:161:          if(Number.isFinite(Number(info2.lon
+gitude)) && Number.isFinite(Number(info2.latitude)) && Number.isFinite(Number(
+info2.elevation))){
+  src\RailwayLidarViewer.tsx:162:            lidarPickRef.current={
+  src\RailwayLidarViewer.tsx:163:              lon:Number(info2.longitude),
+  src\RailwayLidarViewer.tsx:164:              lat:Number(info2.latitude),
+> src\RailwayLidarViewer.tsx:165:              z:Number(info2.elevation),
+  src\RailwayLidarViewer.tsx:166:              x:Number(info2.x),
+  src\RailwayLidarViewer.tsx:167:              y:Number(info2.y),
+  src\RailwayLidarViewer.tsx:168:              t:performance.now()
+  src\RailwayLidarViewer.tsx:169:            };
+  src\RailwayLidarViewer.tsx:170:          }else{
+  src\RailwayLidarViewer.tsx:171:            lidarPickRef.current=null;
+  src\RailwayLidarViewer.tsx:195:      
+  src\RailwayLidarViewer.tsx:196:      let preferred:any=null;
+  src\RailwayLidarViewer.tsx:197:      try{
+> src\RailwayLidarViewer.tsx:198:        const mr=await fetch(MANIFEST);const 
+mj=await mr.json();const dss=mj.datasets??[];
+  src\RailwayLidarViewer.tsx:199:        setCatalog(dss);
+  src\RailwayLidarViewer.tsx:200:        preferred=
+> src\RailwayLidarViewer.tsx:201:          dss.find((d:any)=>d?.nearest_sample
+?.available===true)
+  src\RailwayLidarViewer.tsx:202:          || dss[0];
+  src\RailwayLidarViewer.tsx:203:
+  src\RailwayLidarViewer.tsx:204:        if(preferred){
+  src\RailwayLidarViewer.tsx:205:          setSelDs(preferred.id);
+  src\RailwayLidarViewer.tsx:206:          selDsRef.current=preferred.id;
+  src\RailwayLidarViewer.tsx:207:
+  src\RailwayLidarViewer.tsx:305:
+  src\RailwayLidarViewer.tsx:306:      const lon=Number(p.longitude);
+  src\RailwayLidarViewer.tsx:307:      const lat=Number(p.latitude);
+> src\RailwayLidarViewer.tsx:308:      const z=Number(p.elevation);
+  src\RailwayLidarViewer.tsx:309:
+  src\RailwayLidarViewer.tsx:310:      if(!Number.isFinite(lon)||!Number.isFin
+ite(lat)||!Number.isFinite(z)){
+  src\RailwayLidarViewer.tsx:311:        setMsg("Invalid LiDAR point click.");
+  src\RailwayLidarViewer.tsx:312:        return;
+  src\RailwayLidarViewer.tsx:313:      }
+  src\RailwayLidarViewer.tsx:314:
+  src\RailwayLidarViewer.tsx:345:    const canvas=map.getCanvas();
+  src\RailwayLidarViewer.tsx:346:    const container=map.getContainer();
+  src\RailwayLidarViewer.tsx:347:
+> src\RailwayLidarViewer.tsx:348:    if(activeMode==="measure"||activeMode==="
+xsection"){
+  src\RailwayLidarViewer.tsx:349:      canvas.style.cursor="crosshair";
+  src\RailwayLidarViewer.tsx:350:      container.style.cursor="crosshair";
+  src\RailwayLidarViewer.tsx:351:      try{map.dragPan.disable();}catch{}
+  src\RailwayLidarViewer.tsx:352:    }else{
+  src\RailwayLidarViewer.tsx:353:      canvas.style.cursor="grab";
+  src\RailwayLidarViewer.tsx:354:      container.style.cursor="grab";
+  src\RailwayLidarViewer.tsx:360:
+  src\RailwayLidarViewer.tsx:361:      if(mode==="measure"){ return; }
+  src\RailwayLidarViewer.tsx:362:
+> src\RailwayLidarViewer.tsx:363:      if(mode==="xsection"){
+  src\RailwayLidarViewer.tsx:364:        const lon=e.lngLat.lng;
+  src\RailwayLidarViewer.tsx:365:        const lat=e.lngLat.lat;
+> src\RailwayLidarViewer.tsx:366:        const cur=xsPtsRef.current;
+  src\RailwayLidarViewer.tsx:367:        const mk=new maplibregl.Marker({color
+:"#38bdf8"}).setLngLat([lon,lat]).addTo(map);
+  src\RailwayLidarViewer.tsx:368:        xsMarkersRef.current.push(mk);
+  src\RailwayLidarViewer.tsx:369:        const next=[...cur,{lon,lat}];
+> src\RailwayLidarViewer.tsx:370:        xsPtsRef.current=next;
+> src\RailwayLidarViewer.tsx:371:        setXsPts(next);
+  src\RailwayLidarViewer.tsx:372:        if(next.length===2){
+  src\RailwayLidarViewer.tsx:373:          xsMarkersRef.current.forEach(m=>m.r
+emove());xsMarkersRef.current=[];
+> src\RailwayLidarViewer.tsx:374:          setActiveMode("none");xsPtsRef.curr
+ent=[];setXsPts([]);
+> src\RailwayLidarViewer.tsx:375:          doFetchXS(next[0],next[1]);
+  src\RailwayLidarViewer.tsx:376:        }
+  src\RailwayLidarViewer.tsx:377:      }
+  src\RailwayLidarViewer.tsx:378:    };
+  src\RailwayLidarViewer.tsx:379:
+  src\RailwayLidarViewer.tsx:380:    map.on("click",onClick);
+  src\RailwayLidarViewer.tsx:381:
+  src\RailwayLidarViewer.tsx:387:    };
+  src\RailwayLidarViewer.tsx:388:  },[activeMode]);
+  src\RailwayLidarViewer.tsx:389:
+> src\RailwayLidarViewer.tsx:390:  const doFetchXS=async(p1:{lon:number,lat:nu
+mber},p2:{lon:number,lat:number})=>{
+  src\RailwayLidarViewer.tsx:391:    const dsId=selDsRef.current;
+  src\RailwayLidarViewer.tsx:392:    if(!dsId){setMsg("Select and load a datas
+et first (for Z data)");return;}
+  src\RailwayLidarViewer.tsx:393:    setXsLoading(true);
+  src\RailwayLidarViewer.tsx:394:    try{
+  src\RailwayLidarViewer.tsx:395:      const url=`${BACKEND}/cross_section?dat
+aset_id=${dsId}&lon1=${p1.lon}&lat1=${p1.lat}&lon2=${p2.lon}&lat2=${p2.lat}`;
+> src\RailwayLidarViewer.tsx:396:      const r=await fetch(url);if(!r.ok) thro
+w new Error();
+  src\RailwayLidarViewer.tsx:397:      const data=await r.json();
+> src\RailwayLidarViewer.tsx:398:      setXsProfile(data.profile);
+> src\RailwayLidarViewer.tsx:399:      setMsg(`XSection: ${data.line_length_m.
+toFixed(0)}m | ${data.points_used} pts`);
+  src\RailwayLidarViewer.tsx:400:    }catch{setMsg("Cross section failed. Load
+ a dataset first.");}
+  src\RailwayLidarViewer.tsx:401:    setXsLoading(false);
+  src\RailwayLidarViewer.tsx:402:  };
+  src\RailwayLidarViewer.tsx:403:
+  src\RailwayLidarViewer.tsx:404:  const setBasemapMode=(mode:BasemapMode)=>{
+  src\RailwayLidarViewer.tsx:405:    const map=mapRef.current;if(!map) return;
+  src\RailwayLidarViewer.tsx:416:
+  src\RailwayLidarViewer.tsx:417:  const loadCatalog=async()=>{
+  src\RailwayLidarViewer.tsx:418:    try{
+> src\RailwayLidarViewer.tsx:419:      const r=await fetch(MANIFEST);if(!r.ok)
+ throw new Error();
+  src\RailwayLidarViewer.tsx:420:      const m=await r.json();const datasets=m
+.datasets??[];
+  src\RailwayLidarViewer.tsx:421:      setCatalog(datasets);
+  src\RailwayLidarViewer.tsx:422:      if(datasets.length>0&&!selDs){
+  src\RailwayLidarViewer.tsx:423:        setSelDs(datasets[0].id);setChecked([
+datasets[0].id]);
+  src\RailwayLidarViewer.tsx:424:        if(datasets[0]?.qa?.bbox_geojson_url)
+ setBboxUrl(datasets[0].qa.bbox_geojson_url);
+  src\RailwayLidarViewer.tsx:425:      }
+  src\RailwayLidarViewer.tsx:499:  };
+  src\RailwayLidarViewer.tsx:500:
+  src\RailwayLidarViewer.tsx:501:  const exportXSCSV=()=>{
+> src\RailwayLidarViewer.tsx:502:    if(!xsProfile.length) return;
+> src\RailwayLidarViewer.tsx:503:    const csv="distance_m,z_m\n"+xsProfile.ma
+p(p=>`${p.d},${p.z}`).join("\n");
+  src\RailwayLidarViewer.tsx:504:    const blob=new Blob([csv],{type:"text/csv
+"});
+  src\RailwayLidarViewer.tsx:505:    const a=document.createElement("a");a.hre
+f=URL.createObjectURL(blob);a.download=`xs_${Date.now()}.csv`;a.click();
+  src\RailwayLidarViewer.tsx:506:  };
+  src\RailwayLidarViewer.tsx:507:
+  src\RailwayLidarViewer.tsx:508:  const setView=(mode:"top"|"oblique"|"north"
+)=>{
+  src\RailwayLidarViewer.tsx:509:    const map=mapRef.current;if(!map) return;
+  src\RailwayLidarViewer.tsx:532:                ))}
+  src\RailwayLidarViewer.tsx:533:              </div>
+  src\RailwayLidarViewer.tsx:534:              <div className="btn-group mt-xs
+">
+> src\RailwayLidarViewer.tsx:535:                {(["rgb","elevation","classif
+ication","intensity"] as const).map(cs=>(
+  src\RailwayLidarViewer.tsx:536:                  <button key={cs} className=
+{colorScheme===cs?"btn btn-active btn-sm":"btn btn-sm"} onClick={()=>setLidarC
+S(cs)}>
+> src\RailwayLidarViewer.tsx:537:                    {cs==="rgb"?"RGB":cs==="e
+levation"?"Elev":cs==="classification"?"Class":"Int"}
+  src\RailwayLidarViewer.tsx:538:                  </button>
+  src\RailwayLidarViewer.tsx:539:                ))}
+  src\RailwayLidarViewer.tsx:540:              </div>
+  src\RailwayLidarViewer.tsx:541:              <div className="btn-group mt-xs
+">
+  src\RailwayLidarViewer.tsx:542:                <button className="btn btn-sm
+" onClick={()=>setView("top")}>Top</button>
+  src\RailwayLidarViewer.tsx:543:                <button className="btn btn-sm
+" onClick={()=>setView("oblique")}>3D</button>
+  src\RailwayLidarViewer.tsx:628:                <div className="ra-tool-heade
+r">
+  src\RailwayLidarViewer.tsx:629:                  <span className="ra-tool-na
+me">Cross Section</span>
+  src\RailwayLidarViewer.tsx:630:                  <button
+> src\RailwayLidarViewer.tsx:631:                    className={activeMode==="
+xsection"?"btn btn-active btn-sm":"btn btn-sm"}
+> src\RailwayLidarViewer.tsx:632:                    onClick={()=>{setActiveMo
+de("xsection");setXsPts([]);xsPtsRef.current=[];setXsProfile([]);setMsg("Click
+ 2 points on map...");}}>
+> src\RailwayLidarViewer.tsx:633:                    {activeMode==="xsection"?
+`${xsPts.length}/2`:"Draw"}
+  src\RailwayLidarViewer.tsx:634:                  </button>
+  src\RailwayLidarViewer.tsx:635:                </div>
+  src\RailwayLidarViewer.tsx:636:                {xsLoading&&<div className="r
+a-note">Computing...</div>}
+> src\RailwayLidarViewer.tsx:637:                {xsProfile.length>0&&(
+  src\RailwayLidarViewer.tsx:638:                  <>
+> src\RailwayLidarViewer.tsx:639:                    <ElevChart data={xsProfil
+e}/>
+  src\RailwayLidarViewer.tsx:640:                    <div className="btn-group
+ mt-xs">
+  src\RailwayLidarViewer.tsx:641:                      <button className="btn 
+btn-sm" onClick={exportXSCSV}>CSV</button>
+> src\RailwayLidarViewer.tsx:642:                      <button className="btn 
+btn-sm" onClick={()=>{setXsProfile([]);setXsPts([]);}}>Clear</button>
+  src\RailwayLidarViewer.tsx:643:                    </div>
+  src\RailwayLidarViewer.tsx:644:                  </>
+  src\RailwayLidarViewer.tsx:645:                )}
+  src\RailwayLidarViewer.tsx:646:              </div>
+  src\RailwayLidarViewer.tsx:647:
+  src\RailwayLidarViewer.tsx:648:              <div className="coming-soon mt-
+xs">
+  src\RailwayLidarViewer.tsx:649:                <div className="coming-soon-t
+ools">
+> src\RailwayLidarViewer.tsx:650:                  <span>Corridor</span><span>
+Clearance</span><span>Drawing</span><span>E57</span>
+  src\RailwayLidarViewer.tsx:651:                </div>
+  src\RailwayLidarViewer.tsx:652:                <div className="coming-soon-n
+ote">Next steps</div>
+  src\RailwayLidarViewer.tsx:653:              </div>
+  src\RailwayLidarViewer.tsx:654:            </section>
+  src\RailwayLidarViewer.tsx:655:            <div className="divider"/>
+  src\RailwayLidarViewer.tsx:656:
+
+
+
+
+===== BACKEND KEY TERMS =====
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:1:from pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:2:import json
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:3:import laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:5:IN_DIR = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\data\POINTCL
+OUD")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:6:OUT_JSON = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\data\POINT
+CLOUD_AUDIT.json")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:7:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:8:exts_pc = {".las", ".laz"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:9:exts_meta = {".xml", ".geojson", ".json"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:10:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:11:if not IN_DIR.exists():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:12:    raise FileNotFoundError(f"Folder not found: {IN_DIR}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:13:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:14:records = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:38:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:39:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:40:    if suffix in exts_pc:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:41:        rec["type"] = "pointcloud"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:42:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:43:        try:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:44:            with laspy.open(p) as reader:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:45:                h = reader.header
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:46:                crs = None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:47:                epsg = None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:48:                crs_name = None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:49:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:50:                try:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:56:                    rec["crs_parse_error"] = str(e)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:57:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:58:                rec.update({
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:59:                    "las_version": str(h.version),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:60:                    "point_format": str(h.point_format.id),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:61:                    "point_count": int(h.point_count),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:62:                    "scale": [float(v) for v in h.scales],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:63:                    "offset": [float(v) for v in h.offsets],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:64:                    "mins": [float(v) for v in h.mins],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:65:                    "maxs": [float(v) for v in h.maxs],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:66:                    "epsg": epsg,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:67:                    "crs_name": crs_name,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:70:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:71:                print(f"[PC] {rel}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:72:                print(f"     size_mb      : {size_mb:.2f}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:73:                print(f"     points       : {h.point_count:,}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:74:                print(f"     version/format: {h.version} / {h.point_forma
+t.id}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:75:                print(f"     scale        : {[float(v) for v in h.scales]
+}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:76:                print(f"     bbox         : min={h.mins} max={h.maxs}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:77:                print(f"     epsg         : {epsg}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:78:                print(f"     crs_name     : {crs_name}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:79:                print(f"     crs_missing  : {epsg is None}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:80:                print("-" * 100)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:99:summary = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:100:    "folder": str(IN_DIR),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:101:    "total_files": len(files),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:102:    "pointcloud_files": sum(1 for r in records if r["type"] == "pointclo
+ud"),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:103:    "metadata_files": sum(1 for r in records if r["type"] == "metadata")
+,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:104:    "crs_missing_count": sum(1 for r in records if r.get("crs_missing") 
+is True),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:105:    "records": records
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:106:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:107:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:108:OUT_JSON.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:110:print("=" * 100)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:111:print("AUDIT SUMMARY")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:112:print("=" * 100)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:113:print(f"POINTCLOUD FILES : {summary['pointcloud_files']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:114:print(f"METADATA FILES   : {summary['metadata_files']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:115:print(f"CRS MISSING      : {summary['crs_missing_count']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:116:print(f"AUDIT JSON       : {OUT_JSON}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\audit_pointcloud_folder.p
+y:117:print("=" * 100)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:1:import json
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:2:from pathlib import Path
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:3:import laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:5:ROOT = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:6:DISPLAY_DIR = ROOT / "data" / "catalog" / "pointclouds" / "displa
+y"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:7:ANALYSIS_DIR = ROOT / "data" / "catalog" / "pointclouds" / "analy
+sis"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:8:QA_DIR = ROOT / "data" / "catalog" / "pointclouds" / "qa"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:9:OUT = ROOT / "data" / "catalog" / "manifest.json"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:10:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:11:OUT.parent.mkdir(parents=True, exist_ok=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:13:datasets = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:14:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:15:def read_header(path: Path):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:16:    with laspy.open(path) as reader:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:17:        h = reader.header
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:18:        crs = h.parse_crs()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:19:        epsg = crs.to_epsg() if crs else None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:20:        return {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:21:            "point_count": int(h.point_count),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:22:            "epsg": epsg,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:23:            "crs_name": crs.name if crs else None,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:24:            "scale": [float(v) for v in h.scales],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:25:            "offset": [float(v) for v in h.offsets],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:26:            "mins": [float(v) for v in h.mins],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:27:            "maxs": [float(v) for v in h.maxs],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:28:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:29:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:30:for display_path in sorted(DISPLAY_DIR.glob("*_DISPLAY_EPSG4326.
+copc.laz")):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:31:    base = display_path.name.replace("_DISPLAY_EPSG4326.copc.laz
+", "")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:32:    analysis_path = ANALYSIS_DIR / f"{base}_ANALYSIS_EPSG28992.c
+opc.laz"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:33:    bbox_path = QA_DIR / f"{display_path.stem}_bbox_wgs84.geojso
+n"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:34:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:35:    display_h = read_header(display_path)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:36:    analysis_h = read_header(analysis_path) if analysis_path.exi
+sts() else None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:37:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:38:    min_lon, min_lat, min_z = display_h["mins"]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:41:    item = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:42:        "id": base,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:43:        "name": base,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:44:        "type": "copc",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:45:        "status": "ready" if analysis_h else "display_only",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:46:        "display": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:47:            "epsg": display_h["epsg"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:48:            "crs_name": display_h["crs_name"],
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:49:            "url": f"http://127.0.0.1:8000/catalog/pointclouds/d
+isplay/{display_path.name}",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:50:            "bbox_wgs84": [min_lon, min_lat, max_lon, max_lat],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:51:            "center_wgs84": [(min_lon + max_lon) / 2.0, (min_lat
+ + max_lat) / 2.0],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:52:            "z_range": [min_z, max_z],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:53:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:54:        "analysis": None,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:55:        "qa": {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:56:            "bbox_geojson_url": f"http://127.0.0.1:8000/catalog/
+pointclouds/qa/{bbox_path.name}" if bbox_path.exists() else None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:57:        },
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:58:        "point_count": display_h["point_count"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:59:        "source": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:60:            "crs_missing_in_original": True,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:61:            "assumed_source_epsg": 28992
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:62:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:63:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:64:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:69:        item["analysis"] = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:70:            "epsg": analysis_h["epsg"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:71:            "crs_name": analysis_h["crs_name"],
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:72:            "url": f"http://127.0.0.1:8000/catalog/pointclouds/a
+nalysis/{analysis_path.name}",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:73:            "bbox_engineering": [aminx, aminy, amaxx, amaxy],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:74:            "z_range": [aminz, amaxz],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:75:            "scale": analysis_h["scale"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:76:            "offset": analysis_h["offset"]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:77:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:78:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:85:        "frontend_loads": "display.url",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:86:        "backend_analysis_uses": "analysis.url",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:87:        "display_crs": "EPSG:4326",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:88:        "raw_upload_policy": "disabled_for_large_or_crs_missing_
+las_laz"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:89:    },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:90:    "datasets": datasets
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:91:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:92:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:93:OUT.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:94:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:101:    print(f"- {d['id']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:102:    print(f"  display_epsg : {d['display']['epsg']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:103:    print(f"  analysis_epsg: {d['analysis']['epsg'] if d['analy
+sis'] else None}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:104:    print(f"  points       : {d['point_count']:,}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:105:    print(f"  bbox_url     : {d['qa']['bbox_geojson_url']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_catalog_manifest_fr
+om_copc.py:106:print("=" * 80)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+4:ROOT = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+5:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+6:RAW_DIR = ROOT / "data" / "POINTCLOUD"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+7:DISPLAY_DIR = ROOT / "data" / "catalog" / "pointclouds" / "display"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+8:ANALYSIS_DIR = ROOT / "data" / "catalog" / "pointclouds" / "analysis"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+9:OUT_JSON = ROOT / "data" / "catalog" / "conversion_plan.json"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+10:OUT_TXT = ROOT / "data" / "catalog" / "conversion_plan.txt"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+12:SOURCE_EPSG = 28992
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+13:DISPLAY_EPSG = 4326
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+14:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+15:raw_files = sorted(RAW_DIR.glob("*.laz"))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+17:items = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+18:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+19:for raw in raw_files:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+20:    base = raw.stem
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+21:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+22:    display_out = DISPLAY_DIR / f"{base}_DISPLAY_EPSG4326.copc.laz"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+23:    analysis_out = ANALYSIS_DIR / f"{base}_ANALYSIS_EPSG28992.copc.laz"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+24:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+25:    converted_display = display_out.exists()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+26:    converted_analysis = analysis_out.exists()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+27:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+28:    status = "ready" if converted_display and converted_analysis else "pend
+ing"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_conversion_plan.py:
+29:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:2:import json
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:3:from pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:4:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:5:import laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:6:import numpy as np
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:7:from pyproj import Transformer
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:8:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:9:ROOT = Path(__file__).resolve().parent.parent
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:10:MANIFEST = ROOT / "data" / "data" / "catalog" / "manifest.json"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:11:OUT_DIR = ROOT / "data" / "data" / "catalog" / "nearest_samples"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:13:OUT_DIR.mkdir(parents=True, exist_ok=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:14:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:15:print(f"[ROOT] {ROOT}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:16:print(f"[MANIFEST] {MANIFEST}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:17:print(f"[MANIFEST_EXISTS] {MANIFEST.exists()}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:34:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:35:def main():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:36:    if len(sys.argv) < 2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:37:        print("USAGE: python build_dataset_nearest_sample.py <datase
+t_id>")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:38:        sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:39:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:40:    dataset_id = sys.argv[1]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:41:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:42:    manifest = json.loads(MANIFEST.read_text(encoding="utf-8-sig"))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:43:    datasets = manifest.get("datasets", [])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:56:    in_path = url_to_local_path(analysis["url"])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:57:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:58:    if not in_path.exists():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:59:        print(f"ERROR: analysis COPC not found: {in_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:60:        sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:61:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:62:    OUT_DIR.mkdir(parents=True, exist_ok=True)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:63:    out_csv = OUT_DIR / f"{dataset_id}_nearest_sample_epsg{analysis_
+epsg}.csv"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:64:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:65:    target_count = 1_000_000
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:66:    transformer = Transformer.from_crs(analysis_epsg, 4326, always_x
+y=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:67:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:68:    print("=" * 100)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:69:    print("BUILD DATASET NEAREST SAMPLE")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:70:    print("=" * 100)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:71:    print(f"DATASET_ID   : {dataset_id}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:72:    print(f"INPUT        : {in_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:73:    print(f"ANALYSIS_EPSG: {analysis_epsg}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:74:    print(f"OUTPUT       : {out_csv}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:75:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:77:    seen = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:78:    kept = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:79:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:80:    with laspy.open(in_path) as reader:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:81:        total = reader.header.point_count
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:82:        step = max(1, total // target_count)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:83:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:84:        print(f"TOTAL_POINTS : {total:,}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:85:        print(f"SAMPLE_STEP  : {step}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:86:        print(f"TARGET_COUNT : ~{target_count:,}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:87:        print("-" * 100)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:88:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:89:        for points in reader.chunk_iterator(1_000_000):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:90:            x = points.x
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:91:            y = points.y
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:92:            z = points.z
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:93:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:94:            idx = np.arange(seen, seen + len(x))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:95:            mask = (idx % step) == 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:96:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:97:            sx = x[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_sam
+ple.py:98:            sy = y[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:1:import sys
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:2:from pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:3:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:4:import laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:5:import numpy as np
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:6:from pyproj import Transformer
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:7:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:8:def main():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:9:    if len(sys.argv) < 3:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:10:        print("USAGE: python build_nearest_point_sample.py <input.copc
+.laz> <output.csv>")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:11:        sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:13:    in_path = Path(sys.argv[1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:14:    out_path = Path(sys.argv[2])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:15:    out_path.parent.mkdir(parents=True, exist_ok=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:21:    transformer = Transformer.from_crs(28992, 4326, always_xy=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:22:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:23:    print("=" * 80)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:24:    print("BUILD NEAREST POINT SAMPLE")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:25:    print("=" * 80)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:26:    print(f"INPUT : {in_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:27:    print(f"OUTPUT: {out_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:28:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:29:    target_count = 500_000
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:30:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:31:    with laspy.open(in_path) as reader:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:32:        total = reader.header.point_count
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:33:        step = max(1, total // target_count)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:34:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:35:        print(f"TOTAL_POINTS : {total:,}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:36:        print(f"SAMPLE_STEP  : {step}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:37:        print(f"TARGET_COUNT : ~{target_count:,}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:38:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:39:        rows = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:40:        seen = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:41:        kept = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:42:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:43:        for points in reader.chunk_iterator(1_000_000):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:44:            x = points.x
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:45:            y = points.y
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:46:            z = points.z
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:47:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:48:            idx = np.arange(seen, seen + len(x))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:49:            mask = (idx % step) == 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:50:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:51:            sx = x[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_nearest_point_sampl
+e.py:52:            sy = y[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:1:i
+mport sys
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:2:f
+rom pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:3:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:4:i
+mport laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:5:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:6:d
+ef main():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:7: 
+   if len(sys.argv) < 2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:8: 
+       print("USAGE: python inspect_laz_header.py <input.las/laz>")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:9: 
+       sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:10:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:11:
+    path = Path(sys.argv[1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:12:
+    if not path.exists():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:13:
+        print(f"ERROR: file not found: {path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:14:
+        sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:15:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:16:
+    print("=" * 80)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:17:
+    print("LAS/LAZ HEADER INSPECTION")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:18:
+    print("=" * 80)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:19:
+    print(f"FILE              : {path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:20:
+    print(f"SIZE_MB           : {path.stat().st_size / 1024 / 1024:.2f}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:21:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:22:
+    with laspy.open(path) as reader:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:23:
+        header = reader.header
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:24:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:25:
+        print(f"VERSION           : {header.version}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:26:
+        print(f"POINT_FORMAT      : {header.point_format}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:27:
+        print(f"POINT_COUNT       : {header.point_count:,}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:28:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:29:
+        print(f"SCALE             : {header.scales}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:30:
+        print(f"OFFSET            : {header.offsets}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:31:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:32:
+        print(f"MIN_XYZ           : {header.mins}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\inspect_laz_header.py:33:
+        print(f"MAX_XYZ           : {header.maxs}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:2:import 
+sys
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:3:from pa
+thlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:4:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:5:import 
+laspy
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:6:from py
+proj import Transformer
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:7:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:8:def mai
+n():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:9:    if 
+len(sys.argv) < 2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:10:      
+  print("USAGE: python make_copc_qa.py <input.copc.laz>")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:11:      
+  sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:13:    pa
+th = Path(sys.argv[1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:14:    if
+ not path.exists():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:15:      
+  print(f"ERROR: file not found: {path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:16:      
+  sys.exit(1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:18:    ou
+t_dir = path.parent.parent / "qa"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:19:    ou
+t_dir.mkdir(parents=True, exist_ok=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:20:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:21:    wi
+th laspy.open(path) as reader:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:22:      
+  h = reader.header
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:23:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:24:      
+  minx, miny, minz = map(float, h.mins)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:25:      
+  maxx, maxy, maxz = map(float, h.maxs)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:26:      
+  cx = (minx + maxx) / 2.0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:27:      
+  cy = (miny + maxy) / 2.0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:49:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:50:      
+  report = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:51:      
+      "file": str(path),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:52:      
+      "point_count": int(h.point_count),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:53:      
+      "version": str(h.version),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:54:      
+      "point_format": str(h.point_format.id),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:55:      
+      "scale": [float(v) for v in h.scales],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:56:      
+      "offset": [float(v) for v in h.offsets],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:57:      
+      "epsg": epsg,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:58:      
+      "crs_name": crs.name if crs else None,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:59:      
+      "bounds_epsg28992": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:60:      
+          "minx": minx,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:83:      
+              "type": "Feature",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:84:      
+              "properties": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:85:      
+                  "name": path.name,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:86:      
+                  "type": "copc_bbox",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:87:      
+                  "epsg": epsg,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:88:      
+                  "point_count": int(h.point_count),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:89:      
+                  "width_m_x": maxx - minx,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:90:      
+                  "height_m_y": maxy - miny
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:91:      
+              },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:92:      
+              "geometry": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:93:      
+                  "type": "Polygon",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:94:      
+                  "coordinates": [corners_wgs84]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:98:      
+              "type": "Feature",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:99:      
+              "properties": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:100:     
+                   "name": path.name,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:101:     
+                   "type": "copc_center",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:102:     
+                   "epsg": epsg
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:103:     
+               },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:104:     
+               "geometry": {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:105:     
+                   "type": "Point",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:106:     
+                   "coordinates": [center_lon, center_lat]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:107:     
+               }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:108:     
+           }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:109:     
+       ]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:110:     
+   }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:111:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:116:    g
+eojson_path.write_text(json.dumps(geojson, indent=2), encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:117:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:118:    p
+rint("=" * 80)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:119:    p
+rint("COPC QA REPORT")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:120:    p
+rint("=" * 80)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:121:    p
+rint(f"INPUT          : {path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:122:    p
+rint(f"EPSG           : {report['epsg']}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:123:    p
+rint(f"CRS            : {report['crs_name']}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:124:    p
+rint(f"POINT_COUNT    : {report['point_count']:,}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:125:    p
+rint(f"WIDTH_X_M      : {report['bounds_epsg28992']['width_m_x']:.3f}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:126:    p
+rint(f"HEIGHT_Y_M     : {report['bounds_epsg28992']['height_m_y']:.3f}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:127:    p
+rint(f"Z_RANGE_M      : {report['bounds_epsg28992']['z_range_m']:.3f}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:128:    p
+rint(f"CENTER_LON_LAT : {center_lon:.8f}, {center_lat:.8f}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:129:    p
+rint(f"REPORT_JSON    : {report_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\make_copc_qa.py:130:    p
+rint(f"BBOX_GEOJSON   : {geojson_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:12:from py
+proj import Transformer
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:13:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:14:ROOT = 
+Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:15:SAMPLE_
+DIR = ROOT / "data" / "data" / "catalog" / "nearest_samples"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:16:DATA_DI
+R   = ROOT / "data" / "data"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:17:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:18:app = F
+astAPI(title="POINTCLOUD_VIEWER Dataset Nearest Point API")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:19:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:20:app.add
+_middleware(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:21:    COR
+SMiddleware,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:22:    all
+ow_origins=["*"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:23:    all
+ow_credentials=True,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:24:    all
+ow_methods=["*"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:28:cache: 
+Dict[str, Dict[str, Any]] = {}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:29:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:30:MIME_MA
+P = {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:31:    ".l
+az":  "application/octet-stream",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:32:    ".c
+opc": "application/octet-stream",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:33:    ".j
+son": "application/json",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:34:    ".c
+sv":  "text/csv",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:35:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:36:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:37:@app.ap
+i_route("/files/{file_path:path}", methods=["GET","HEAD"])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:38:async d
+ef serve_file(file_path: str, request: Request):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:76:       
+     headers={"Accept-Ranges": "bytes", "Content-Length": str(file_size)},
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:77:       
+ )
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:78:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:79:def lis
+t_sample_files():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:80:    ret
+urn sorted(SAMPLE_DIR.glob("*_nearest_sample_epsg*.csv"))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:81:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:82:def par
+se_dataset_id_and_epsg(path: Path):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:83:    nam
+e = path.name
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:84:    m =
+ re.match(r"(.+)_nearest_sample_epsg(\d+)\.csv$", name)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:85:    if 
+not m:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:86:       
+ return None, None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:87:    ret
+urn m.group(1), int(m.group(2))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:88:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:89:def fin
+d_sample_path(dataset_id: str) -> Path:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:90:    for
+ p in list_sample_files():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:91:       
+ did, _epsg = parse_dataset_id_and_epsg(p)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:92:       
+ if did == dataset_id:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:93:       
+     return p
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:94:    rai
+se HTTPException(status_code=404, detail=f"nearest sample not found for datase
+t_id={dataset_id}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:95:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:96:def loa
+d_dataset_index(dataset_id: str):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:97:    if 
+dataset_id in cache:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:98:       
+ return cache[dataset_id]
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:99:    csv
+_path = find_sample_path(dataset_id)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:100:    _d
+id, epsg = parse_dataset_id_and_epsg(csv_path)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:101:    df
+ = pd.read_csv(csv_path)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:102:    x_
+col = f"x_{epsg}"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:103:    y_
+col = f"y_{epsg}"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:104:    if
+ x_col not in df.columns or y_col not in df.columns or "z" not in df.columns:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:105:      
+  raise HTTPException(status_code=500, detail=f"invalid nearest sample columns
+ for {dataset_id}: {list(df.columns)}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:106:    xy
+ = df[[x_col, y_col]].to_numpy(dtype=np.float64)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:107:    tr
+ee = cKDTree(xy)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:108:    tr
+ansformer = Transformer.from_crs(4326, epsg, always_xy=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:109:    it
+em = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:110:      
+  "dataset_id": dataset_id, "epsg": epsg, "csv": str(csv_path),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:111:      
+  "rows": int(len(df)), "df": df, "tree": tree,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:116:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:117:@app.g
+et("/health")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:118:def he
+alth():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:119:    sa
+mples = []
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:120:    fo
+r p in list_sample_files():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:121:      
+  did, epsg = parse_dataset_id_and_epsg(p)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:122:      
+  samples.append({"dataset_id": did, "epsg": epsg, "path": str(p), "size_mb": 
+round(p.stat().st_size / 1024 / 1024, 3)})
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:123:    re
+turn {"status": "ok", "sample_count": len(samples), "cached_count": len(cache)
+, "samples": samples}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:124:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:125:@app.g
+et("/nearest")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:126:def ne
+arest(dataset_id: str = Query(...), lon: float = Query(...), lat: float = Quer
+y(...)):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:127:    id
+xdata = load_dataset_index(dataset_id)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:128:    x,
+ y = idxdata["transformer"].transform(lon, lat)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:129:    di
+st, idx = idxdata["tree"].query([x, y], k=1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:130:    ro
+w = idxdata["df"].iloc[int(idx)]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:131:    re
+turn {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:132:      
+  "dataset_id": dataset_id, "analysis_epsg": idxdata["epsg"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:133:      
+  "query": {"lon": lon, "lat": lat, "x": float(x), "y": float(y)},
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:134:      
+  "nearest": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:135:      
+      "lon": float(row["lon"]), "lat": float(row["lat"]),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:136:      
+      "x": float(row[idxdata["x_col"]]), "y": float(row[idxdata["y_col"]]),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:137:      
+      "z": float(row["z"]), "distance_xy_m": float(dist),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:138:      
+  },
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:139:      
+  "sample": {"rows": idxdata["rows"], "csv": idxdata["csv"]}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:140:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:141:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:142:MANIFE
+ST_PATH = ROOT / "data" / "data" / "catalog" / "manifest.json"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:143:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:144:@app.g
+et("/geojson/datasets")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:145:def ge
+ojson_datasets():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:169:      
+          "z_min":    ds.get("display", {}).get("z_range", [None])[0],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:170:      
+          "z_max":    ds.get("display", {}).get("z_range", [None, None])[1],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:171:      
+          "center":   ds.get("display", {}).get("center_wgs84"),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:172:      
+          "copc_url": ds.get("display", {}).get("url"),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:173:      
+      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:174:      
+  })
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:175:    re
+turn {"type": "FeatureCollection", "features": features}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:176:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:177:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:178:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:199:    pe
+rp  = np.abs(px*nx + py*ny)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:200:    ma
+sk  = (along >= 0) & (along <= line_len) & (perp <= width_m/2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:201:    if
+ mask.sum() == 0:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:202:      
+  raise HTTPException(status_code=404, detail="No points found along section")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:203:    se
+l_along = along[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:204:    se
+l_z     = df["z"].values[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:205:    bi
+n_edges   = np.linspace(0, line_len, bins+1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:206:    bi
+n_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:207:    pr
+ofile = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:208:    fo
+r i in range(bins):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:209:      
+  in_bin = (sel_along >= bin_edges[i]) & (sel_along < bin_edges[i+1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:210:      
+  if in_bin.sum() > 0:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:211:      
+      profile.append({"d": round(float(bin_centers[i]),3), "z": round(float(se
+l_z[in_bin].mean()),3)})
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:212:    re
+turn {"dataset_id": dataset_id, "line_length_m": round(line_len,3),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:213:      
+      "points_used": int(mask.sum()), "profile": profile}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:1:from pathl
+ib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:3:p = Path(r
+"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_samp
+le.py")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:5:txt = p.re
+ad_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:7:txt = txt.
+replace(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:8:    'MANIF
+EST.read_text(encoding="utf-8")',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_bom.py:9:    'MANIF
+EST.read_text(encoding="utf-8-sig")'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:71:      setStatus("loading");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:72:      setMessage(`Loading checked datasets: ${datasets.length}`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:73:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:74:      lidarControl.unloadPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:75:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:76:      const loaded: string[] = [];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:77:      const failed: string[] = [];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:78:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:79:      for (const dataset of datasets) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:80:        try {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:81:          await lidarControl.loadPointCloud(dataset.display.url, { load
+ingMode: "dynamic" });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:82:          loaded.push(dataset.id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:83:        } catch (error) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:84:          console.error(`Dataset load failed: ${dataset.id}`, error);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:85:          failed.push(dataset.id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:86:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:87:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:88:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:89:      lidarControl.flyToPointCloud();
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:90:      refreshLoadedPointClouds();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:91:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:92:      setStatus(failed.length > 0 ? "error" : "loaded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:93:      setMessage(`Loaded checked: ${loaded.length} | Failed: ${failed.l
+ength}`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:94:    } catch (error) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:95:      console.error(error);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:96:      setStatus("error");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:105:    print("MULTI_LOAD_FUNCTIONS_ADDED=1")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:106:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:107:# 4) Dataset Catalog UI bloğunu checkbox yapısına çevir
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:108:pattern = r'<details open className="tool-section">\s*<summary>Dataset
+ Catalog</summary>[\s\S]*?</details>'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:109:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:110:new_ui = r'''<details open className="tool-section">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:111:              <summary>Dataset Catalog</summary>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:112:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:113:              <div className="tool-row">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:114:                <button onClick={loadCatalog}>Refresh</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:115:                <button onClick={loadCheckedDatasets}>Load Checked</bu
+tton>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:116:                <button onClick={() => zoomToPointCloud()}>Zoom</butto
+n>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:117:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:118:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:119:              <div className="tool-row">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:120:                <button onClick={checkAllDatasets}>Check All</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:121:                <button onClick={clearCheckedDatasets}>Clear Checks</b
+utton>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:122:                <button onClick={refreshLoadedPointClouds}>Loaded</but
+ton>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:123:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:124:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:125:              <div className="catalog-count">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:126:                Catalog: {catalogDatasets.length} | Checked: {checkedD
+atasetIds.length}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:127:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:128:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:129:              <div className="checkbox-catalog">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:130:                {catalogDatasets.length === 0 ? (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:131:                  <div className="mini-note">Click Refresh to read man
+ifest.</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:132:                ) : (
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:133:                  catalogDatasets.map((dataset: any) => (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:134:                    <label className="dataset-check-row" key={dataset.
+id}>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:135:                      <input
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:136:                        type="checkbox"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:137:                        checked={checkedDatasetIds.includes(dataset.id
+)}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:138:                        onChange={() => toggleDatasetChecked(dataset.i
+d)}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:139:                      />
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:140:                      <span className="dataset-check-text">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:141:                        <strong>{dataset.name ?? dataset.id}</strong>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:142:                        <small>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:143:                          {dataset.point_count ? Number(dataset.point_
+count).toLocaleString() : "unknown"} pts |
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:144:                          EPSG {dataset.display?.epsg ?? "?"}/{dataset
+.analysis?.epsg ?? "?"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:145:                        </small>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:146:                      </span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:147:                    </label>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:148:                  ))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_catalog_multiselect
+.py:149:                )}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:7:
+tsx = tsx_path.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:8:
+css = css_path.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:9:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:10
+:old_pattern = r'<section className="panel">\s*<h2>Measurement</h2>[\s\S]*?</s
+ection>'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:11
+:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:12
+:new_panel = r'''
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:13
+:<section className="panel compact-panel">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:14
+:          <h2>Measurement</h2>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:15
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:16
+:          <div className="tool-button-grid">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:17
+:            <button onClick={() => setMeasureMode(true)}>Measure ON</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:18
+:            <button onClick={() => setMeasureMode(false)}>OFF</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:19
+:            <button onClick={clearMeasurement}>Clear</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:20
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:21
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:22
+:          <div className="tool-button-grid">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:23
+:            <button onClick={() => setMeasureBackendEnabled(true)}>Z API ON</
+button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:24
+:            <button onClick={() => setMeasureBackendEnabled(false)}>Z API OFF
+</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:25
+:            <button onClick={() => setMeasureResult("No measurement.")}>Reset
+</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:26
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:27
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:28
+:          <div className="compact-status">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:29
+:            <div><strong>Mode:</strong> {measureMode ? "ON" : "OFF"} | <stron
+g>Pts:</strong> {measurePoints.length}/2 | <strong>Z:</strong> {measureBackend
+Enabled ? "ON" : "OFF"}</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:30
+:            <div>{measureResult}</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:31
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:32
+:        </section>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:33
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:34
+:        <section className="panel compact-panel">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:35
+:          <h2>Railway Analysis Tools</h2>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:36
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:37
+:          <div className="tool-button-grid">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:38
+:            <button title="Detect vertical clearance against selected railway
+ reference.">Clearance</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:39
+:            <button title="Filter points inside rail corridor buffer.">Corrid
+or</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:40
+:            <button title="Draw cross-section line and extract profile.">Cros
+s Section</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:41
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:42
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:43
+:          <div className="tool-button-grid">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:44
+:            <button title="Zoom to loaded point cloud from list above.">Zoom 
+PC</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:45
+:            <button title="Export measurements and analysis results to JSON."
+>Export JSON</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:46
+:            <button title="Reset active railway analysis layers.">Reset Tools
+</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:47
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:48
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:49
+:          <div className="compact-status">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:50
+:            Next implementation order: Corridor Buffer -> Cross Section -> Cl
+earance -> Export JSON.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:51
+:          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:52
+:        </section>'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:53
+:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:54
+:tsx, count = re.subn(old_pattern, new_panel, tsx, count=1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:55
+:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_compact_tools.py:56
+:if count != 1:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:4:path = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\src\
+RailwayLidarViewer.tsx")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:5:text = path.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:6:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:7:pattern = r'const updateDynamicPointSize = \(\) => \{[\s\S]*?lidarControl
+\.setPointSize\(size\);\s*\};\s*updateDynamicPointSize\(\);\s*map\.on\("zoom",
+ updateDynamicPointSize\);'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:8:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:9:replacement = '''const updateDynamicPointSize = () => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:10:        const zoom = map.getZoom();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:12:        let size = 0.08;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:13:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:14:        if (zoom < 8) size = 0.03;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:15:        else if (zoom < 10) size = 0.06;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:19:        else if (zoom < 18) size = 0.90;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:20:        else size = 1.50;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:21:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:22:        lidarControl.setPointSize(size);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:23:      };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:24:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:25:      updateDynamicPointSize();
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:26:      map.on("zoom", updateDynamicPointSize);
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:27:      map.on("zoomend", updateDynamicPointSize);'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:28:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:29:new_text, count = re.subn(pattern, replacement, text)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:30:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:31:path.write_text(new_text, encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:32:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_dynamic_point_size.
+py:33:print(f"DYNAMIC_POINT_SIZE_PATCHED={count}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:2:with ope
+n(path, "r", encoding="utf-8") as f:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:3:    tsx 
+= f.read()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:4:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:5:# Fix 1:
+ Default dataset -> _26 (has nearest sample CSV)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:6:tsx = ts
+x.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:7:    "Sca
+nner2_27_DISPLAY_EPSG4326.copc.laz",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:8:    "Sca
+nner2_26_DISPLAY_EPSG4326.copc.laz"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:9:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:10:tsx = t
+sx.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:11:    "Sc
+anner2_27_DISPLAY_EPSG4326.copc_bbox_wgs84.geojson",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:12:    "Sc
+anner2_26_DISPLAY_EPSG4326.copc_bbox_wgs84.geojson"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:13:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:14:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:15:# Fix 2
+: Markers always visible (z fallback to 0)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:16:tsx = t
+sx.replace(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:17:    'if
+(valid.length>0){\n      layers.push(new ScatterplotLayer({\n        id:"msr-p
+ts",data:valid,\n        getPosition:(p:any)=>[p.lon,p.lat,p.z],',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:18:    'if
+(msrPts.length>0){\n      layers.push(new ScatterplotLayer({\n        id:"msr-
+pts",data:msrPts,\n        getPosition:(p:any)=>[p.lon,p.lat,p.z??0],'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:30:    '[.
+..valid.map((p:any)=>[p.lon,p.lat,p.z??0]),[valid[0].lon,valid[0].lat,valid[0]
+.z??0]];'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:31:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:32:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:33:# Fix 5
+: Auto-load catalog on map ready + auto-select dataset with nearest sample
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:34:old = '
+setStatus("map-ready");setMsg("Map ready.");\n      try{lidar.unloadPointCloud
+();'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:35:new = (
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:36:    'se
+tStatus("map-ready");setMsg("Map ready.");\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:37:    '  
+    try{\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:38:    '  
+      const mr=await fetch(MANIFEST);const mj=await mr.json();const dss=mj.dat
+asets??[];\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:39:    '  
+      setCatalog(dss);\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:40:    '  
+      const preferred=dss.find((d:any)=>d.id.includes("Scanner2_26"))||dss[0];
+\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:43:    '  
+        if(preferred?.qa?.bbox_geojson_url)setBboxUrl(preferred.qa.bbox_geojso
+n_url);}\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:44:    '  
+      setMsg(`Catalog: ${dss.length} datasets | Active: ${preferred?.id??"-"}`
+);\n'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:45:    '  
+    }catch{}\n'
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:46:    '  
+    try{lidar.unloadPointCloud();'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:47:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:48:if old 
+in tsx:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:49:    tsx
+ = tsx.replace(old, new)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:50:    pri
+nt("FIX5_CATALOG=OK")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:51:else:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_fixes.py:52:    pri
+nt("FIX5_NOT_FOUND - check exact string")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:11:        setMsg(`Catalog: ${dss.length} datasets | Active: ${preferred?.i
+d??"-"}`);'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:13:new = '''const preferred =
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:14:          dss.find((d:any)=>d?.nearest_sample?.available===true)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:15:          || dss[0];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:17:        if(preferred){
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:18:          setSelDs(preferred.id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:19:          selDsRef.current=preferred.id;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_frontend_preferred.
+py:20:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:1:from 
+pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:3:p = P
+ath(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest
+_sample.py")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:5:txt =
+ p.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:7:txt =
+ txt.replace(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:8:    '
+local_path = ROOT / "data" / rel',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_localmap.py:9:    '
+local_path = ROOT / "data" / "data" / rel'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:7:# Default dataset artık catalog manifestteki hazır dataset olacak
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:8:text = text.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:9:    'http://127.0.0.1:8000/copc/adj_3D_Job_20251219_0826_Track02_S
+canner1_8_EPSG4326_DISPLAY.copc.laz',
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:10:    'http://127.0.0.1:8000/catalog/pointclouds/display/corr_Job_2
+0260303_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.copc.laz'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:11:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:12:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:13:text = text.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:14:    'http://127.0.0.1:8000/qa/adj_3D_Job_20251219_0826_Track02_Sc
+anner1_8_EPSG4326_DISPLAY.copc_bbox_wgs84.geojson',
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:15:    'http://127.0.0.1:8000/catalog/pointclouds/qa/corr_Job_202603
+03_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.copc_bbox_wgs84.geojson'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:16:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:17:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:18:# Manifest URL sabiti ekle
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:19:if 'const MANIFEST_URL =' not in text:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:20:    text = text.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:21:        'const DEFAULT_BBOX_URL =\n  "http://127.0.0.1:8000/catal
+og/pointclouds/qa/corr_Job_20260303_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.
+copc_bbox_wgs84.geojson";',
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:22:        'const DEFAULT_BBOX_URL =\n  "http://127.0.0.1:8000/catal
+og/pointclouds/qa/corr_Job_20260303_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.
+copc_bbox_wgs84.geojson";\n\nconst MANIFEST_URL = "http://127.0.0.1:8000/catal
+og/manifest.json";'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:23:    )
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:24:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:25:# selectedFiles state yerine catalog state
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:26:text = re.sub(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:27:    r'\s*const \[selectedFiles, setSelectedFiles\] = useState<Fil
+e\[\]>\(\[\]\);',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:28:    '\n  const [catalogDatasets, setCatalogDatasets] = useState<a
+ny[]>([]);\n  const [selectedDatasetId, setSelectedDatasetId] = useState<strin
+g>("");',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:29:    text
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:30:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:31:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:32:# loadLocalPointCloud fonksiyonunu manifest fonksiyonlarıyla deği
+ştir
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:33:pattern_func = r'\s*const loadLocalPointCloud = async \(\) => \{[
+\s\S]*?\n  \};\n\n  const loadBboxLayer = async \(\) => \{'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:34:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:35:replacement_func = r'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:36:  const loadCatalog = async () => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:37:    try {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:38:      const response = await fetch(MANIFEST_URL);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:39:      if (!response.ok) throw new Error(`HTTP ${response.status}`
+);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:78:      setStatus("loading");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:79:      setMessage(`Loading dataset: ${dataset.id}`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:80:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:81:      lidarControl.unloadPointCloud();
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:82:      await lidarControl.loadPointCloud(dataset.display.url, { lo
+adingMode: "full" });
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:83:      lidarControl.flyToPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:84:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:85:      if (dataset?.qa?.bbox_geojson_url) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:86:        setBboxUrl(dataset.qa.bbox_geojson_url);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:87:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:88:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:89:      refreshLoadedPointClouds();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:90:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:91:      setStatus("loaded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:92:      setMessage(`Dataset loaded: ${dataset.id}`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:93:    } catch (error) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:94:      console.error(error);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:95:      setStatus("error");
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:96:      setMessage("Dataset load failed. Check COPC URL, Range supp
+ort, CRS/display conversion.");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:97:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:98:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:99:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:100:  const loadSelectedDataset = async () => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:101:    const dataset = catalogDatasets.find((d: any) => d.id === se
+lectedDatasetId);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:102:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:113:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:114:text, count_func = re.subn(pattern_func, replacement_func, text)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:115:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:116:# Point Clouds UI bloğunu Manifest Catalog bloğuyla değiştir
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:117:pattern_ui = r'<details open className="tool-section">\s*<summar
+y>Point Clouds</summary>[\s\S]*?</details>'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:118:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:119:replacement_ui = r'''<details open className="tool-section">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:120:              <summary>Dataset Catalog</summary>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:121:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:122:              <div className="tool-row">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:123:                <button onClick={loadCatalog}>Refresh Catalog</b
+utton>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:124:                <button onClick={loadSelectedDataset}>Load Datas
+et</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:125:                <button onClick={() => zoomToPointCloud()}>Zoom<
+/button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:126:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:127:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:128:              <select
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:129:                className="catalog-select"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:130:                value={selectedDatasetId}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:131:                onChange={(event) => setSelectedDatasetId(event.
+target.value)}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:132:              >
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:133:                <option value="">Select dataset</option>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:134:                {catalogDatasets.map((dataset: any) => (
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:135:                  <option value={dataset.id} key={dataset.id}>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:138:                ))}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:139:              </select>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:140:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:141:              <div className="tool-row">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:142:                <button onClick={() => showPointCloudMetadata()}
+>Info</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:143:                <button onClick={refreshLoadedPointClouds}>Refre
+sh Loaded</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:144:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:145:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:146:              <div className="mini-list">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:147:                {catalogDatasets.length === 0 ? (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:148:                  <div className="mini-note">No catalog loaded. 
+Click Refresh Catalog.</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:149:                ) : (
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:150:                  catalogDatasets.map((dataset: any) => (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:151:                    <div className="mini-item" key={dataset.id}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:152:                      <div className="mini-title">{dataset.name 
+?? dataset.id}</div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:153:                      <div className="mini-note">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:154:                        Points: {dataset.point_count ? Number(da
+taset.point_count).toLocaleString() : "unknown"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:155:                        <br />
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:156:                        Display EPSG: {dataset.display?.epsg ?? 
+"unknown"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:157:                        <br />
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:158:                        Analysis EPSG: {dataset.analysis?.epsg ?
+? "none"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:159:                      </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:160:                      <div className="mini-actions">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:161:                        <button onClick={() => loadDataset(datas
+et)}>Load</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:162:                        <button onClick={() => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:163:                          setSelectedDatasetId(dataset.id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:164:                          if (dataset?.qa?.bbox_geojson_url) set
+BboxUrl(dataset.qa.bbox_geojson_url);
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:165:                          zoomToPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:166:                        }}>Zoom</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:167:                      </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:168:                    </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:169:                  ))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:170:                )}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_catalog_fr
+ontend.py:171:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:2:from pathlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:3:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:4:manifest_path = Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\data\data
+\catalog\manifest.json")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:5:nearest_dir = Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\data\data\c
+atalog\nearest_samples")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:7:manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:8:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:9:count_yes = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:10:count_no = 0
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:13:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:14:    dsid = ds["id"]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:15:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:16:    sample_name = f"{dsid}_nearest_sample_epsg28992.csv"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:17:    sample_path = nearest_dir / sample_name
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:18:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:19:    has_sample = sample_path.exists()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:20:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:21:    ds["nearest_sample"] = {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:22:        "available": has_sample,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:23:        "url": (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:24:            f"http://127.0.0.1:8765/files/catalog/nearest_samples/{sample_
+name}"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:25:            if has_sample else None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:26:        )
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:27:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:28:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:29:    if has_sample:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:30:        count_yes += 1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:31:    else:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:32:        count_no += 1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:33:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:34:manifest_path.write_text(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:35:    json.dumps(manifest, indent=2),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:37:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:38:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:39:print(f"UPDATED_OK")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:40:print(f"WITH_SAMPLE={count_yes}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_manifest_samples.py
+:41:print(f"WITHOUT_SAMPLE={count_no}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:1:from pat
+hlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:3:path = P
+ath(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest
+_sample.py")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:5:txt = pa
+th.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:7:old = ''
+'ROOT = Path(r"C:\\Users\\ahmet.kurt\\Desktop\\POINTCLOUD_VIEWER")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:8:MANIFEST
+ = ROOT / "data" / "catalog" / "manifest.json"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:9:OUT_DIR 
+= ROOT / "data" / "catalog" / "nearest_samples"'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:10:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:11:new = '
+''ROOT = Path(__file__).resolve().parent.parent
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:12:MANIFES
+T = ROOT / "data" / "data" / "catalog" / "manifest.json"
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:13:OUT_DIR
+ = ROOT / "data" / "data" / "catalog" / "nearest_samples"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:14:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:15:OUT_DIR
+.mkdir(parents=True, exist_ok=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:17:print(f
+"[ROOT] {ROOT}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:18:print(f
+"[MANIFEST] {MANIFEST}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_paths.py:19:print(f
+"[MANIFEST_EXISTS] {MANIFEST.exists()}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:5:txt = p.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:7:txt = txt.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:8:    'const DEFAULT_COPC = `${BACKEND}/files/catalog/pointclouds/dis
+play/corr_Job_20260303_0808_Track11_Scanner2_26_DISPLAY_EPSG4326.copc.laz`;',
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:9:    'const DEFAULT_COPC = "";'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:10:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:12:txt = txt.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:13:    'const DEFAULT_BBOX = `${BACKEND}/files/catalog/pointclouds/qa
+/corr_Job_20260303_0808_Track11_Scanner2_26_DISPLAY_EPSG4326.copc_bbox_wgs84.g
+eojson`;',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:14:    'const DEFAULT_BBOX = "";'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:15:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:17:txt = txt.replace(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:18:    'try{lidar.unloadPointCloud();await lidar.loadPointCloud(DEFAU
+LT_COPC,{loadingMode:"full"});lidar.flyToPointCloud();}',
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:19:    '''try{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:20:        if(preferred?.display?.url){
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:21:          lidar.unloadPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:22:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:23:          await lidar.loadPointCloud(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:24:            preferred.display.url,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:25:            {loadingMode:"full"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:26:          );
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:27:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:28:          lidar.flyToPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:29:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:30:      }'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:31:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:32:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:33:p.write_text(txt, encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_hardcoded_st
+artup.py:34:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:4
+:path = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\src\Rail
+wayLidarViewer.tsx")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:5
+:text = path.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:6
+:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:7
+:pattern = r'\s*<section className="panel">\s*<h2>Railway MVP Modules</h2>[\s\
+S]*?</section>\s*(?=</aside>)'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:8
+:new_text, count = re.subn(pattern, "\n", text)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:9
+:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:1
+0:path.write_text(new_text, encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:1
+1:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_remove_modules.py:1
+2:print(f"REMOVED_MODULE_PANELS={count}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:74:    print("ACTIVE_DATASET_ALREADY_EXISTS=1")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:75:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:76:# 4) Dataset / CRS QA panelini seçili dataset bilgisiyle değiştir
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:77:pattern = r'<details className="tool-section">\s*<summary>Dataset / CRS
+ QA</summary>[\s\S]*?</details>'
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:78:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:79:new_qa = r'''<details className="tool-section">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:80:              <summary>Dataset / CRS QA</summary>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:81:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:82:              <div className="mini-note">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:83:                <strong>Active dataset:</strong><br />
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:84:                {activeDataset?.name ?? activeDataset?.id ?? "none"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:85:                <br /><br />
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:86:                <strong>Points:</strong> {activeDataset?.point_count ? 
+Number(activeDataset.point_count).toLocaleString() : "unknown"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:87:                <br />
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:88:                <strong>Display EPSG:</strong> {activeDataset?.display?
+.epsg ?? "unknown"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:89:                <br />
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:90:                <strong>Analysis EPSG:</strong> {activeDataset?.analysi
+s?.epsg ?? "unknown"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:91:              </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:92:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:93:              <textarea value={bboxUrl} onChange={(e) => setBboxUrl(e.t
+arget.value)} spellCheck={false} rows={3} />
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:94:              <button className="full-width-button" onClick={loadBboxLa
+yer}>Load Active BBOX</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:95:            </details>'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:96:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:97:text, count = re.subn(pattern, new_qa, text, count=1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:98:print(f"QA_UI_PATCHED={count}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:99:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_selected_dataset_qa
+.py:100:path.write_text(text, encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:1:from pa
+thlib import Path
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:3:p = Pat
+h(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\build_dataset_nearest_s
+ample.py")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:5:txt = p
+.read_text(encoding="utf-8")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:7:old = '
+''def url_to_local_path(url: str) -> Path:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:8:    mar
+ker = "http://127.0.0.1:8000/"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_urlmap.py:9:    if 
+not url.startswith(marker):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:1:import re, 
+math
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:2:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:3:path = r"C:
+\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:4:with open(p
+ath, "r", encoding="utf-8") as f:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:5:    content
+ = f.read()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:6:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:7:if "import 
+math" not in content:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:8:    content
+ = content.replace("import numpy as np", "import math\nimport numpy as np")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:9:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:10:endpoint =
+ '''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:12:@app.get("
+/cross_section")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:13:def cross_
+section(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:14:    datase
+t_id: str = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:15:    lon1: 
+float = Query(...), lat1: float = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:16:    lon2: 
+float = Query(...), lat2: float = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:32:    perp  
+= np.abs(px*nx + py*ny)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:33:    mask  
+= (along >= 0) & (along <= line_len) & (perp <= width_m/2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:34:    if mas
+k.sum() == 0:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:35:        ra
+ise HTTPException(status_code=404, detail="No points found along section")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:36:    sel_al
+ong = along[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:37:    sel_z 
+    = df["z"].values[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:38:    bin_ed
+ges   = np.linspace(0, line_len, bins+1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:39:    bin_ce
+nters = (bin_edges[:-1] + bin_edges[1:]) / 2
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:40:    profil
+e = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:41:    for i 
+in range(bins):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:42:        in
+_bin = (sel_along >= bin_edges[i]) & (sel_along < bin_edges[i+1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:43:        if
+ in_bin.sum() > 0:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:44:          
+  profile.append({"d": round(float(bin_centers[i]),3), "z": round(float(sel_z[
+in_bin].mean()),3)})
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:45:    return
+ {"dataset_id": dataset_id, "line_length_m": round(line_len,3),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:46:          
+  "points_used": int(mask.sum()), "profile": profile}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:47:'''
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:48:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:49:if "/cross
+_section" not in content:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:50:    conten
+t += endpoint
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:51:    with o
+pen(path, "w", encoding="utf-8") as f:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:52:        f.
+write(content)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:53:    print(
+"CROSS_SECTION_ADDED=OK")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:54:else:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\patch_xs.py:55:    print(
+"CROSS_SECTION_ALREADY_EXISTS")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+0:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+1:    analysis_pipeline = [
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+2:        {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+3:            "type": "readers.las",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+4:            "filename": str(raw).replace("\\", "/")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+5:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+6:        {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+7:            "type": "writers.copc",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+8:            "filename": str(analysis_out).replace("\\", "/"),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:4
+9:            "a_srs": "EPSG:28992",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:5
+0:            "scale_x": 0.001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:5
+1:            "scale_y": 0.001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:5
+2:            "scale_z": 0.001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:5
+3:            "offset_x": 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:5
+9:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+0:    display_pipeline = [
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+1:        {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+2:            "type": "readers.las",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+3:            "filename": str(raw).replace("\\", "/")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+4:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+5:        {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+6:            "type": "filters.reprojection",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+7:            "in_srs": "EPSG:28992",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+8:            "out_srs": "EPSG:4326"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:6
+9:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+0:        {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+1:            "type": "writers.copc",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+2:            "filename": str(display_out).replace("\\", "/"),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+3:            "a_srs": "EPSG:4326",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+4:            "scale_x": 0.00000001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+5:            "scale_y": 0.00000001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+6:            "scale_z": 0.001,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\run_batch_conversion.py:7
+7:            "offset_x": "auto",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:10:impor
+t "maplibre-gl-lidar/style.css";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:11:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:12:const
+ BACKEND = "http://127.0.0.1:8765";
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:13:const
+ DEFAULT_COPC = `${BACKEND}/files/catalog/pointclouds/display/corr_Job_2026030
+3_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.copc.laz`;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:14:const
+ DEFAULT_BBOX = `${BACKEND}/files/catalog/pointclouds/qa/corr_Job_20260303_080
+8_Track11_Scanner2_27_DISPLAY_EPSG4326.copc_bbox_wgs84.geojson`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:15:const
+ MANIFEST    = `${BACKEND}/files/catalog/manifest.json`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:16:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:17:type 
+ViewerStatus = "idle"|"map-ready"|"loading"|"loaded"|"error";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:18:type 
+BasemapMode  = "dark"|"osm"|"none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:19:type 
+MeasureType  = "length"|"area"|"volume";
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:20:type 
+ActiveMode   = "none"|"measure"|"xsection";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:21:inter
+face MP { lon:number; lat:number; z:number|null; }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:22:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:23:funct
+ion calcResult(pts:MP[], type:MeasureType):string {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:24:  if 
+(pts.length<2) return `${pts.length} pt — click on point cloud`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:25:  if 
+(type==="length") {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:26:    l
+et d2=0,d3=0;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:27:    f
+or (let i=1;i<pts.length;i++){
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:28:     
+ const dH=new maplibregl.LngLat(pts[i-1].lon,pts[i-1].lat).distanceTo(new mapl
+ibregl.LngLat(pts[i].lon,pts[i].lat));
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:29:     
+ d2+=dH; const dZ=(pts[i].z??0)-(pts[i-1].z??0); d3+=Math.sqrt(dH*dH+dZ*dZ);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:30:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:53:  con
+st area=`${pX},${(H-pY).toFixed(1)} `+pts+` ${sx(maxD).toFixed(1)},${(H-pY).to
+Fixed(1)}`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:54:  ret
+urn (
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:55:    <
+svg viewBox={`0 0 ${W} ${H}`} style={{width:"100%",background:"var(--surface-2
+)",borderRadius:"var(--radius-sm)",display:"block"}}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:56:     
+ <polygon points={area} fill="rgba(56,189,248,0.12)"/>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:57:     
+ <polyline points={pts} fill="none" stroke="#38bdf8" strokeWidth="1.5"/>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:58:     
+ <text x="2" y={pY+4} fontSize="7.5" fill="var(--text-faint)">{maxZ.toFixed(1)
+}m</text>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:59:     
+ <text x="2" y={H-pY+1} fontSize="7.5" fill="var(--text-faint)">{minZ.toFixed(
+1)}m</text>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:60:     
+ <text x={W/2} y={H-1} fontSize="7.5" fill="var(--text-faint)" textAnchor="mid
+dle">{maxD.toFixed(0)}m</text>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:61:    <
+/svg>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:62:  );
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:63:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:84:  con
+st [msrPts,setMsrPts]=useState<MP[]>([]);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:85:  con
+st [msrResult,setMsrResult]=useState("");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:86:  con
+st [xsPts,setXsPts]=useState<{lon:number,lat:number}[]>([]);
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:87:  con
+st [xsProfile,setXsProfile]=useState<{d:number,z:number}[]>([]);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:88:  con
+st [xsLoading,setXsLoading]=useState(false);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:89:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:90:  con
+st activeModeRef=useRef<ActiveMode>("none");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:91:  con
+st msrTypeRef=useRef<MeasureType>("length");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:92:  con
+st selDsRef=useRef("");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:93:  con
+st xsPtsRef=useRef<{lon:number,lat:number}[]>([]);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:114:    
+  basemapIdsRef.current=map.getStyle().layers.map(l=>l.id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:115:    
+  map.addSource("osm-src",{type:"raster",tiles:["https://tile.openstreetmap.or
+g/{z}/{x}/{y}.png"],tileSize:256});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:116:    
+  map.addLayer({id:"osm-layer",type:"raster",source:"osm-src",layout:{visibili
+ty:"none"},paint:{"raster-opacity":1}});
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:117:    
+  const lidar=new LidarControl({title:"LiDAR",collapsed:true,pointSize:1,color
+Scheme:"rgb",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:118:    
+    pickable:true,autoZoom:true,pointBudget:1_000_000,streamingPointBudget:5_0
+00_000,copcLoadingMode:"dynamic"});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:119:    
+  lidar.on("loadstart",()=>{setStatus("loading");setMsg("Loading...");});
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:120:    
+  lidar.on("load",()=>{setStatus("loaded");setMsg("Loaded");lidar.flyToPointCl
+oud();});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:121:    
+  lidar.on("loaderror",()=>{setStatus("error");setMsg("Load failed.");});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:122:    
+  map.addControl(lidar,"top-right");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:123:    
+  mapRef.current=map; lidarRef.current=lidar;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:124:    
+  const dynSize=()=>{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:125:    
+    const z=map.getZoom();let s=0.04;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:126:    
+    if(z<8)s=0.02;else if(z<10)s=0.04;else if(z<12)s=0.07;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:127:    
+    else if(z<14)s=0.12;else if(z<16)s=0.35;else if(z<18)s=0.8;else s=1.3;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:128:    
+    lidar.setPointSize(s);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:129:    
+  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:130:    
+  dynSize();map.on("zoom",dynSize);map.on("zoomend",dynSize);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:131:    
+  setStatus("map-ready");setMsg("Map ready.");
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:132:    
+  try{lidar.unloadPointCloud();await lidar.loadPointCloud(DEFAULT_COPC,{loadin
+gMode:"full"});lidar.flyToPointCloud();}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:133:    
+  catch{setStatus("error");setMsg("Auto-load failed.");}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:134:    
+});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:135:    
+return()=>{deckRef.current=null;mapRef.current?.remove();mapRef.current=null;}
+;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:136:  },
+[]);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:137:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:138:  //
+ deck.gl measurement layers
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:174:    
+  if(mode==="measure"){
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:175:    
+    let z:number|null=null;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:176:    
+    const dsId=selDsRef.current;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:177:    
+    if(dsId){try{const r=await fetch(`${BACKEND}/nearest?dataset_id=${dsId}&lo
+n=${lon}&lat=${lat}`);if(r.ok){const d=await r.json();z=Number(d.nearest.z);}}
+catch{}}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:178:    
+    setMsrPts(prev=>{const next=[...prev,{lon,lat,z}];setMsrResult(calcResult(
+next,msrTypeRef.current));return next;});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:179:    
+  }
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:180:    
+  if(mode==="xsection"){
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:181:    
+    const cur=xsPtsRef.current;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:182:    
+    const mk=new maplibregl.Marker({color:"#38bdf8"}).setLngLat([lon,lat]).add
+To(map);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:183:    
+    xsMarkersRef.current.push(mk);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:184:    
+    const next=[...cur,{lon,lat}];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:185:    
+    xsPtsRef.current=next;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:186:    
+    setXsPts(next);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:203:    
+  const url=`${BACKEND}/cross_section?dataset_id=${dsId}&lon1=${p1.lon}&lat1=$
+{p1.lat}&lon2=${p2.lon}&lat2=${p2.lat}`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:204:    
+  const r=await fetch(url);if(!r.ok) throw new Error();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:205:    
+  const data=await r.json();
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:206:    
+  setXsProfile(data.profile);
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:207:    
+  setMsg(`XSection: ${data.line_length_m.toFixed(0)}m | ${data.points_used} pt
+s`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:208:    
+}catch{setMsg("Cross section failed. Load a dataset first.");}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:209:    
+setXsLoading(false);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:210:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:211:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:212:  co
+nst setBasemapMode=(mode:BasemapMode)=>{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:213:    
+const map=mapRef.current;if(!map) return;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:242:    
+setSelDs(datasets[0].id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:243:    
+if(datasets[0]?.qa?.bbox_geojson_url) setBboxUrl(datasets[0].qa.bbox_geojson_u
+rl);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:244:    
+setStatus("loading");setMsg(`Loading ${datasets.length}...`);
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:245:    
+lidar.unloadPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:246:    
+const ok:string[]=[],fail:string[]=[];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:247:    
+for(const ds of datasets){
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:248:    
+  try{await lidar.loadPointCloud(ds.display.url,{loadingMode:datasets.length<=
+3?"full":"dynamic"});ok.push(ds.id);}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:249:    
+  catch{fail.push(ds.id);}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:250:    
+}
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:251:    
+lidar.flyToPointCloud();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:252:    
+setStatus(fail.length?"error":"loaded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:253:    
+setMsg(fail.length?`Loaded:${ok.length} Failed:${fail.length}`:`${ok.length} l
+oaded`);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:254:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:255:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:256:  co
+nst toggleChecked=(id:string)=>{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:257:    
+const ds=catalog.find(d=>d.id===id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:264:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:265:  co
+nst exportMsrGeoJSON=()=>{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:266:    
+if(!msrPts.length) return;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:267:    
+const feats:any[]=msrPts.map((p,i)=>({type:"Feature",geometry:{type:"Point",co
+ordinates:p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat]},properties:{idx:i+1,z:p.z
+,type:msrType}}));
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:268:    
+if(msrType==="length"&&msrPts.length>=2) feats.push({type:"Feature",geometry:{
+type:"LineString",coordinates:msrPts.map(p=>p.z!=null?[p.lon,p.lat,p.z]:[p.lon
+,p.lat])},properties:{type:"line",result:msrResult}});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:269:    
+if(msrType!=="length"&&msrPts.length>=3){
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:270:    
+  const ring=[...msrPts.map(p=>p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat]),msrP
+ts[0].z!=null?[msrPts[0].lon,msrPts[0].lat,msrPts[0].z]:[msrPts[0].lon,msrPts[
+0].lat]];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:271:    
+  feats.push({type:"Feature",geometry:{type:"Polygon",coordinates:[ring]},prop
+erties:{type:msrType,result:msrResult}});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:272:    
+}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:273:    
+const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:feats},
+null,2)],{type:"application/json"});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:275:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:276:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:277:  co
+nst exportXSCSV=()=>{
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:278:    
+if(!xsProfile.length) return;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:279:    
+const csv="distance_m,z_m\n"+xsProfile.map(p=>`${p.d},${p.z}`).join("\n");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:280:    
+const blob=new Blob([csv],{type:"text/csv"});
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:281:    
+const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.downloa
+d=`xs_${Date.now()}.csv`;a.click();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:282:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:283:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:284:  co
+nst setView=(mode:"top"|"oblique"|"north")=>{
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:285:    
+const map=mapRef.current;if(!map) return;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:289:  };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:290:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:291:  re
+turn (
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:292:    
+<div className={`viewer-shell ${panelOpen?"":"panel-closed"}`}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:293:    
+  <main className="map-wrap"><div ref={mapContainerRef} className="map-contain
+er"/></main>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:294:    
+  <aside className="sidebar">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:295:    
+    <button className="drawer-toggle" onClick={()=>setPanelOpen(!panelOpen)}>{
+panelOpen?">":"<"}</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:296:    
+    {panelOpen&&(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:297:    
+      <div className="sidebar-content">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:298:    
+        <div className="sidebar-header">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:299:    
+          <span className="sidebar-eyebrow">Railway Tools</span>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:300:    
+          <h1 className="sidebar-title">LiDAR Viewer</h1>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:301:    
+        </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:302:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:303:    
+        <section className="tool-section">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:304:    
+          <div className="section-label">Display</div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:305:    
+          <div className="btn-group">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:306:    
+            {(["dark","osm","none"] as BasemapMode[]).map(m=>(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:307:    
+              <button key={m} className={basemap===m?"btn btn-active btn-sm":"
+btn btn-sm"} onClick={()=>setBasemapMode(m)}>{m==="dark"?"Dark":m==="osm"?"OSM
+":"None"}</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:308:    
+            ))}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:309:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:310:    
+          <div className="btn-group mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:311:    
+            {(["rgb","elevation","classification","intensity"] as const).map(c
+s=>(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:312:    
+              <button key={cs} className={colorScheme===cs?"btn btn-active btn
+-sm":"btn btn-sm"} onClick={()=>setLidarCS(cs)}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:313:    
+                {cs==="rgb"?"RGB":cs==="elevation"?"Elev":cs==="classification
+"?"Class":"Int"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:314:    
+              </button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:315:    
+            ))}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:316:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:317:    
+          <div className="btn-group mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:318:    
+            <button className="btn btn-sm" onClick={()=>setView("top")}>Top</b
+utton>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:319:    
+            <button className="btn btn-sm" onClick={()=>setView("oblique")}>3D
+</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:320:    
+            <button className="btn btn-sm" onClick={()=>setView("north")}>N</b
+utton>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:321:    
+          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:322:    
+        </section>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:323:    
+        <div className="divider"/>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:324:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:325:    
+        <section className="tool-section">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:326:    
+          <div className="section-header">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:327:    
+            <div className="section-label">Datasets</div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:328:    
+            <span className="badge">{catalog.length}</span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:329:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:330:    
+          <div className="btn-group">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:331:    
+            <button className="btn btn-sm" onClick={loadCatalog}>Refresh</butt
+on>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:332:    
+            <button className="btn btn-primary btn-sm" onClick={loadChecked}>L
+oad ({checked.length})</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:333:    
+            <button className="btn btn-sm" onClick={()=>{try{lidarRef.current?
+.flyToPointCloud();}catch{}}}>Zoom</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:334:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:335:    
+          <div className="catalog-actions mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:336:    
+            <button className="btn-link" onClick={()=>setChecked(catalog.map(d
+=>d.id))}>All</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:337:    
+            <button className="btn-link" onClick={()=>setChecked([])}>Clear</b
+utton>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:338:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:339:    
+          <div className="dataset-list">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:340:    
+            {catalog.length===0?(<div className="empty-note">Click Refresh to 
+load catalog</div>):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:341:    
+              catalog.map(ds=>(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:342:    
+                <label key={ds.id} className={`dataset-item ${selDs===ds.id?"d
+ataset-item-active":""}`}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:343:    
+                  <input type="checkbox" className="dataset-checkbox" checked=
+{checked.includes(ds.id)} onChange={()=>toggleChecked(ds.id)}/>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:344:    
+                  <div className="dataset-info">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:345:    
+                    <div className="dataset-name">{ds.name??ds.id}</div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:346:    
+                    <div className="dataset-meta">{ds.point_count?(Number(ds.p
+oint_count)/1_000_000).toFixed(1)+"M pts":"-"} · EPSG {ds.display?.epsg??"?"}<
+/div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:347:    
+                  </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:348:    
+                </label>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:349:    
+              ))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:350:    
+            }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:351:    
+          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:352:    
+        </section>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:353:    
+        <div className="divider"/>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:354:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:355:    
+        <section className="tool-section">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:356:    
+          <div className="section-label">Measure</div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:357:    
+          <div className="btn-group">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:358:    
+            {(["length","area","volume"] as MeasureType[]).map(t=>(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:359:    
+              <button key={t} className={msrType===t?"btn btn-active btn-sm":"
+btn btn-sm"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:360:    
+                onClick={()=>{setMsrType(t);clearMsr();}}>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:361:    
+                {t==="length"?"Length":t==="area"?"Area":"Volume"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:362:    
+              </button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:363:    
+            ))}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:364:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:365:    
+          <div className="btn-group mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:366:    
+            <button className={activeMode==="measure"?"btn btn-active btn-sm":
+"btn btn-primary btn-sm"}
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:367:    
+              onClick={()=>{setActiveMode("measure");setMsrResult("Click on po
+int cloud...");}}>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:368:    
+              {activeMode==="measure"?"Active":"Start"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:369:    
+            </button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:370:    
+            <button className="btn btn-sm" onClick={undoMsr} disabled={msrPts.
+length===0}>Undo</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:371:    
+            <button className="btn btn-sm" onClick={()=>setActiveMode("none")}
+>Stop</button>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:372:    
+            <button className="btn btn-sm" onClick={clearMsr}>Clear</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:373:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:374:    
+          <div className="btn-group mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:375:    
+            <button className="btn btn-sm" onClick={exportMsrGeoJSON} disabled
+={msrPts.length<2}>GeoJSON</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:376:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:377:    
+          <div className="msr-meta mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:378:    
+            <span className="msr-label">Type:</span>{msrType}&nbsp;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:379:    
+            <span className="msr-label">Pts:</span>{msrPts.length}&nbsp;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:380:    
+            <span className="msr-label">Z:</span>{selDs?"API":"—"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:381:    
+          </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:382:    
+          {msrResult&&<div className="measure-result">{msrResult}</div>}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:383:    
+          {msrPts.length>0&&(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:384:    
+            <div className="measure-pts-table">
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:385:    
+              {msrPts.map((p,i)=>(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:386:    
+                <div key={i} className="mpt-row">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:387:    
+                  <span className="mpt-idx">#{i+1}</span>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:388:    
+                  <span className="mpt-coord">{p.lon.toFixed(5)},{p.lat.toFixe
+d(5)}</span>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:389:    
+                  <span className="mpt-z">{p.z!=null?`${p.z.toFixed(3)}m`:"—"}
+</span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:390:    
+                </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:391:    
+              ))}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:392:    
+            </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:393:    
+          )}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:394:    
+        </section>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:395:    
+        <div className="divider"/>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:396:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:397:    
+        <section className="tool-section">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:398:    
+          <div className="section-header">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:399:    
+            <div className="section-label">Railway Analysis</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:400:    
+          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:401:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:402:    
+          <div className="ra-tool">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:403:    
+            <div className="ra-tool-header">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:404:    
+              <span className="ra-tool-name">Cross Section</span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:405:    
+              <button
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:406:    
+                className={activeMode==="xsection"?"btn btn-active btn-sm":"bt
+n btn-sm"}
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:407:    
+                onClick={()=>{setActiveMode("xsection");setXsPts([]);xsPtsRef.
+current=[];setXsProfile([]);setMsg("Click 2 points on map...");}}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:408:    
+                {activeMode==="xsection"?`${xsPts.length}/2`:"Draw"}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:409:    
+              </button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:410:    
+            </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:411:    
+            {xsLoading&&<div className="ra-note">Computing...</div>}
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:412:    
+            {xsProfile.length>0&&(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:413:    
+              <>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:414:    
+                <ElevChart data={xsProfile}/>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:415:    
+                <div className="btn-group mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:416:    
+                  <button className="btn btn-sm" onClick={exportXSCSV}>CSV</bu
+tton>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:417:    
+                  <button className="btn btn-sm" onClick={()=>{setXsProfile([]
+);setXsPts([]);}}>Clear</button>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:418:    
+                </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:419:    
+              </>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:420:    
+            )}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:421:    
+          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:422:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:423:    
+          <div className="coming-soon mt-xs">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:424:    
+            <div className="coming-soon-tools">
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:425:    
+              <span>Corridor</span><span>Clearance</span><span>Drawing</span><
+span>E57</span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:426:    
+            </div>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:427:    
+            <div className="coming-soon-note">Next steps</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:428:    
+          </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:429:    
+        </section>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:430:    
+        <div className="divider"/>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:431:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:432:    
+        <div className={`status-bar status-${status}`}>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:433:    
+          <span className={`status-dot dot-${status}`}/>
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:434:    
+          <span className="status-text">{msg}</span>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:435:    
+        </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:436:    
+      </div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:437:    
+    )}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:438:    
+  </aside>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:439:    
+</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\write_viewer4.py:440:  );
+
+
+

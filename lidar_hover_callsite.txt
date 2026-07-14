@@ -1,0 +1,671 @@
+
+================ PATTERN: _handlePointHover ================
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41001:    this._pointCloudManager = new PointCloudManager(this._deckOverlay, {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41002:      pointSize: this._state.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41003:      opacity: this._state.opacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41004:      colorScheme: this._state.colorScheme,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41005:      usePercentile: this._state.usePercentile,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41006:      elevationRange: this._state.elevationRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41007:      pickable: this._state.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41008:      zOffset: this._state.zOffset,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41009:      onHover: (info2) => this._handlePointHover(info2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41010:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41011:    this._tooltip = this._createTooltip();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41012:    document.body.appendChild(this._tooltip);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41013:    this._container = this._createContainer();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41014:    this._panel = this._createPanel();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41015:    this._mapContainer.appendChild(this._panel);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41016:    this._setupEventListeners();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41017:    if (!this._state.collapsed) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41018:      this._panel.classList.add("expanded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41019:      requestAnimationFrame(() => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41020:        this._updatePanelPosition();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41021:      });
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42513:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42514:    return fields.some((f) => f.toLowerCase() === name.toLowerCase());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42515:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42516:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42517:   * Handles point hover events from the point cloud layer.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42518:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42519:   * @param info - Picked point information or null if no point
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42520:   */
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42521:  _handlePointHover(info2) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42522:    var _a;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42523:    if (!this._tooltip) return;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42524:    if (info2 && this._state.pickable) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42525:      let html = `
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42526:        <div style="margin-bottom: 4px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px;">Point Info</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42527:      `;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42528:      if (this._shouldShowAttribute("X") || this._shouldShowAttribute("Longitude")) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42529:        html += `<div>X: ${info2.longitude.toFixed(6)}</div>`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42530:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42531:      if (this._shouldShowAttribute("Y") || this._shouldShowAttribute("Latitude")) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42532:        html += `<div>Y: ${info2.latitude.toFixed(6)}</div>`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42533:      }
+
+
+================ PATTERN: onHover ================
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36828:      opacity: options.opacity ?? 1,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36829:      colorScheme: options.colorScheme ?? "elevation",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36830:      usePercentile: options.usePercentile ?? true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36831:      colormap: options.colormap ?? "viridis",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36832:      colorRange: options.colorRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36833:      elevationRange: options.elevationRange ?? null,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36834:      pickable: options.pickable ?? false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36835:      zOffset: options.zOffset ?? 0,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36836:      onHover: options.onHover
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36837:    };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36838:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36839:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36840:   * Sets the hover callback.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36841:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36842:   * @param callback - Function called when a point is hovered
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36843:   */
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36844:  setOnHover(callback) {
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36845:    this._options.onHover = callback;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36846:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36847:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36848:   * Adds a point cloud to the visualization.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36849:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36850:   * @param id - Unique identifier for the point cloud
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36851:   * @param data - Point cloud data (positions are already offsets from coordinateOrigin)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36852:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36853:  addPointCloud(id, data) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36854:    const result = this._colorProcessor.getColorsWithBounds(data, this._options.colorScheme, {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36855:      usePercentile: this._options.usePercentile,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36856:      colormap: this._options.colormap,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36857:      colorRange: this._options.colorRange,
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37252:        chunkPositions[i * 3 + 1] = data.positions[srcIdx * 3 + 1];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37253:        chunkPositions[i * 3 + 2] = data.positions[srcIdx * 3 + 2] + zOffset;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37254:        chunkColors[i * 4] = colors[srcIdx * 4];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37255:        chunkColors[i * 4 + 1] = colors[srcIdx * 4 + 1];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37256:        chunkColors[i * 4 + 2] = colors[srcIdx * 4 + 2];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37257:        chunkColors[i * 4 + 3] = colors[srcIdx * 4 + 3];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37258:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37259:      const handleHover = (info2) => {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37260:        if (!this._options.onHover) return;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37261:        if (info2.index >= 0 && info2.picked && info2.index < originalIndices.length) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37262:          const originalIndex = originalIndices[info2.index];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37263:          const pointInfo = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37264:            index: originalIndex,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37265:            longitude: coordinateOrigin[0] + chunkPositions[info2.index * 3],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37266:            latitude: coordinateOrigin[1] + chunkPositions[info2.index * 3 + 1],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37267:            elevation: chunkPositions[info2.index * 3 + 2],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37268:            x: info2.x,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37269:            y: info2.y
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37270:          };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37271:          if (data.intensities) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37272:            pointInfo.intensity = data.intensities[originalIndex];
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37285:              if (arr && originalIndex < arr.length) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37286:                attributes[name] = arr[originalIndex];
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37287:              }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37288:            }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37289:            if (Object.keys(attributes).length > 0) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37290:              pointInfo.attributes = attributes;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37291:            }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37292:          }
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37293:          this._options.onHover(pointInfo);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37294:        } else {
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37295:          this._options.onHover(null);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37296:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37297:      };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37298:      const elevationKey = elevationRange ? `${elevationRange[0]}-${elevationRange[1]}` : "none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37299:      const zOffsetKey = zOffset;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37300:      const layer = new PointCloudLayer({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37301:        id: `pointcloud-${id}-chunk${chunk}`,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37302:        coordinateSystem: COORDINATE_SYSTEM.LNGLAT_OFFSETS,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37303:        coordinateOrigin,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37304:        data: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37305:          length: chunkSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37306:          attributes: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37307:            getPosition: { value: chunkPositions, size: 3 },
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37308:            getColor: { value: chunkColors, size: 4 }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37309:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37310:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37311:        pointSize: this._options.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37312:        sizeUnits: "pixels",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37313:        opacity: layerOpacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37314:        getNormal: [0, 0, 1],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37315:        pickable: this._options.pickable,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37316:        onHover: this._options.pickable ? handleHover : void 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37317:        autoHighlight: this._options.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37318:        highlightColor: [255, 255, 0, 200],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37319:        // Force update when these values change
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37320:        updateTriggers: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37321:          getPosition: [elevationKey, zOffsetKey, chunkSize],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37322:          getColor: [elevationKey, chunkSize]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37323:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37324:      });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37325:      this._deckOverlay.addLayer(`pointcloud-${id}-chunk${chunk}`, layer);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37326:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37327:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37328:  /**
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41001:    this._pointCloudManager = new PointCloudManager(this._deckOverlay, {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41002:      pointSize: this._state.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41003:      opacity: this._state.opacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41004:      colorScheme: this._state.colorScheme,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41005:      usePercentile: this._state.usePercentile,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41006:      elevationRange: this._state.elevationRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41007:      pickable: this._state.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41008:      zOffset: this._state.zOffset,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41009:      onHover: (info2) => this._handlePointHover(info2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41010:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41011:    this._tooltip = this._createTooltip();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41012:    document.body.appendChild(this._tooltip);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41013:    this._container = this._createContainer();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41014:    this._panel = this._createPanel();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41015:    this._mapContainer.appendChild(this._panel);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41016:    this._setupEventListeners();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41017:    if (!this._state.collapsed) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41018:      this._panel.classList.add("expanded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41019:      requestAnimationFrame(() => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41020:        this._updatePanelPosition();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41021:      });
+
+
+================ PATTERN: onClick ================
+
+================ PATTERN: pickable ================
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36826:    this._options = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36827:      pointSize: options.pointSize ?? 2,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36828:      opacity: options.opacity ?? 1,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36829:      colorScheme: options.colorScheme ?? "elevation",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36830:      usePercentile: options.usePercentile ?? true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36831:      colormap: options.colormap ?? "viridis",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36832:      colorRange: options.colorRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36833:      elevationRange: options.elevationRange ?? null,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36834:      pickable: options.pickable ?? false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36835:      zOffset: options.zOffset ?? 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36836:      onHover: options.onHover
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36837:    };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36838:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36839:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36840:   * Sets the hover callback.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36841:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36842:   * @param callback - Function called when a point is hovered
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36843:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36844:  setOnHover(callback) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36845:    this._options.onHover = callback;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36846:  }
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37051:   * Sets the elevation range filter.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37052:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37053:   * @param range - [min, max] elevation or null to disable
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37054:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37055:  setElevationRange(range) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37056:    this.updateStyle({ elevationRange: range });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37057:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37058:  /**
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37059:   * Sets whether points are pickable (enables hover/click interactions).
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37060:   *
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37061:   * @param pickable - Whether points should be pickable
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37062:   */
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37063:  setPickable(pickable) {
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37064:    this.updateStyle({ pickable });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37065:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37066:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37067:   * Sets the Z offset for vertical adjustment.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37068:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37069:   * @param offset - Z offset in meters
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37070:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37071:  setZOffset(offset) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37072:    this.updateStyle({ zOffset: offset });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37073:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37074:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37075:   * Sets the hidden classifications for filtering.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37076:   *
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37307:            getPosition: { value: chunkPositions, size: 3 },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37308:            getColor: { value: chunkColors, size: 4 }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37309:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37310:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37311:        pointSize: this._options.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37312:        sizeUnits: "pixels",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37313:        opacity: layerOpacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37314:        getNormal: [0, 0, 1],
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37315:        pickable: this._options.pickable,
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37316:        onHover: this._options.pickable ? handleHover : void 0,
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37317:        autoHighlight: this._options.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37318:        highlightColor: [255, 255, 0, 200],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37319:        // Force update when these values change
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37320:        updateTriggers: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37321:          getPosition: [elevationKey, zOffsetKey, chunkSize],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37322:          getColor: [elevationKey, chunkSize]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37323:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37324:      });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37325:      this._deckOverlay.addLayer(`pointcloud-${id}-chunk${chunk}`, layer);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37326:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37327:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37328:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37329:   * Updates all layers with current options.
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38522:    __publicField(this, "_colorbarContainer");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38523:    __publicField(this, "_colorRangeControl");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38524:    __publicField(this, "_colorRangeContainer");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38525:    __publicField(this, "_percentileCheckbox");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38526:    __publicField(this, "_percentileGroup");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38527:    __publicField(this, "_pointSizeSlider");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38528:    __publicField(this, "_opacitySlider");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38529:    __publicField(this, "_pointCloudsList");
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38530:    __publicField(this, "_pickableCheckbox");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38531:    __publicField(this, "_elevationSlider");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38532:    __publicField(this, "_elevationCheckbox");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38533:    __publicField(this, "_zOffsetCheckbox");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38534:    __publicField(this, "_zOffsetSlider");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38535:    __publicField(this, "_zOffsetSliderContainer");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38536:    __publicField(this, "_terrainCheckbox");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38537:    __publicField(this, "_loadingIndicator");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38538:    __publicField(this, "_errorMessage");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38539:    __publicField(this, "_classificationLegend");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38540:    __publicField(this, "_classificationLegendContainer");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38541:    this._callbacks = callbacks;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38542:    this._state = initialState;
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38618:      this._colorRangeControl.setDataBounds(bounds2);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38619:      if (state.computedColorBounds) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38620:        this._colorRangeControl.setComputedBounds(state.computedColorBounds);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38621:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38622:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38623:    if (this._percentileCheckbox) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38624:      this._percentileCheckbox.checked = state.usePercentile ?? true;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38625:    }
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38626:    if (this._pickableCheckbox) {
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38627:      this._pickableCheckbox.checked = state.pickable ?? false;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38628:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38629:    if (this._zOffsetCheckbox) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38630:      this._zOffsetCheckbox.checked = state.zOffsetEnabled ?? false;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38631:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38632:    if (this._zOffsetSliderContainer) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38633:      this._zOffsetSliderContainer.style.display = state.zOffsetEnabled ? "block" : "none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38634:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38635:    if (this._zOffsetSlider) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38636:      if (state.zOffsetBase !== void 0) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38637:        const defaultOffset = -state.zOffsetBase;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38638:        const sliderMin = defaultOffset - 100;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38639:        const sliderMax = defaultOffset + 100;
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38778:      min: 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38779:      max: 1,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38780:      step: 0.05,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38781:      value: this._state.opacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38782:      onChange: (v) => this._callbacks.onOpacityChange(v)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38783:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38784:    section.appendChild(this._opacitySlider.render());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38785:    section.appendChild(this._buildTerrainCheckbox());
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38786:    section.appendChild(this._buildPickableCheckbox());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38787:    section.appendChild(this._buildElevationFilter());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38788:    section.appendChild(this._buildZOffsetControl());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38789:    return section;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38790:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38791:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38792:   * Builds the elevation filter controls with checkbox and dual slider.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38793:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38794:  _buildElevationFilter() {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38795:    const group = document.createElement("div");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38796:    group.className = "lidar-control-group";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38797:    const labelRow = document.createElement("div");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38798:    labelRow.className = "lidar-control-label-row";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39082:      onToggle: (code, visible) => this._callbacks.onClassificationToggle(code, visible),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39083:      onShowAll: () => this._callbacks.onClassificationShowAll(),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39084:      onHideAll: () => this._callbacks.onClassificationHideAll()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39085:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39086:    container.appendChild(this._classificationLegend.render());
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39087:    return container;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39088:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39089:  /**
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39090:   * Builds the pickable checkbox control.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39091:   */
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39092:  _buildPickableCheckbox() {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39093:    const group = document.createElement("div");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39094:    group.className = "lidar-control-group";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39095:    const labelRow = document.createElement("div");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39096:    labelRow.className = "lidar-control-label-row";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39097:    labelRow.style.cursor = "pointer";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39098:    const checkbox = document.createElement("input");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39099:    checkbox.type = "checkbox";
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39100:    checkbox.id = "lidar-pickable-checkbox";
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39101:    checkbox.checked = this._state.pickable ?? false;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39102:    checkbox.style.marginRight = "6px";
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39103:    this._pickableCheckbox = checkbox;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39104:    const label = document.createElement("label");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39105:    label.className = "lidar-control-label";
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39106:    label.htmlFor = "lidar-pickable-checkbox";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39107:    label.style.display = "inline";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39108:    label.style.cursor = "pointer";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39109:    label.textContent = "Enable point picking";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39110:    checkbox.addEventListener("change", () => {
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39111:      this._callbacks.onPickableChange(checkbox.checked);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39112:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39113:    labelRow.appendChild(checkbox);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39114:    labelRow.appendChild(label);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39115:    group.appendChild(labelRow);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39116:    return group;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39117:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39118:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39119:   * Builds the loaded point clouds list.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39120:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39121:  _buildPointCloudsList() {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39122:    const section = document.createElement("div");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39123:    section.className = "lidar-control-section lidar-pointclouds-section";
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40812:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40813:    const geojsonData = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40814:      type: "FeatureCollection",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40815:      features
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40816:    };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40817:    const layer = new GeoJsonLayer({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40818:      id: this.LAYER_ID,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40819:      data: geojsonData,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40820:      pickable: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40821:      stroked: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40822:      filled: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40823:      // Disable depth testing so this layer always renders on top
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40824:      parameters: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40825:        depthTest: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40826:        depthMask: false
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40827:      },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40828:      // Fill color for polygons (buffer) and points
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40829:      getFillColor: (f) => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40830:        var _a, _b;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40831:        if (((_a = f.properties) == null ? void 0 : _a.type) === "point") {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40832:          return [255, 51, 51, 255];
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40892:  opacity: 1,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40893:  colorScheme: "elevation",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40894:  usePercentile: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40895:  colormap: "viridis",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40896:  colorRange: { mode: "percentile", percentileLow: 2, percentileHigh: 98 },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40897:  showColorbar: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40898:  pointBudget: 1e6,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40899:  elevationRange: null,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40900:  pickable: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40901:  autoZoom: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40902:  pickInfoFields: void 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40903:  // Show all fields by default
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40904:  zOffsetEnabled: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40905:  zOffset: 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40906:  autoZOffset: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40907:  // Automatically calculate Z offset from 2nd percentile
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40908:  copcLoadingMode: void 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40909:  // Auto-detect: 'dynamic' for COPC URLs, 'full' otherwise
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40910:  streamingPointBudget: 5e6,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40911:  streamingMaxConcurrentRequests: 4,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40912:  streamingViewportDebounceMs: 150,
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40967:      opacity: this._options.opacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40968:      colorScheme: this._options.colorScheme,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40969:      colormap: this._options.colormap ?? "viridis",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40970:      colorRange: defaultColorRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40971:      showColorbar: this._options.showColorbar ?? true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40972:      usePercentile: this._options.usePercentile,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40973:      elevationRange: this._options.elevationRange,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40974:      pointBudget: this._options.pointBudget,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40975:      pickable: this._options.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40976:      loading: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40977:      error: null,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40978:      pickInfoFields: this._options.pickInfoFields,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40979:      zOffsetEnabled: this._options.zOffsetEnabled ?? false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40980:      zOffset: this._options.zOffset ?? 0,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40981:      hiddenClassifications: /* @__PURE__ */ new Set(),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40982:      availableClassifications: /* @__PURE__ */ new Set(),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40983:      terrainEnabled: this._options.terrainEnabled ?? false
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40984:    };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40985:    this._loader = new PointCloudLoader();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40986:    if ((options == null ? void 0 : options.zOffset) !== void 0 || (options == null ? void 0 : options.zOffsetEnabled) !== void 0) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40987:      this._manualZOffset = true;
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40999:    this._mapContainer = map.getContainer();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41000:    this._deckOverlay = new DeckOverlay(map);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41001:    this._pointCloudManager = new PointCloudManager(this._deckOverlay, {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41002:      pointSize: this._state.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41003:      opacity: this._state.opacity,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41004:      colorScheme: this._state.colorScheme,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41005:      usePercentile: this._state.usePercentile,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41006:      elevationRange: this._state.elevationRange,
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41007:      pickable: this._state.pickable,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41008:      zOffset: this._state.zOffset,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41009:      onHover: (info2) => this._handlePointHover(info2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41010:    });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41011:    this._tooltip = this._createTooltip();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41012:    document.body.appendChild(this._tooltip);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41013:    this._container = this._createContainer();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41014:    this._panel = this._createPanel();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41015:    this._mapContainer.appendChild(this._panel);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41016:    this._setupEventListeners();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41017:    if (!this._state.collapsed) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41018:      this._panel.classList.add("expanded");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41019:      requestAnimationFrame(() => {
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42116:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42117:   * @param budget - Maximum number of points to display
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42118:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42119:  setPointBudget(budget) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42120:    this._state.pointBudget = budget;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42121:    this._emit("statechange");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42122:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42123:  /**
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42124:   * Sets whether points are pickable (enables hover/click interactions).
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42125:   *
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42126:   * @param pickable - Whether points should be pickable
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42127:   */
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42128:  setPickable(pickable) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42129:    var _a;
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42130:    this._state.pickable = pickable;
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42131:    (_a = this._pointCloudManager) == null ? void 0 : _a.setPickable(pickable);
+
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42132:    if (!pickable && this._tooltip) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42133:      this._tooltip.style.display = "none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42134:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42135:    this._emit("stylechange");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42136:    this._emit("statechange");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42137:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42138:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42139:   * Sets whether Z offset adjustment is enabled.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42140:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42141:   * @param enabled - Whether Z offset is enabled
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42142:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42143:  setZOffsetEnabled(enabled) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42144:    var _a;
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42387:        onUsePercentileChange: (usePercentile) => this.setUsePercentile(usePercentile),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42388:        onElevationRangeChange: (range) => {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42389:          if (range) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42390:            this.setElevationRange(range[0], range[1]);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42391:          } else {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42392:            this.clearElevationRange();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42393:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42394:        },
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42395:        onPickableChange: (pickable) => this.setPickable(pickable),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42396:        onZOffsetEnabledChange: (enabled) => this.setZOffsetEnabled(enabled),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42397:        onZOffsetChange: (offset) => this.setZOffset(offset),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42398:        onUnload: (id) => this.unloadPointCloud(id),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42399:        onZoomTo: (id) => this.flyToPointCloud(id),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42400:        onClassificationToggle: (code, visible) => this._toggleClassification(code, visible),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42401:        onClassificationShowAll: () => this._showAllClassifications(),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42402:        onClassificationHideAll: () => this._hideAllClassifications(),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42403:        onTerrainChange: (enabled) => this.setTerrain(enabled),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42404:        onShowMetadata: (id) => this.showMetadataPanel(id),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42405:        onCrossSectionPanel: () => this.getCrossSectionPanel().render()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42406:      },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42407:      this._state
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42516:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42517:   * Handles point hover events from the point cloud layer.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42518:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42519:   * @param info - Picked point information or null if no point
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42520:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42521:  _handlePointHover(info2) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42522:    var _a;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42523:    if (!this._tooltip) return;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42524:    if (info2 && this._state.pickable) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42525:      let html = `
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42526:        <div style="margin-bottom: 4px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px;">Point Info</div>
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42527:      `;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42528:      if (this._shouldShowAttribute("X") || this._shouldShowAttribute("Longitude")) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42529:        html += `<div>X: ${info2.longitude.toFixed(6)}</div>`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42530:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42531:      if (this._shouldShowAttribute("Y") || this._shouldShowAttribute("Latitude")) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42532:        html += `<div>Y: ${info2.latitude.toFixed(6)}</div>`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42533:      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42534:      if (this._shouldShowAttribute("Z") || this._shouldShowAttribute("Elevation")) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42535:        html += `<div>Z: ${info2.elevation.toFixed(2)}</div>`;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42536:      }
+
+
+================ PATTERN: PointCloudLayer ================
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:1:var __defProp = Object.defineProperty;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:2:var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:3:var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:4:import { MapboxOverlay } from "@deck.gl/mapbox";
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:5:import { PointCloudLayer, GeoJsonLayer } from "@deck.gl/layers";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:6:import { COORDINATE_SYSTEM } from "@deck.gl/core";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:7:class DeckOverlay {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:8:  constructor(map) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:9:    __publicField(this, "_map");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:10:    __publicField(this, "_overlay");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:11:    __publicField(this, "_layers");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:12:    this._map = map;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:13:    this._layers = /* @__PURE__ */ new Map();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:14:    this._overlay = new MapboxOverlay({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:15:      interleaved: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:16:      // Use non-interleaved mode for better compatibility
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:17:      layers: []
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37292:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37293:          this._options.onHover(pointInfo);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37294:        } else {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37295:          this._options.onHover(null);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37296:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37297:      };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37298:      const elevationKey = elevationRange ? `${elevationRange[0]}-${elevationRange[1]}` : "none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37299:      const zOffsetKey = zOffset;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37300:      const layer = new PointCloudLayer({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37301:        id: `pointcloud-${id}-chunk${chunk}`,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37302:        coordinateSystem: COORDINATE_SYSTEM.LNGLAT_OFFSETS,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37303:        coordinateOrigin,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37304:        data: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37305:          length: chunkSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37306:          attributes: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37307:            getPosition: { value: chunkPositions, size: 3 },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37308:            getColor: { value: chunkColors, size: 4 }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37309:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37310:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37311:        pointSize: this._options.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37312:        sizeUnits: "pixels",
+
+
+================ PATTERN: new .*Layer ================
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:36:  removeLayer(id) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37:    this._layers.delete(id);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:38:    this._updateOverlay();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:39:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:41:   * Updates an existing layer with new props.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:43:   * @param id - ID of the layer to update
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:44:   * @param layer - New layer instance with updated props
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:45:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:46:  updateLayer(id, layer) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:47:    if (this._layers.has(id)) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:48:      this._layers.set(id, layer);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:49:      this._updateOverlay();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:50:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:51:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:52:  /**
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:53:   * Gets all current layers.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:54:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:55:   * @returns Array of deck.gl layers
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:56:   */
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37292:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37293:          this._options.onHover(pointInfo);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37294:        } else {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37295:          this._options.onHover(null);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37296:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37297:      };
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37298:      const elevationKey = elevationRange ? `${elevationRange[0]}-${elevationRange[1]}` : "none";
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37299:      const zOffsetKey = zOffset;
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37300:      const layer = new PointCloudLayer({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37301:        id: `pointcloud-${id}-chunk${chunk}`,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37302:        coordinateSystem: COORDINATE_SYSTEM.LNGLAT_OFFSETS,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37303:        coordinateOrigin,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37304:        data: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37305:          length: chunkSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37306:          attributes: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37307:            getPosition: { value: chunkPositions, size: 3 },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37308:            getColor: { value: chunkColors, size: 4 }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37309:          }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37310:        },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37311:        pointSize: this._options.pointSize,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:37312:        sizeUnits: "pixels",
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40809:          coordinates: [bufferCoords]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40810:        }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40811:      });
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40812:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40813:    const geojsonData = {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40814:      type: "FeatureCollection",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40815:      features
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40816:    };
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40817:    const layer = new GeoJsonLayer({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40818:      id: this.LAYER_ID,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40819:      data: geojsonData,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40820:      pickable: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40821:      stroked: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40822:      filled: true,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40823:      // Disable depth testing so this layer always renders on top
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40824:      parameters: {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40825:        depthTest: false,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40826:        depthMask: false
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40827:      },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40828:      // Fill color for polygons (buffer) and points
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:40829:      getFillColor: (f) => {
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42960:    return this._crossSectionPanel;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42961:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42962:  getPanelElement() {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42963:    return this._panel ?? null;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42964:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42965:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42966:class LidarLayerAdapter {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42967:  /**
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42968:   * Creates a new LidarLayerAdapter.
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42969:   *
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42970:   * @param lidarControl - The LidarControl instance to adapt
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42971:   */
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42972:  constructor(lidarControl) {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42973:    __publicField(this, "type", "lidar");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42974:    __publicField(this, "_lidarControl");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42975:    __publicField(this, "_changeCallbacks", []);
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42976:    __publicField(this, "_unsubscribe");
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42977:    this._lidarControl = lidarControl;
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42978:    this._setupEventListeners();
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42979:  }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-1CoPjOXF.js:42980:  /**
+
+
+================ PATTERN: PickingInfo ================

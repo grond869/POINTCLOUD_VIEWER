@@ -1,0 +1,588 @@
+﻿===== nearest_api.py ROUTES / CROSS SECTION =====
+
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:2:import r
+e
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:3:from typ
+ing import Dict, Any
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:5:import m
+ath
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:6:import n
+umpy as np
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:7:import p
+andas as pd
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:8:from fas
+tapi import FastAPI, Query, HTTPException, Request
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:9:from fas
+tapi.middleware.cors import CORSMiddleware
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:10:from fa
+stapi.responses import Response
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:11:from sc
+ipy.spatial import cKDTree
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:12:from py
+proj import Transformer
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:13:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:14:ROOT = 
+Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:15:SAMPLE_
+DIR = ROOT / "data" / "data" / "catalog" / "nearest_samples"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:16:DATA_DI
+R   = ROOT / "data" / "data"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:17:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:18:app = F
+astAPI(title="POINTCLOUD_VIEWER Dataset Nearest Point API")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:19:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:20:app.add
+_middleware(
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:21:    COR
+SMiddleware,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:22:    all
+ow_origins=["*"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:23:    all
+ow_credentials=True,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:24:    all
+ow_methods=["*"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:25:    all
+ow_headers=["*"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:26:)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:27:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:28:cache: 
+Dict[str, Dict[str, Any]] = {}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:29:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:30:MIME_MA
+P = {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:31:    ".l
+az":  "application/octet-stream",
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:32:    ".c
+opc": "application/octet-stream",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:33:    ".j
+son": "application/json",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:34:    ".c
+sv":  "text/csv",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:35:}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:36:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:37:@app.ap
+i_route("/files/{file_path:path}", methods=["GET","HEAD"])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:38:async d
+ef serve_file(file_path: str, request: Request):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:39:    tar
+get = (DATA_DIR / file_path).resolve()
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:40:    try
+:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:41:       
+ target.relative_to(DATA_DIR.resolve())
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:42:    exc
+ept ValueError:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:43:       
+ raise HTTPException(status_code=403, detail="Forbidden")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:44:    if 
+not target.exists() or not target.is_file():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:45:       
+ raise HTTPException(status_code=404, detail=f"File not found: {file_path}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:46:    fil
+e_size = target.stat().st_size
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:47:    suf
+fix = target.suffix.lower()
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:48:    med
+ia_type = MIME_MAP.get(suffix, "application/octet-stream")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:49:    ran
+ge_header = request.headers.get("range")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:50:    if 
+range_header:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:51:       
+ match = re.match(r"bytes=(\d+)-(\d*)", range_header)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:52:       
+ if not match:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:53:       
+     raise HTTPException(status_code=416, detail="Invalid Range header")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:54:       
+ start = int(match.group(1))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:55:       
+ end   = int(match.group(2)) if match.group(2) else file_size - 1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:56:       
+ if start > end or start >= file_size:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:57:       
+     raise HTTPException(status_code=416, detail="Range Not Satisfiable")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:58:       
+ end = min(end, file_size - 1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:59:       
+ length = end - start + 1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:75:       
+     content=data, status_code=200, media_type=media_type,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:76:       
+     headers={"Accept-Ranges": "bytes", "Content-Length": str(file_size)},
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:77:       
+ )
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:78:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:79:def lis
+t_sample_files():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:80:    ret
+urn sorted(SAMPLE_DIR.glob("*_nearest_sample_epsg*.csv"))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:81:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:82:def par
+se_dataset_id_and_epsg(path: Path):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:83:    nam
+e = path.name
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:84:    m =
+ re.match(r"(.+)_nearest_sample_epsg(\d+)\.csv$", name)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:85:    if 
+not m:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:86:       
+ return None, None
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:87:    ret
+urn m.group(1), int(m.group(2))
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:88:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:89:def fin
+d_sample_path(dataset_id: str) -> Path:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:90:    for
+ p in list_sample_files():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:91:       
+ did, _epsg = parse_dataset_id_and_epsg(p)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:92:       
+ if did == dataset_id:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:93:       
+     return p
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:94:    rai
+se HTTPException(status_code=404, detail=f"nearest sample not found for datase
+t_id={dataset_id}")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:95:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:96:def loa
+d_dataset_index(dataset_id: str):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:97:    if 
+dataset_id in cache:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:98:       
+ return cache[dataset_id]
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:99:    csv
+_path = find_sample_path(dataset_id)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:100:    _d
+id, epsg = parse_dataset_id_and_epsg(csv_path)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:101:    df
+ = pd.read_csv(csv_path)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:102:    x_
+col = f"x_{epsg}"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:103:    y_
+col = f"y_{epsg}"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:104:    if
+ x_col not in df.columns or y_col not in df.columns or "z" not in df.columns:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:105:      
+  raise HTTPException(status_code=500, detail=f"invalid nearest sample columns
+ for {dataset_id}: {list(df.columns)}")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:106:    xy
+ = df[[x_col, y_col]].to_numpy(dtype=np.float64)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:107:    tr
+ee = cKDTree(xy)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:108:    tr
+ansformer = Transformer.from_crs(4326, epsg, always_xy=True)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:109:    it
+em = {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:110:      
+  "dataset_id": dataset_id, "epsg": epsg, "csv": str(csv_path),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:111:      
+  "rows": int(len(df)), "df": df, "tree": tree,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:112:      
+  "transformer": transformer, "x_col": x_col, "y_col": y_col,
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:113:    }
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:114:    ca
+che[dataset_id] = item
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:115:    re
+turn item
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:116:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:117:@app.g
+et("/health")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:118:def he
+alth():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:119:    sa
+mples = []
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:120:    fo
+r p in list_sample_files():
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:121:      
+  did, epsg = parse_dataset_id_and_epsg(p)
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:122:      
+  samples.append({"dataset_id": did, "epsg": epsg, "path": str(p), "size_mb": 
+round(p.stat().st_size / 1024 / 1024, 3)})
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:123:    re
+turn {"status": "ok", "sample_count": len(samples), "cached_count": len(cache)
+, "samples": samples}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:124:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:125:@app.g
+et("/nearest")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:126:def ne
+arest(dataset_id: str = Query(...), lon: float = Query(...), lat: float = Quer
+y(...)):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:127:    id
+xdata = load_dataset_index(dataset_id)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:128:    x,
+ y = idxdata["transformer"].transform(lon, lat)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:129:    di
+st, idx = idxdata["tree"].query([x, y], k=1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:130:    ro
+w = idxdata["df"].iloc[int(idx)]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:131:    re
+turn {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:132:      
+  "dataset_id": dataset_id, "analysis_epsg": idxdata["epsg"],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:133:      
+  "query": {"lon": lon, "lat": lat, "x": float(x), "y": float(y)},
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:134:      
+  "nearest": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:135:      
+      "lon": float(row["lon"]), "lat": float(row["lat"]),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:136:      
+      "x": float(row[idxdata["x_col"]]), "y": float(row[idxdata["y_col"]]),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:137:      
+      "z": float(row["z"]), "distance_xy_m": float(dist),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:138:      
+  },
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:139:      
+  "sample": {"rows": idxdata["rows"], "csv": idxdata["csv"]}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:140:    }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:141:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:142:MANIFE
+ST_PATH = ROOT / "data" / "data" / "catalog" / "manifest.json"
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:143:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:144:@app.g
+et("/geojson/datasets")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:145:def ge
+ojson_datasets():
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:146:    im
+port json
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:147:    wi
+th open(MANIFEST_PATH, encoding="utf-8") as f:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:148:      
+  manifest = json.load(f)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:149:    fe
+atures = []
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:150:    fo
+r ds in manifest.get("datasets", []):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:151:      
+  bbox = ds.get("display", {}).get("bbox_wgs84")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:152:      
+  if not bbox or len(bbox) < 4:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:153:      
+      continue
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:154:      
+  minx, miny, maxx, maxy = bbox
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:155:      
+  features.append({
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:156:      
+      "type": "Feature",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:157:      
+      "geometry": {
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:158:      
+          "type": "Polygon",
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:159:      
+          "coordinates": [[
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:160:      
+              [float(minx), float(miny)], [float(maxx), miny],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:161:      
+              [float(maxx), float(maxy)], [float(minx), float(maxy)],
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:162:      
+              [float(minx), float(miny)]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:163:      
+          ]]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:164:      
+      },
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:165:      
+      "properties": {
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:166:      
+          "id":       ds.get("id"),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:167:      
+          "name":     ds.get("name"),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:168:      
+          "status":   ds.get("status"),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:169:      
+          "z_min":    ds.get("display", {}).get("z_range", [None])[0],
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:170:      
+          "z_max":    ds.get("display", {}).get("z_range", [None, None])[1],
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:171:      
+          "center":   ds.get("display", {}).get("center_wgs84"),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:172:      
+          "copc_url": ds.get("display", {}).get("url"),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:173:      
+      }
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:174:      
+  })
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:175:    re
+turn {"type": "FeatureCollection", "features": features}
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:176:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:177:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:178:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:179:@app.g
+et("/cross_section")
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:180:def cr
+oss_section(
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:181:    da
+taset_id: str = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:182:    lo
+n1: float = Query(...), lat1: float = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:183:    lo
+n2: float = Query(...), lat2: float = Query(...),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:184:    wi
+dth_m: float = Query(default=10.0),
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:185:    bi
+ns: int = Query(default=120)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:186:):
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:187:    id
+xdata = load_dataset_index(dataset_id)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:188:    x1
+, y1 = idxdata["transformer"].transform(lon1, lat1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:189:    x2
+, y2 = idxdata["transformer"].transform(lon2, lat2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:190:    li
+ne_len = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:191:    if
+ line_len < 1:
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:192:      
+  raise HTTPException(status_code=400, detail="Line too short")
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:193:    dx
+, dy = (x2-x1)/line_len, (y2-y1)/line_len
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:194:    nx
+, ny = -dy, dx
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:195:    df
+ = idxdata["df"]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:196:    px
+ = df[idxdata["x_col"]].values - x1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:197:    py
+ = df[idxdata["y_col"]].values - y1
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:203:    se
+l_along = along[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:204:    se
+l_z     = df["z"].values[mask]
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:205:    bi
+n_edges   = np.linspace(0, line_len, bins+1)
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:206:    bi
+n_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:207:    pr
+ofile = []
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:208:    fo
+r i in range(bins):
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:209:      
+  in_bin = (sel_along >= bin_edges[i]) & (sel_along < bin_edges[i+1])
+  C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:210:      
+  if in_bin.sum() > 0:
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:211:      
+      profile.append({"d": round(float(bin_centers[i]),3), "z": round(float(se
+l_z[in_bin].mean()),3)})
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:212:    re
+turn {"dataset_id": dataset_id, "line_length_m": round(line_len,3),
+> C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER\backend\nearest_api.py:213:      
+      "points_used": int(mask.sum()), "profile": profile}
+
+
+
+
+===== nearest_api.py FIRST 260 LINES =====
+from pathlib import Path
+import re
+from typing import Dict, Any
+
+import math
+import numpy as np
+import pandas as pd
+from fastapi import FastAPI, Query, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import Response
+from scipy.spatial import cKDTree
+from pyproj import Transformer
+
+ROOT = Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER")
+SAMPLE_DIR = ROOT / "data" / "data" / "catalog" / "nearest_samples"
+DATA_DIR   = ROOT / "data" / "data"
+
+app = FastAPI(title="POINTCLOUD_VIEWER Dataset Nearest Point API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+cache: Dict[str, Dict[str, Any]] = {}
+
+MIME_MAP = {
+    ".laz":  "application/octet-stream",
+    ".copc": "application/octet-stream",
+    ".json": "application/json",
+    ".csv":  "text/csv",
+}
+
+@app.api_route("/files/{file_path:path}", methods=["GET","HEAD"])
+async def serve_file(file_path: str, request: Request):
+    target = (DATA_DIR / file_path).resolve()
+    try:
+        target.relative_to(DATA_DIR.resolve())
+    except ValueError:
+        raise HTTPException(status_code=403, detail="Forbidden")
+    if not target.exists() or not target.is_file():
+        raise HTTPException(status_code=404, detail=f"File not found: {file_path}")
+    file_size = target.stat().st_size
+    suffix = target.suffix.lower()
+    media_type = MIME_MAP.get(suffix, "application/octet-stream")
+    range_header = request.headers.get("range")
+    if range_header:
+        match = re.match(r"bytes=(\d+)-(\d*)", range_header)
+        if not match:
+            raise HTTPException(status_code=416, detail="Invalid Range header")
+        start = int(match.group(1))
+        end   = int(match.group(2)) if match.group(2) else file_size - 1
+        if start > end or start >= file_size:
+            raise HTTPException(status_code=416, detail="Range Not Satisfiable")
+        end = min(end, file_size - 1)
+        length = end - start + 1
+        with open(target, "rb") as f:
+            f.seek(start)
+            data = f.read(length)
+        return Response(
+            content=data, status_code=206, media_type=media_type,
+            headers={
+                "Content-Range":  f"bytes {start}-{end}/{file_size}",
+                "Accept-Ranges":  "bytes",
+                "Content-Length": str(length),
+            },
+        )
+    else:
+        with open(target, "rb") as f:
+            data = f.read()
+        return Response(
+            content=data, status_code=200, media_type=media_type,
+            headers={"Accept-Ranges": "bytes", "Content-Length": str(file_size)},
+        )
+
+def list_sample_files():
+    return sorted(SAMPLE_DIR.glob("*_nearest_sample_epsg*.csv"))
+
+def parse_dataset_id_and_epsg(path: Path):
+    name = path.name
+    m = re.match(r"(.+)_nearest_sample_epsg(\d+)\.csv$", name)
+    if not m:
+        return None, None
+    return m.group(1), int(m.group(2))
+
+def find_sample_path(dataset_id: str) -> Path:
+    for p in list_sample_files():
+        did, _epsg = parse_dataset_id_and_epsg(p)
+        if did == dataset_id:
+            return p
+    raise HTTPException(status_code=404, detail=f"nearest sample not found for dataset_id={dataset_id}")
+
+def load_dataset_index(dataset_id: str):
+    if dataset_id in cache:
+        return cache[dataset_id]
+    csv_path = find_sample_path(dataset_id)
+    _did, epsg = parse_dataset_id_and_epsg(csv_path)
+    df = pd.read_csv(csv_path)
+    x_col = f"x_{epsg}"
+    y_col = f"y_{epsg}"
+    if x_col not in df.columns or y_col not in df.columns or "z" not in df.columns:
+        raise HTTPException(status_code=500, detail=f"invalid nearest sample columns for {dataset_id}: {list(df.columns)}")
+    xy = df[[x_col, y_col]].to_numpy(dtype=np.float64)
+    tree = cKDTree(xy)
+    transformer = Transformer.from_crs(4326, epsg, always_xy=True)
+    item = {
+        "dataset_id": dataset_id, "epsg": epsg, "csv": str(csv_path),
+        "rows": int(len(df)), "df": df, "tree": tree,
+        "transformer": transformer, "x_col": x_col, "y_col": y_col,
+    }
+    cache[dataset_id] = item
+    return item
+
+@app.get("/health")
+def health():
+    samples = []
+    for p in list_sample_files():
+        did, epsg = parse_dataset_id_and_epsg(p)
+        samples.append({"dataset_id": did, "epsg": epsg, "path": str(p), "size_mb": round(p.stat().st_size / 1024 / 1024, 3)})
+    return {"status": "ok", "sample_count": len(samples), "cached_count": len(cache), "samples": samples}
+
+@app.get("/nearest")
+def nearest(dataset_id: str = Query(...), lon: float = Query(...), lat: float = Query(...)):
+    idxdata = load_dataset_index(dataset_id)
+    x, y = idxdata["transformer"].transform(lon, lat)
+    dist, idx = idxdata["tree"].query([x, y], k=1)
+    row = idxdata["df"].iloc[int(idx)]
+    return {
+        "dataset_id": dataset_id, "analysis_epsg": idxdata["epsg"],
+        "query": {"lon": lon, "lat": lat, "x": float(x), "y": float(y)},
+        "nearest": {
+            "lon": float(row["lon"]), "lat": float(row["lat"]),
+            "x": float(row[idxdata["x_col"]]), "y": float(row[idxdata["y_col"]]),
+            "z": float(row["z"]), "distance_xy_m": float(dist),
+        },
+        "sample": {"rows": idxdata["rows"], "csv": idxdata["csv"]}
+    }
+
+MANIFEST_PATH = ROOT / "data" / "data" / "catalog" / "manifest.json"
+
+@app.get("/geojson/datasets")
+def geojson_datasets():
+    import json
+    with open(MANIFEST_PATH, encoding="utf-8") as f:
+        manifest = json.load(f)
+    features = []
+    for ds in manifest.get("datasets", []):
+        bbox = ds.get("display", {}).get("bbox_wgs84")
+        if not bbox or len(bbox) < 4:
+            continue
+        minx, miny, maxx, maxy = bbox
+        features.append({
+            "type": "Feature",
+            "geometry": {
+                "type": "Polygon",
+                "coordinates": [[
+                    [float(minx), float(miny)], [float(maxx), miny],
+                    [float(maxx), float(maxy)], [float(minx), float(maxy)],
+                    [float(minx), float(miny)]
+                ]]
+            },
+            "properties": {
+                "id":       ds.get("id"),
+                "name":     ds.get("name"),
+                "status":   ds.get("status"),
+                "z_min":    ds.get("display", {}).get("z_range", [None])[0],
+                "z_max":    ds.get("display", {}).get("z_range", [None, None])[1],
+                "center":   ds.get("display", {}).get("center_wgs84"),
+                "copc_url": ds.get("display", {}).get("url"),
+            }
+        })
+    return {"type": "FeatureCollection", "features": features}
+
+
+
+@app.get("/cross_section")
+def cross_section(
+    dataset_id: str = Query(...),
+    lon1: float = Query(...), lat1: float = Query(...),
+    lon2: float = Query(...), lat2: float = Query(...),
+    width_m: float = Query(default=10.0),
+    bins: int = Query(default=120)
+):
+    idxdata = load_dataset_index(dataset_id)
+    x1, y1 = idxdata["transformer"].transform(lon1, lat1)
+    x2, y2 = idxdata["transformer"].transform(lon2, lat2)
+    line_len = math.sqrt((x2-x1)**2 + (y2-y1)**2)
+    if line_len < 1:
+        raise HTTPException(status_code=400, detail="Line too short")
+    dx, dy = (x2-x1)/line_len, (y2-y1)/line_len
+    nx, ny = -dy, dx
+    df = idxdata["df"]
+    px = df[idxdata["x_col"]].values - x1
+    py = df[idxdata["y_col"]].values - y1
+    along = px*dx + py*dy
+    perp  = np.abs(px*nx + py*ny)
+    mask  = (along >= 0) & (along <= line_len) & (perp <= width_m/2)
+    if mask.sum() == 0:
+        raise HTTPException(status_code=404, detail="No points found along section")
+    sel_along = along[mask]
+    sel_z     = df["z"].values[mask]
+    bin_edges   = np.linspace(0, line_len, bins+1)
+    bin_centers = (bin_edges[:-1] + bin_edges[1:]) / 2
+    profile = []
+    for i in range(bins):
+        in_bin = (sel_along >= bin_edges[i]) & (sel_along < bin_edges[i+1])
+        if in_bin.sum() > 0:
+            profile.append({"d": round(float(bin_centers[i]),3), "z": round(float(sel_z[in_bin].mean()),3)})
+    return {"dataset_id": dataset_id, "line_length_m": round(line_len,3),
+            "points_used": int(mask.sum()), "profile": profile}
+

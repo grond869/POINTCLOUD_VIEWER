@@ -1,0 +1,510 @@
+﻿C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:2: import { LidarControlOptions, LidarState, LidarControlEvent, LidarControlEventHandler, PointCloudInfo, ColorScheme, CopcLoadingMode, ColormapName, ColorRangeConfig, PointCloudFullMetadata, ElevationProfile, CrossSectionLine } from './types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:5: import { CrossSectionPanel } from '../gui/CrossSectionPanel';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:38: private _tooltip?;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:47: private _crossSectionTool?;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:48: private _crossSectionPanel?;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:275: * Sets whether points are pickable (enables hover/click interactions).
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:277: * @param pickable - Whether points should be pickable
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:279: setPickable(pickable: boolean): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:362: * Creates the tooltip element for point picking.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:364: * @returns The tooltip element
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:366: private _createTooltip;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:370: private _formatGpsTime;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:372: * Formats a value for display in the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:380: * Checks if an attribute should be shown based on pickInfoFields config.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:384: * Handles point hover events from the point cloud layer.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:386: * @param info - Picked point information or null if no point
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:388: private _handlePointHover;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:390: * Sets which fields to display in the pick point info panel.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:394: setPickInfoFields(fields?: string[]): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:396: * Gets the current list of fields shown in pick point info.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:398: getPickInfoFields(): string[] | undefined;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:442: * Setup event listeners for panel positioning and click-outside behavior.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:446: * Detect which corner the control is positioned in.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:448: * @returns The position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:450: private _getControlPosition;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:452: * Update the panel position based on button location and control corner.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:453: * Positions the panel next to the button, expanding in the appropriate direction.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:455: private _updatePanelPosition;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:483: enableCrossSection(): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:487: disableCrossSection(): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:493: isCrossSectionEnabled(): boolean;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:499: getCrossSectionProfile(): ElevationProfile | null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:505: setCrossSectionBufferDistance(meters: number): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:511: getCrossSectionBufferDistance(): number;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:515: clearCrossSection(): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:521: getCrossSectionLine(): CrossSectionLine | null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:527: private _handleCrossSectionLineChange;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:533: private _extractElevationProfile;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:538: * @returns CrossSectionPanel instance
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\LidarControl.d.ts:540: getCrossSectionPanel(): CrossSectionPanel;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:78: * Position of the control on the map
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:81: position?: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:150: * Whether points are pickable (enables hover/click interactions)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:153: pickable?: boolean;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:160: * List of attribute names to display in the pick point info panel.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:162: * Example: ['GpsTime', 'ReturnNumber', 'Classification', 'Intensity']
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:165: pickInfoFields?: string[];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:241: pickable: boolean;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:244: /** List of attribute names to show in pick info, or undefined to show all */
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:245: pickInfoFields?: string[];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:415: export interface CrossSectionLine {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:445: export interface ElevationProfile {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\core\types.d.ts:447: line: CrossSectionLine;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:1: import { ElevationProfile, ColormapName } from '../core/types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:3: * Callbacks for CrossSectionPanel interactions
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:5: export interface CrossSectionPanelCallbacks {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:14: * Options for CrossSectionPanel
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:16: export interface CrossSectionPanelOptions {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:27: export declare class CrossSectionPanel {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:57: * Creates a new CrossSectionPanel instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:62: constructor(callbacks: CrossSectionPanelCallbacks, options?: CrossSectionPanelOptions);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:74: setProfile(profile: ElevationProfile | null): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\CrossSectionPanel.d.ts:135: //# sourceMappingURL=CrossSectionPanel.d.ts.map
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:1: import { ElevationProfile, ProfilePoint, ColormapName } from '../core/types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:3: * Options for ElevationProfileChart
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:5: export interface ElevationProfileChartOptions {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:12: /** Callback when a point is hovered */
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:13: onPointHover?: (point: ProfilePoint | null, x: number, y: number) => void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:17: * Plots distance (x-axis) vs elevation (y-axis) with interactive hover.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:19: export declare class ElevationProfileChart {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:23: private _tooltip;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:26: private _hoveredPointIndex;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:29: * Creates a new ElevationProfileChart instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:33: constructor(options?: ElevationProfileChartOptions);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:45: setProfile(profile: ElevationProfile | null): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:96: * Handles mouse move for hover interaction.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:106: * Shows the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:112: private _showTooltip;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:114: * Hides the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:116: private _hideTooltip;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\ElevationProfileChart.d.ts:122: //# sourceMappingURL=ElevationProfileChart.d.ts.map
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:15: onPickableChange: (pickable: boolean) => void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:25: onCrossSectionPanel?: () => HTMLElement | null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:49: private _pickableCheckbox?;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:136: * Builds the pickable checkbox control.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:138: private _buildPickableCheckbox;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\gui\PanelBuilder.d.ts:164: private _buildCrossSectionSection;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\hooks\useLidarState.d.ts:15: *       <button onClick={toggle}>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\hooks\useLidarState.d.ts:18: *       <button onClick={() => setColorScheme('intensity')}>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:4: import { PointCloudLayerOptions, PickedPointInfo } from './types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:16: * Sets the hover callback.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:18: * @param callback - Function called when a point is hovered
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:20: setOnHover(callback: ((info: PickedPointInfo | null) => void) | undefined): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:25: * @param data - Point cloud data (positions are already offsets from coordinateOrigin)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:119: * Sets whether points are pickable (enables hover/click interactions).
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:121: * @param pickable - Whether points should be pickable
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\PointCloudManager.d.ts:123: setPickable(pickable: boolean): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:3: * Information about a picked point
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:5: export interface PickedPointInfo {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:67: * Whether points are pickable (enables hover/click interactions)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:70: pickable: boolean;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:81: * Callback when a point is hovered (requires pickable: true)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\layers\types.d.ts:83: onHover?: (info: PickedPointInfo | null) => void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\CopcStreamingLoader.d.ts:23: private _positions;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\EptStreamingLoader.d.ts:24: private _positions;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:16: * Float32Array of XYZ positions as offsets from coordinateOrigin (length = pointCount * 3)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:19: positions: Float32Array;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:21: * Coordinate origin [lng, lat, 0] - positions are offsets from this point
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:22: * This allows Float32Array to maintain precision for geographic coordinates
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:38: * Extra point attributes (GpsTime, ReturnNumber, etc.)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\loaders\types.d.ts:46: * Bounding box of the point cloud (in absolute coordinates, not offsets)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:2: import { CrossSectionLine } from '../core/types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:8: export declare class CrossSectionTool {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:21: * Creates a new CrossSectionTool instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:46: getLine(): CrossSectionLine | null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:68: setOnLineChange(callback: (line: CrossSectionLine | null) => void): void;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\CrossSectionTool.d.ts:106: //# sourceMappingURL=CrossSectionTool.d.ts.map
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:1: import { CrossSectionLine, ElevationProfile } from '../core/types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:7: export declare class ElevationProfileExtractor {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:17: static extract(line: CrossSectionLine, pointCloudData: PointCloudData, coordinateOrigin: [number, number, number]): ElevationProfile;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:54: * Returns GeoJSON coordinates for a polygon.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:58: * @returns GeoJSON polygon coordinates
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:60: static createBufferPolygon(line: CrossSectionLine, numPoints?: number): [number, number][];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\ElevationProfileExtractor.d.ts:70: //# sourceMappingURL=ElevationProfileExtractor.d.ts.map
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\index.d.ts:1: export { CrossSectionTool } from './CrossSectionTool';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\lib\tools\index.d.ts:2: export { ElevationProfileExtractor } from './ElevationProfileExtractor';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\index.d.ts:10: export { CrossSectionTool, ElevationProfileExtractor } from './lib/tools';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\index.d.ts:12: export { CrossSectionPanel } from './lib/gui/CrossSectionPanel';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\index.d.ts:13: export { ElevationProfileChart } from './lib/gui/ElevationProfileChart';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\types\index.d.ts:15: export type { LidarControlOptions, LidarState, LidarControlEvent, LidarControlEventHandler, LidarEventData, PointCloudInfo, PointCloudBounds, ColorScheme, ColorSchemeType, ColorSchemeConfig, CopcLoadingMode, ColormapName, ColorRangeConfig, DimensionInfo, CopcMetadata, EptExtendedMetadata, PointCloudFullMetadata, CrossSectionLine, ProfilePoint, ElevationProfile, } from './lib/core/types';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.cjs:9: exports.CrossSectionPanel = LidarLayerAdapter.CrossSectionPanel;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.cjs:10: exports.CrossSectionTool = LidarLayerAdapter.CrossSectionTool;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.cjs:12: exports.ElevationProfileChart = LidarLayerAdapter.ElevationProfileChart;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.cjs:13: exports.ElevationProfileExtractor = LidarLayerAdapter.ElevationProfileExtractor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.mjs:8: j as CrossSectionPanel,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.mjs:9: h as CrossSectionTool,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.mjs:11: k as ElevationProfileChart,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\index.mjs:12: i as ElevationProfileExtractor,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1366: GpsTime: Type.float64,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1452: let position = basePointLength;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1454: const offset = position;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1455: position += v.length;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1526: GpsTime: (dv, index) => dv.getFloat64(getPointOffset(index) + 20, true)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1542: GpsTime: (dv, index) => dv.getFloat64(getPointOffset(index) + 20, true),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:1572: GpsTime: (dv, index) => dv.getFloat64(getPointOffset(index) + 22, true)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:4395: gpsTimeRange: [dv.getFloat64(56, true), dv.getFloat64(64, true)]
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:6552: const positions = attributes.POSITION ? attributes.POSITION.value : [];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:6553: const len = positions && positions.length;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:6555: const x = positions[i];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:6556: const y = positions[i + 1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:6557: const z = positions[i + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:24807: position: [dv.getInt32(0, true), dv.getInt32(4, true), dv.getInt32(8, true)],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:24814: position: [dv.getInt32(0, true), dv.getInt32(4, true), dv.getInt32(8, true)],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:24821: position: [dv.getInt32(0, true), dv.getInt32(4, true), dv.getInt32(8, true)],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:24829: position: [dv.getInt32(0, true), dv.getInt32(4, true), dv.getInt32(8, true)],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25203: let positions;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25230: const PositionsType = ((_a2 = options.las) == null ? void 0 : _a2.fp64) ? Float64Array : Float32Array;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25231: positions = new PositionsType(total * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25237: POSITION: { value: positions, size: 3 },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25250: const { position, color, intensity, classification } = decoder.getPoint(i);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25251: positions[pointIndex * 3] = position[0] * scaleX + offsetX;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25252: positions[pointIndex * 3 + 1] = position[1] * scaleY + offsetY;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:25253: positions[pointIndex * 3 + 2] = position[2] * scaleZ + offsetZ;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:26508: if (wkt2.datumCode === "wgs_1984" || wkt2.datumCode === "world_geodetic_system_1984") {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:29113: throw new TypeError("coordinates must be finite numbers");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:29116: throw new TypeError("coordinates must be finite numbers");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:29170: point = /** @type {import('./core').InterfaceCoordinates} */
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:29304: * @template {TemplateCoordinates} T
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:29313: * @template {TemplateCoordinates} T
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33521: "GpsTime": { arrayType: "float64" },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33829: const positions = new Float32Array(totalPoints * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33846: this._reportProgress(70, "Processing point coordinates...");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33854: positions[i * 3] = lng - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33855: positions[i * 3 + 1] = lat - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33856: positions[i * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33858: positions[i * 3] = x - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33859: positions[i * 3 + 1] = y - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33860: positions[i * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33878: positions,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33910: const positionAttr = ((_d = data.attributes) == null ? void 0 : _d.POSITION) || ((_e = data.attributes) == null ? void 0 : _e.positions);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33911: const sourcePositions = positionAttr == null ? void 0 : positionAttr.value;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33912: if (!sourcePositions || totalPoints === 0) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33940: const sampleX = sourcePositions[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33941: const sampleY = sourcePositions[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33945: "Point cloud appears to be in a projected coordinate system but no WKT/projection info was found. Coordinates may not display correctly on the map."
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33951: const x = sourcePositions[i * 3];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33952: const y = sourcePositions[i * 3 + 1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33953: const z = sourcePositions[i * 3 + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33972: "Point cloud coordinates are not in WGS84 (latitude/longitude) format. The file appears to use a projected coordinate system but no valid projection information was found. Please ensure the LAS file contains proper CRS metadata (WKT in VLR records)."
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33983: const positions = new Float32Array(totalPoints * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:33999: this._reportProgress(80, "Transforming coordinates...");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34002: const x = sourcePositions[i * 3];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34003: const y = sourcePositions[i * 3 + 1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34004: const z = sourcePositions[i * 3 + 2] * verticalUnitFactor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34007: positions[i * 3] = lng - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34008: positions[i * 3 + 1] = lat - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34009: positions[i * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34011: positions[i * 3] = x - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34012: positions[i * 3 + 1] = y - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34013: positions[i * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34038: positions,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34148: const positions = new Float32Array(totalPoints * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34205: positions[pointIndex * 3] = lng - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34206: positions[pointIndex * 3 + 1] = lat - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34207: positions[pointIndex * 3 + 2] = z * verticalUnitFactor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34209: positions[pointIndex * 3] = x - coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34210: positions[pointIndex * 3 + 1] = y - coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34211: positions[pointIndex * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34246: positions: positions.subarray(0, pointIndex * 3),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34269: "GpsTime": { arrayType: "float64" },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34393: `COPC: Clamped transformed coordinates to valid WGS84 range${context ? ` (${context})` : ""}:`,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34429: __publicField(this, "_positions", null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34569: this._positions = new Float32Array(budget * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34858: this._positions[pointIndex * 3] = lng - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34859: this._positions[pointIndex * 3 + 1] = lat - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34860: this._positions[pointIndex * 3 + 2] = z * this._verticalUnitFactor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34862: this._positions[pointIndex * 3] = x - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34863: this._positions[pointIndex * 3 + 1] = y - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34864: this._positions[pointIndex * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:34924: positions: this._positions.subarray(0, pointCount * 3),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35108: this._positions = null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35116: "GpsTime": { arrayType: "float64" },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35187: `EPT: Clamped transformed coordinates to valid WGS84 range${context ? ` (${context})` : ""}:`,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35261: __publicField(this, "_positions", null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35446: this._positions = new Float32Array(budget * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35775: const positionAttr = ((_a = data.attributes) == null ? void 0 : _a.POSITION) || ((_b = data.attributes) == null ? void 0 : _b.positions);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35776: const positions = positionAttr == null ? void 0 : positionAttr.value;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35780: if (!positions) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35781: throw new Error("No position data in LAZ file");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35783: const actualPointCount = positions.length / 3;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35787: if (!CORE_DIMENSIONS.has(dimName) && dimName !== "POSITION" && dimName !== "COLOR_0" && dimName !== "positions" && dimName !== "colors") {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35805: const x = positions[i * 3];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35806: const y = positions[i * 3 + 1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35807: const z = positions[i * 3 + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35811: this._positions[pointIndex * 3] = lng - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35812: this._positions[pointIndex * 3 + 1] = lat - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35813: this._positions[pointIndex * 3 + 2] = z * this._verticalUnitFactor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35815: this._positions[pointIndex * 3] = x - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35816: this._positions[pointIndex * 3 + 1] = y - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35817: this._positions[pointIndex * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35892: this._positions[pointIndex * 3] = lng - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35893: this._positions[pointIndex * 3 + 1] = lat - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35894: this._positions[pointIndex * 3 + 2] = z * this._verticalUnitFactor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35896: this._positions[pointIndex * 3] = x - this._coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35897: this._positions[pointIndex * 3 + 1] = y - this._coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35898: this._positions[pointIndex * 3 + 2] = z;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:35970: positions: this._positions.subarray(0, pointCount * 3),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36234: this._positions = null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36637: if (!data.positions || data.positions.length === 0) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36642: zValues[i] = data.positions[i * 3 + 2] ?? 0;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36835: pickable: options.pickable ?? false,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36837: onHover: options.onHover
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36841: * Sets the hover callback.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36843: * @param callback - Function called when a point is hovered
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36845: setOnHover(callback) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36846: this._options.onHover = callback;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36852: * @param data - Point cloud data (positions are already offsets from coordinateOrigin)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:36883: if (!data.positions || data.pointCount === 0) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37060: * Sets whether points are pickable (enables hover/click interactions).
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37062: * @param pickable - Whether points should be pickable
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37064: setPickable(pickable) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37065: this.updateStyle({ pickable });
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37176: const positions = new Float32Array(totalPoints * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37186: positions[(offset + i) * 3] = data.positions[i * 3] + dLng;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37187: positions[(offset + i) * 3 + 1] = data.positions[i * 3 + 1] + dLat;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37188: positions[(offset + i) * 3 + 2] = data.positions[i * 3 + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37199: positions,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37232: const elevation = data.positions[i * 3 + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37246: const chunkPositions = new Float32Array(chunkSize * 3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37252: chunkPositions[i * 3] = data.positions[srcIdx * 3];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37253: chunkPositions[i * 3 + 1] = data.positions[srcIdx * 3 + 1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37254: chunkPositions[i * 3 + 2] = data.positions[srcIdx * 3 + 2] + zOffset;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37260: const handleHover = (info2) => {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37261: if (!this._options.onHover) return;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37262: if (info2.index >= 0 && info2.picked && info2.index < originalIndices.length) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37266: longitude: coordinateOrigin[0] + chunkPositions[info2.index * 3],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37267: latitude: coordinateOrigin[1] + chunkPositions[info2.index * 3 + 1],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37268: elevation: chunkPositions[info2.index * 3 + 2],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37294: this._options.onHover(pointInfo);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37296: this._options.onHover(null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37303: coordinateSystem: core.COORDINATE_SYSTEM.LNGLAT_OFFSETS,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37308: getPosition: { value: chunkPositions, size: 3 },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37316: pickable: this._options.pickable,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37317: onHover: this._options.pickable ? handleHover : void 0,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37318: autoHighlight: this._options.pickable,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37322: getPosition: [elevationKey, zOffsetKey, chunkSize],
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37723: position: relative;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37729: position: absolute;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37740: position: absolute;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37755: position: absolute;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:37774: position: absolute;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38531: __publicField(this, "_pickableCheckbox");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38560: const crossSectionPanel = this._buildCrossSectionSection();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38561: if (crossSectionPanel) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38562: content.appendChild(crossSectionPanel);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38627: if (this._pickableCheckbox) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38628: this._pickableCheckbox.checked = state.pickable ?? false;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:38787: section.appendChild(this._buildPickableCheckbox());
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39091: * Builds the pickable checkbox control.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39093: _buildPickableCheckbox() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39101: checkbox.id = "lidar-pickable-checkbox";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39102: checkbox.checked = this._state.pickable ?? false;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39104: this._pickableCheckbox = checkbox;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39107: label.htmlFor = "lidar-pickable-checkbox";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39110: label.textContent = "Enable point picking";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39112: this._callbacks.onPickableChange(checkbox.checked);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39237: _buildCrossSectionSection() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39238: if (!this._callbacks.onCrossSectionPanel) return null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39239: const panel = this._callbacks.onCrossSectionPanel();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39242: section.className = "lidar-control-section lidar-crosssection-section";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39650: class ElevationProfileChart {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39652: * Creates a new ElevationProfileChart instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39660: __publicField(this, "_tooltip");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39663: __publicField(this, "_hoveredPointIndex", -1);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39670: onPointHover: (options == null ? void 0 : options.onPointHover) ?? (() => {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39681: this._tooltip = document.createElement("div");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39682: this._tooltip.className = "lidar-profile-tooltip";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39683: this._tooltip.style.display = "none";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39684: this._container.appendChild(this._tooltip);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39817: if (i === this._hoveredPointIndex) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39887: * Handles mouse move for hover interaction.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39893: this._hideTooltip();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39918: if (closestIndex !== this._hoveredPointIndex) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39919: this._hoveredPointIndex = closestIndex;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39923: this._showTooltip(point, event.clientX, event.clientY);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39924: this._options.onPointHover(point, event.clientX, event.clientY);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39926: this._hideTooltip();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39927: this._options.onPointHover(null, 0, 0);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39935: this._hoveredPointIndex = -1;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39937: this._hideTooltip();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39938: this._options.onPointHover(null, 0, 0);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39941: * Shows the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39947: _showTooltip(point, x, y) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39956: this._tooltip.innerHTML = lines.join("<br>");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39957: this._tooltip.style.display = "block";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39959: this._tooltip.style.left = `${x - rect.left + 10}px`;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39960: this._tooltip.style.top = `${y - rect.top - 40}px`;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39963: * Hides the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39965: _hideTooltip() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39966: this._tooltip.style.display = "none";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39977: class CrossSectionPanel {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:39979: * Creates a new CrossSectionPanel instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40024: this._container.className = "lidar-crosssection-panel";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40025: this._chart = new ElevationProfileChart({
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40104: controls.className = "lidar-crosssection-controls";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40107: this._drawButton.className = "lidar-control-button lidar-crosssection-draw";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40118: this._clearButton.className = "lidar-control-button lidar-crosssection-clear";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40174: this._chartContainer.className = "lidar-crosssection-chart";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40178: this._statsContainer.className = "lidar-crosssection-stats";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40188: this._statsContainer.innerHTML = '<div class="lidar-crosssection-stat">No profile data</div>';
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40193: <div class="lidar-crosssection-stat">
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40194: <span class="lidar-crosssection-stat-label">Points:</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40195: <span class="lidar-crosssection-stat-value">${stats.pointCount.toLocaleString()}</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40197: <div class="lidar-crosssection-stat">
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40198: <span class="lidar-crosssection-stat-label">Distance:</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40199: <span class="lidar-crosssection-stat-value">${stats.totalDistance.toFixed(1)} m</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40201: <div class="lidar-crosssection-stat">
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40202: <span class="lidar-crosssection-stat-label">Elevation:</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40203: <span class="lidar-crosssection-stat-value">${stats.minElevation.toFixed(1)} - ${stats.maxElevation.toFixed(1)} m</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40205: <div class="lidar-crosssection-stat">
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40206: <span class="lidar-crosssection-stat-label">Mean:</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40207: <span class="lidar-crosssection-stat-value">${stats.meanElevation.toFixed(1)} m</span>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40260: this._popupChart = new ElevationProfileChart({
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40424: class ElevationProfileExtractor {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40435: const { positions, intensities, classifications, pointCount } = pointCloudData;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40443: const lng = positions[i * 3] + coordinateOrigin[0];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40444: const lat = positions[i * 3 + 1] + coordinateOrigin[1];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40445: const elevation = positions[i * 3 + 2];
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40557: * Returns GeoJSON coordinates for a polygon.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40561: * @returns GeoJSON polygon coordinates
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40606: __publicField(ElevationProfileExtractor, "EARTH_RADIUS_M", 6371e3);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40607: class CrossSectionTool {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40609: * Creates a new CrossSectionTool instance.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40776: properties: { type: "point", position: "start" },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40779: coordinates: this._startPoint
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40786: properties: { type: "point", position: "end" },
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40789: coordinates: this._endPoint
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40797: coordinates: [this._startPoint, this._endPoint]
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40800: const bufferCoords = ElevationProfileExtractor.createBufferPolygon({
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40810: coordinates: [bufferCoords]
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40821: pickable: false,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40887: position: "top-right",
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40901: pickable: false,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40903: pickInfoFields: void 0,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40931: // Panel positioning handlers
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40940: __publicField(this, "_tooltip");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40952: __publicField(this, "_crossSectionTool");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40953: __publicField(this, "_crossSectionPanel");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40976: pickable: this._options.pickable,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:40979: pickInfoFields: this._options.pickInfoFields,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41008: pickable: this._state.pickable,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41010: onHover: (info2) => this._handlePointHover(info2)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41012: this._tooltip = this._createTooltip();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41013: document.body.appendChild(this._tooltip);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41021: this._updatePanelPosition();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41049: (_c = (_b = this._tooltip) == null ? void 0 : _b.parentNode) == null ? void 0 : _c.removeChild(this._tooltip);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41059: this._tooltip = void 0;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41092: this._updatePanelPosition();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41205: if (this._options.autoZOffset && !this._manualZOffset && data.positions && data.pointCount > 0) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41208: zValues[i] = data.positions[i * 3 + 2] ?? 0;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41783: if (this._options.autoZOffset && !this._manualZOffset && data.positions && data.pointCount > 0) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41786: zValues[i] = data.positions[i * 3 + 2] ?? 0;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:41839: errorMessage = `Cannot load from "${hostname}" - server blocks cross-origin requests (CORS). Please download the file manually and load it using the file picker above.`;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42125: * Sets whether points are pickable (enables hover/click interactions).
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42127: * @param pickable - Whether points should be pickable
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42129: setPickable(pickable) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42131: this._state.pickable = pickable;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42132: (_a = this._pointCloudManager) == null ? void 0 : _a.setPickable(pickable);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42133: if (!pickable && this._tooltip) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42134: this._tooltip.style.display = "none";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42238: console.error("Cannot fly to point cloud: coordinates are not in WGS84 range", bounds2);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42396: onPickableChange: (pickable) => this.setPickable(pickable),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42406: onCrossSectionPanel: () => this.getCrossSectionPanel().render()
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42416: * Creates the tooltip element for point picking.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42418: * @returns The tooltip element
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42420: _createTooltip() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42421: const tooltip = document.createElement("div");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42422: tooltip.className = "lidar-tooltip";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42423: tooltip.style.cssText = `
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42424: position: fixed;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42437: return tooltip;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42442: _formatGpsTime(gpsTime) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42443: if (gpsTime > 1e9) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42446: const utcTime = gpsEpoch + (gpsTime - leapSeconds) * 1e3;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42450: return gpsTime.toFixed(6);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42453: * Formats a value for display in the tooltip.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42457: if (lowerName === "gpstime") {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42458: return this._formatGpsTime(value);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42508: * Checks if an attribute should be shown based on pickInfoFields config.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42511: const fields = this._state.pickInfoFields;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42518: * Handles point hover events from the point cloud layer.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42520: * @param info - Picked point information or null if no point
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42522: _handlePointHover(info2) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42524: if (!this._tooltip) return;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42525: if (info2 && this._state.pickable) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42527: <div style="margin-bottom: 4px; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 4px;">Point Info</div>
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42561: this._tooltip.innerHTML = html;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42562: this._tooltip.style.display = "block";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42566: this._tooltip.style.left = `${info2.x + offsetX + 15}px`;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42567: this._tooltip.style.top = `${info2.y + offsetY + 15}px`;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42569: this._tooltip.style.display = "none";
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42573: * Sets which fields to display in the pick point info panel.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42577: setPickInfoFields(fields) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42578: this._state.pickInfoFields = fields;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42582: * Gets the current list of fields shown in pick point info.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42584: getPickInfoFields() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42585: return this._state.pickInfoFields;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42664: * Setup event listeners for panel positioning and click-outside behavior.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42670: if (((_a2 = this._crossSectionTool) == null ? void 0 : _a2.isEnabled()) || ((_b = this._crossSectionTool) == null ? void 0 : _b.getLine())) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42681: this._updatePanelPosition();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42687: this._updatePanelPosition();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42693: * Detect which corner the control is positioned in.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42695: * @returns The position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42697: _getControlPosition() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42708: * Update the panel position based on button location and control corner.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42709: * Positions the panel next to the button, expanding in the appropriate direction.
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42711: _updatePanelPosition() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42717: const position = this._getControlPosition();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42727: switch (position) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42825: enableCrossSection() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42828: if (!this._crossSectionTool && this._deckOverlay) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42829: this._crossSectionTool = new CrossSectionTool(this._map, this._deckOverlay);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42830: this._crossSectionTool.setOnLineChange((line) => {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42831: this._handleCrossSectionLineChange(line);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42834: (_a = this._crossSectionTool) == null ? void 0 : _a.enable();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42835: (_b = this._crossSectionPanel) == null ? void 0 : _b.setDrawing(true);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42840: disableCrossSection() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42842: (_a = this._crossSectionTool) == null ? void 0 : _a.disable();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42843: (_b = this._crossSectionPanel) == null ? void 0 : _b.setDrawing(false);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42850: isCrossSectionEnabled() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42852: return ((_a = this._crossSectionTool) == null ? void 0 : _a.isEnabled()) ?? false;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42859: getCrossSectionProfile() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42867: setCrossSectionBufferDistance(meters) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42869: (_a = this._crossSectionTool) == null ? void 0 : _a.setBufferDistance(meters);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42870: (_b = this._crossSectionPanel) == null ? void 0 : _b.setBufferDistance(meters);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42871: const line = (_c = this._crossSectionTool) == null ? void 0 : _c.getLine();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42873: this._extractElevationProfile(line);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42881: getCrossSectionBufferDistance() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42883: return ((_a = this._crossSectionTool) == null ? void 0 : _a.getBufferDistance()) ?? 10;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42888: clearCrossSection() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42890: (_a = this._crossSectionTool) == null ? void 0 : _a.clearLine();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42892: (_b = this._crossSectionPanel) == null ? void 0 : _b.setProfile(null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42899: getCrossSectionLine() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42901: return ((_a = this._crossSectionTool) == null ? void 0 : _a.getLine()) ?? null;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42908: _handleCrossSectionLineChange(line) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42911: this._extractElevationProfile(line);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42912: (_a = this._crossSectionTool) == null ? void 0 : _a.disable();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42913: (_b = this._crossSectionPanel) == null ? void 0 : _b.setDrawing(false);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42916: (_c = this._crossSectionPanel) == null ? void 0 : _c.setProfile(null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42924: _extractElevationProfile(line) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42929: (_b = this._crossSectionPanel) == null ? void 0 : _b.setProfile(null);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42932: this._currentProfile = ElevationProfileExtractor.extract(
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42937: (_c = this._crossSectionPanel) == null ? void 0 : _c.setProfile(this._currentProfile);
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42943: * @returns CrossSectionPanel instance
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42945: getCrossSectionPanel() {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42946: if (!this._crossSectionPanel) {
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42947: this._crossSectionPanel = new CrossSectionPanel({
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42950: this.enableCrossSection();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42952: this.disableCrossSection();
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42955: onClear: () => this.clearCrossSection(),
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42956: onBufferDistanceChange: (meters) => this.setCrossSectionBufferDistance(meters)
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:42961: return this._crossSectionPanel;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:43129: exports.CrossSectionPanel = CrossSectionPanel;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:43130: exports.CrossSectionTool = CrossSectionTool;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:43132: exports.ElevationProfileChart = ElevationProfileChart;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\LidarLayerAdapter-CRb509Gu.cjs:43133: exports.ElevationProfileExtractor = ElevationProfileExtractor;
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\react.cjs:38: map.addControl(control, options.position || "top-right");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\react.cjs:96: pickable: false,
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\react.mjs:37: map.addControl(control, options.position || "top-right");
+C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\frontend\node_modules\maplibre-gl-lidar\dist\react.mjs:95: pickable: false,

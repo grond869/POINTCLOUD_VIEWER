@@ -1,0 +1,606 @@
+﻿import { useEffect, useRef, useState } from "react";
+import maplibregl, { Map, Marker, type MapMouseEvent } from "maplibre-gl";
+import { LidarControl } from "maplibre-gl-lidar";
+import type { ElevationProfile } from "maplibre-gl-lidar";
+
+import "maplibre-gl/dist/maplibre-gl.css";
+import "maplibre-gl-lidar/style.css";
+
+const DEFAULT_COPC_URL =
+  "http://127.0.0.1:9100/files/catalog/pointclouds/display/corr_Job_20260303_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.copc.laz";
+
+const DEFAULT_BBOX_URL =
+  "http://127.0.0.1:9100/files/catalog/pointclouds/qa/corr_Job_20260303_0808_Track11_Scanner2_27_DISPLAY_EPSG4326.copc_bbox_wgs84.geojson";
+
+const MANIFEST_URL = "http://127.0.0.1:9100/files/catalog/manifest.json";
+
+type ViewerStatus = "idle" | "map-ready" | "loading" | "loaded" | "error";
+type BasemapMode = "dark" | "osm";
+
+interface MeasureResult {
+  horizontal: number;
+  groundDz?: number;
+  ground3d?: number;
+  cloudMin?: number;
+  cloudMax?: number;
+  cloudMean?: number;
+  cloudPoints?: number;
+  cloudLength?: number;
+}
+
+export default function RailwayLidarViewer() {
+  const mapContainerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<Map | null>(null);
+  const lidarControlRef = useRef<LidarControl | null>(null);
+  const measureMarkersRef = useRef<Marker[]>([]);
+  const crossSectionIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [bboxUrl, setBboxUrl] = useState(DEFAULT_BBOX_URL);
+  const [catalogDatasets, setCatalogDatasets] = useState<any[]>([]);
+  const [selectedDatasetId, setSelectedDatasetId] = useState<string>("");
+  const [checkedDatasetIds, setCheckedDatasetIds] = useState<string[]>([]);
+  const [loadedPointClouds, setLoadedPointClouds] = useState<any[]>([]);
+
+  const [status, setStatus] = useState<ViewerStatus>("idle");
+  const [message, setMessage] = useState("Viewer initializing...");
+
+  const [basemap, setBasemap] = useState<BasemapMode>("dark");
+  const [colorScheme, setColorScheme] = useState("rgb");
+
+  const [measureMode, setMeasureMode] = useState(false);
+  const [measureBuffer, setMeasureBuffer] = useState(5);
+  const [measureGroundEnabled, setMeasureGroundEnabled] = useState(true);
+  const [measurePoints, setMeasurePoints] = useState<[number, number][]>([]);
+  const [measureResult, setMeasureResult] = useState<MeasureResult | null>(null);
+  const [measureStatus, setMeasureStatus] = useState("");
+
+  useEffect(() => {
+    if (!mapContainerRef.current || mapRef.current) return;
+
+    const map = new maplibregl.Map({
+      container: mapContainerRef.current,
+      style: "https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+      center: [5.35180057, 52.15862028],
+      zoom: 17,
+      pitch: 60,
+      bearing: 0,
+      maxPitch: 85,
+      attributionControl: false
+    });
+
+    map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-left");
+    map.addControl(new maplibregl.AttributionControl({ compact: true }), "bottom-right");
+
+    map.on("load", async () => {
+      map.addSource("osm-raster-source", {
+        type: "raster",
+        tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+        tileSize: 256,
+        attribution: "OpenStreetMap"
+      });
+      map.addLayer({
+        id: "osm-raster-layer",
+        type: "raster",
+        source: "osm-raster-source",
+        layout: { visibility: "none" },
+        paint: { "raster-opacity": 1 }
+      });
+
+      const lidarControl = new LidarControl({
+        title: "LiDAR Engine",
+        collapsed: true,
+        pointSize: 1,
+        colorScheme: "rgb",
+        pickable: true,
+        autoZoom: true,
+        pointBudget: 1_000_000,
+        streamingPointBudget: 5_000_000,
+        copcLoadingMode: "dynamic"
+      });
+
+      lidarControl.on("loadstart", () => { setStatus("loading"); setMessage("Loading..."); });
+      lidarControl.on("load", () => {
+        setStatus("loaded");
+        setMessage("loaded");
+        lidarControl.flyToPointCloud();
+        refreshLoadedPointClouds();
+      });
+      lidarControl.on("loaderror", (event: unknown) => {
+        console.error("LiDAR load error:", event);
+        setStatus("error");
+        setMessage("Load failed.");
+      });
+
+      map.addControl(lidarControl, "top-right");
+      mapRef.current = map;
+      lidarControlRef.current = lidarControl;
+
+      const updateDynamicPointSize = () => {
+        const zoom = map.getZoom();
+        let size = 0.04;
+        if (zoom < 8) size = 0.02;
+        else if (zoom < 10) size = 0.04;
+        else if (zoom < 12) size = 0.07;
+        else if (zoom < 14) size = 0.12;
+        else if (zoom < 16) size = 0.35;
+        else if (zoom < 18) size = 0.8;
+        else size = 1.3;
+        lidarControl.setPointSize(size);
+      };
+
+      updateDynamicPointSize();
+      map.on("zoom", updateDynamicPointSize);
+      map.on("zoomend", updateDynamicPointSize);
+
+      setStatus("map-ready");
+      setMessage("Map ready.");
+
+      try {
+        lidarControl.unloadPointCloud();
+        await lidarControl.loadPointCloud(DEFAULT_COPC_URL, { loadingMode: "full" });
+        lidarControl.flyToPointCloud();
+      } catch (error) {
+        console.error(error);
+        setStatus("error");
+        setMessage("Default COPC auto-load failed.");
+      }
+    });
+
+    return () => {
+      if (crossSectionIntervalRef.current) clearInterval(crossSectionIntervalRef.current);
+      lidarControlRef.current = null;
+      measureMarkersRef.current.forEach((m) => m.remove());
+      measureMarkersRef.current = [];
+      mapRef.current?.remove();
+      mapRef.current = null;
+    };
+  }, []);
+
+  // Harita tıklama — measure modu
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+
+    const onClick = (event: MapMouseEvent) => {
+      if (!measureMode) return;
+
+      const point: [number, number] = [event.lngLat.lng, event.lngLat.lat];
+      const marker = new maplibregl.Marker({ color: "#f97316" })
+        .setLngLat(point)
+        .addTo(map);
+      measureMarkersRef.current.push(marker);
+
+      setMeasurePoints((prev) => {
+        const next = [...prev, point].slice(-2);
+
+        if (next.length === 2) {
+          const a = new maplibregl.LngLat(next[0][0], next[0][1]);
+          const b = new maplibregl.LngLat(next[1][0], next[1][1]);
+          const horizontal = a.distanceTo(b);
+
+          // Haritada çizgiyi göster
+          if (map.getLayer("measure-line-layer")) map.removeLayer("measure-line-layer");
+          if (map.getSource("measure-line-source")) map.removeSource("measure-line-source");
+          map.addSource("measure-line-source", {
+            type: "geojson",
+            data: { type: "Feature", properties: {}, geometry: { type: "LineString", coordinates: next } } as any
+          });
+          map.addLayer({
+            id: "measure-line-layer", type: "line", source: "measure-line-source",
+            paint: { "line-color": "#f97316", "line-width": 2 }
+          });
+
+          // Cross section — nokta bulutu profili
+          const lidar = lidarControlRef.current;
+          if (lidar) {
+            lidar.clearCrossSection();
+            lidar.setCrossSectionBufferDistance(measureBuffer);
+            lidar.enableCrossSection();
+            setMeasureStatus("Nokta bulutu analiz ediliyor...");
+
+            // Cross section tool harita tıklaması bekliyor — mevcut noktaları simüle edemeyiz
+            // Bu yüzden cross section'ı ayrıca tetiklemek yerine profili polling ile bekle
+            if (crossSectionIntervalRef.current) clearInterval(crossSectionIntervalRef.current);
+            let attempts = 0;
+            crossSectionIntervalRef.current = setInterval(() => {
+              attempts++;
+              const profile: ElevationProfile | null = lidar.getCrossSectionProfile();
+              if (profile) {
+                clearInterval(crossSectionIntervalRef.current!);
+                crossSectionIntervalRef.current = null;
+                lidar.disableCrossSection();
+                buildResult(horizontal, next, profile);
+              } else if (attempts > 20) {
+                clearInterval(crossSectionIntervalRef.current!);
+                crossSectionIntervalRef.current = null;
+                lidar.disableCrossSection();
+                buildResult(horizontal, next, null);
+              }
+            }, 500);
+          } else {
+            buildResult(horizontal, next, null);
+          }
+        } else {
+          setMeasureStatus("2. noktaya tiklayin...");
+          setMeasureResult(null);
+        }
+
+        return next;
+      });
+    };
+
+    map.on("click", onClick);
+    return () => { map.off("click", onClick); };
+  }, [measureMode, measureGroundEnabled, measureBuffer, selectedDatasetId]);
+
+  const buildResult = (
+    horizontal: number,
+    points: [number, number][],
+    profile: ElevationProfile | null
+  ) => {
+    const result: MeasureResult = { horizontal };
+
+    const finalize = (groundDz?: number, ground3d?: number) => {
+      if (groundDz !== undefined) {
+        result.groundDz = groundDz;
+        result.ground3d = ground3d;
+      }
+      if (profile) {
+        result.cloudMin = profile.stats.minElevation;
+        result.cloudMax = profile.stats.maxElevation;
+        result.cloudMean = profile.stats.meanElevation;
+        result.cloudPoints = profile.stats.pointCount;
+        result.cloudLength = profile.stats.totalDistance;
+      }
+      setMeasureResult(result);
+      setMeasureStatus("");
+    };
+
+    if (measureGroundEnabled && selectedDatasetId) {
+      Promise.all(
+        points.map(([lon, lat]) =>
+          fetch(`http://127.0.0.1:9100/nearest?dataset_id=${selectedDatasetId}&lon=${lon}&lat=${lat}`)
+            .then((r) => r.json())
+        )
+      )
+        .then(([p1, p2]) => {
+          const z1 = Number(p1.nearest.z);
+          const z2 = Number(p2.nearest.z);
+          const dz = z2 - z1;
+          const d3 = Math.sqrt(horizontal * horizontal + dz * dz);
+          finalize(dz, d3);
+        })
+        .catch(() => finalize());
+    } else {
+      finalize();
+    }
+  };
+
+  const clearMeasurement = () => {
+    const map = mapRef.current;
+    const lidar = lidarControlRef.current;
+    measureMarkersRef.current.forEach((m) => m.remove());
+    measureMarkersRef.current = [];
+    if (map?.getLayer("measure-line-layer")) map.removeLayer("measure-line-layer");
+    if (map?.getSource("measure-line-source")) map.removeSource("measure-line-source");
+    if (lidar) { lidar.clearCrossSection(); lidar.disableCrossSection(); }
+    if (crossSectionIntervalRef.current) {
+      clearInterval(crossSectionIntervalRef.current);
+      crossSectionIntervalRef.current = null;
+    }
+    setMeasurePoints([]);
+    setMeasureResult(null);
+    setMeasureStatus("");
+  };
+
+  const startMeasure = () => {
+    clearMeasurement();
+    setMeasureMode(true);
+    setMeasureStatus("1. noktaya tiklayin...");
+  };
+
+  const stopMeasure = () => {
+    setMeasureMode(false);
+    setMeasureStatus("");
+    const lidar = lidarControlRef.current;
+    if (lidar) lidar.disableCrossSection();
+    if (crossSectionIntervalRef.current) {
+      clearInterval(crossSectionIntervalRef.current);
+      crossSectionIntervalRef.current = null;
+    }
+  };
+
+  const setBasemapMode = (mode: BasemapMode) => {
+    const map = mapRef.current;
+    if (!map || !map.getLayer("osm-raster-layer")) return;
+    setBasemap(mode);
+    map.setLayoutProperty("osm-raster-layer", "visibility", mode === "osm" ? "visible" : "none");
+  };
+
+  const setLidarColorScheme = (scheme: string) => {
+    const lidar = lidarControlRef.current as any;
+    if (!lidar) return;
+    try {
+      if (typeof lidar.setColorScheme === "function") {
+        lidar.setColorScheme(scheme);
+        setColorScheme(scheme);
+      }
+    } catch (error) { console.error(error); }
+  };
+
+  const loadCatalog = async () => {
+    try {
+      const response = await fetch(MANIFEST_URL);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const manifest = await response.json();
+      const datasets = manifest.datasets ?? [];
+      setCatalogDatasets(datasets);
+      if (datasets.length > 0 && !selectedDatasetId) {
+        setSelectedDatasetId(datasets[0].id);
+        setCheckedDatasetIds([datasets[0].id]);
+        if (datasets[0]?.qa?.bbox_geojson_url) setBboxUrl(datasets[0].qa.bbox_geojson_url);
+      }
+      setStatus("loaded");
+      setMessage(`Catalog: ${datasets.length} datasets`);
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      setMessage("Catalog load failed.");
+    }
+  };
+
+  const loadCheckedDatasets = async () => {
+    const lidarControl = lidarControlRef.current;
+    if (!lidarControl) return;
+    const datasets = catalogDatasets.filter((d: any) => checkedDatasetIds.includes(d.id));
+    if (datasets.length === 0) { setMessage("No datasets checked."); return; }
+    setSelectedDatasetId(datasets[0].id);
+    if (datasets[0]?.qa?.bbox_geojson_url) setBboxUrl(datasets[0].qa.bbox_geojson_url);
+    try {
+      setStatus("loading");
+      setMessage(`Loading ${datasets.length} dataset(s)...`);
+      lidarControl.unloadPointCloud();
+      const loaded: string[] = [];
+      const failed: string[] = [];
+      for (const dataset of datasets) {
+        try {
+          const mode: "full" | "dynamic" = datasets.length <= 3 ? "full" : "dynamic";
+          await lidarControl.loadPointCloud(dataset.display.url, { loadingMode: mode });
+          loaded.push(dataset.id);
+        } catch (error) {
+          console.error(`Failed: ${dataset.id}`, error);
+          failed.push(dataset.id);
+        }
+      }
+      lidarControl.flyToPointCloud();
+      refreshLoadedPointClouds();
+      setStatus(failed.length > 0 ? "error" : "loaded");
+      setMessage(failed.length > 0 ? `Loaded: ${loaded.length} | Failed: ${failed.length}` : `${loaded.length} dataset(s) loaded`);
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+      setMessage("Load failed.");
+    }
+  };
+
+  const toggleDatasetChecked = (datasetId: string) => {
+    const dataset = catalogDatasets.find((d: any) => d.id === datasetId);
+    setSelectedDatasetId(datasetId);
+    if (dataset?.qa?.bbox_geojson_url) setBboxUrl(dataset.qa.bbox_geojson_url);
+    setCheckedDatasetIds((prev) =>
+      prev.includes(datasetId) ? prev.filter((id) => id !== datasetId) : [...prev, datasetId]
+    );
+  };
+
+  function refreshLoadedPointClouds() {
+    const lidarControl = lidarControlRef.current;
+    if (!lidarControl) return;
+    try { setLoadedPointClouds(lidarControl.getPointClouds() as any[]); }
+    catch (error) { console.error(error); }
+  }
+
+  const zoomToPointCloud = () => {
+    try { lidarControlRef.current?.flyToPointCloud(); } catch (error) { console.error(error); }
+  };
+
+  const setView = (mode: "top" | "oblique" | "north") => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (mode === "top") map.easeTo({ pitch: 0, bearing: 0, duration: 500 });
+    if (mode === "oblique") map.easeTo({ pitch: 65, duration: 500 });
+    if (mode === "north") map.easeTo({ bearing: 0, duration: 500 });
+  };
+
+  const colorSchemes = [
+    { id: "rgb", label: "RGB" },
+    { id: "elevation", label: "Elevation" },
+    { id: "classification", label: "Class" },
+    { id: "intensity", label: "Intensity" },
+  ];
+
+  return (
+    <div className={`viewer-shell ${panelOpen ? "" : "panel-closed"}`}>
+      <main className="map-wrap">
+        <div ref={mapContainerRef} className="map-container" />
+      </main>
+
+      <aside className="sidebar">
+        <button className="drawer-toggle" onClick={() => setPanelOpen(!panelOpen)} title="Toggle panel">
+          {panelOpen ? ">" : "<"}
+        </button>
+
+        {panelOpen && (
+          <div className="sidebar-content">
+            <div className="sidebar-header">
+              <span className="sidebar-eyebrow">Railway Tools</span>
+              <h1 className="sidebar-title">LiDAR Viewer</h1>
+            </div>
+
+            {/* Display */}
+            <section className="tool-section">
+              <div className="section-label">Display</div>
+              <div className="btn-group">
+                <button className={basemap === "dark" ? "btn btn-active" : "btn"} onClick={() => setBasemapMode("dark")}>Dark</button>
+                <button className={basemap === "osm" ? "btn btn-active" : "btn"} onClick={() => setBasemapMode("osm")}>OSM</button>
+              </div>
+              <div className="btn-group mt-xs">
+                {colorSchemes.map((cs) => (
+                  <button key={cs.id} className={colorScheme === cs.id ? "btn btn-active btn-sm" : "btn btn-sm"} onClick={() => setLidarColorScheme(cs.id)}>{cs.label}</button>
+                ))}
+              </div>
+              <div className="btn-group mt-xs">
+                <button className="btn btn-sm" onClick={() => setView("top")}>Top</button>
+                <button className="btn btn-sm" onClick={() => setView("oblique")}>3D</button>
+                <button className="btn btn-sm" onClick={() => setView("north")}>N</button>
+              </div>
+            </section>
+
+            <div className="divider" />
+
+            {/* Datasets */}
+            <section className="tool-section">
+              <div className="section-header">
+                <div className="section-label">Datasets</div>
+                <span className="badge">{catalogDatasets.length}</span>
+              </div>
+              <div className="btn-group">
+                <button className="btn btn-sm" onClick={loadCatalog}>Refresh</button>
+                <button className="btn btn-primary btn-sm" onClick={loadCheckedDatasets}>Load ({checkedDatasetIds.length})</button>
+                <button className="btn btn-sm" onClick={zoomToPointCloud}>Zoom</button>
+              </div>
+              <div className="catalog-actions mt-xs">
+                <button className="btn-link" onClick={() => setCheckedDatasetIds(catalogDatasets.map((d: any) => d.id))}>Select all</button>
+                <button className="btn-link" onClick={() => setCheckedDatasetIds([])}>Clear</button>
+              </div>
+              <div className="dataset-list">
+                {catalogDatasets.length === 0 ? (
+                  <div className="empty-note">Click Refresh to load catalog</div>
+                ) : (
+                  catalogDatasets.map((dataset: any) => (
+                    <label key={dataset.id} className={`dataset-item ${selectedDatasetId === dataset.id ? "dataset-item-active" : ""}`}>
+                      <input type="checkbox" className="dataset-checkbox" checked={checkedDatasetIds.includes(dataset.id)} onChange={() => toggleDatasetChecked(dataset.id)} />
+                      <div className="dataset-info">
+                        <div className="dataset-name">{dataset.name ?? dataset.id}</div>
+                        <div className="dataset-meta">
+                          {dataset.point_count ? (Number(dataset.point_count) / 1_000_000).toFixed(1) + "M pts" : "-"}
+                          {" - "}EPSG {dataset.display?.epsg ?? "?"}
+                        </div>
+                      </div>
+                    </label>
+                  ))
+                )}
+              </div>
+            </section>
+
+            <div className="divider" />
+
+            {/* Measure */}
+            <section className="tool-section">
+              <div className="section-label">Measure</div>
+
+              <div className="measure-controls">
+                <div className="btn-group">
+                  <button className={measureMode ? "btn btn-active btn-sm" : "btn btn-sm"} onClick={startMeasure}>On</button>
+                  <button className={!measureMode ? "btn btn-active btn-sm" : "btn btn-sm"} onClick={stopMeasure}>Off</button>
+                  <button className="btn btn-sm" onClick={clearMeasurement}>Clear</button>
+                </div>
+
+                <label className="toggle-row mt-xs">
+                  <span className="toggle-label">Buffer (m)</span>
+                  <input
+                    type="number"
+                    className="input-sm"
+                    value={measureBuffer}
+                    min={1}
+                    max={50}
+                    step={1}
+                    onChange={(e) => setMeasureBuffer(Number(e.target.value))}
+                  />
+                </label>
+
+                <label className="toggle-row mt-xs">
+                  <span className="toggle-label">Z from API</span>
+                  <button
+                    className={measureGroundEnabled ? "toggle-btn toggle-on" : "toggle-btn"}
+                    onClick={() => setMeasureGroundEnabled(!measureGroundEnabled)}
+                  >{measureGroundEnabled ? "ON" : "OFF"}</button>
+                </label>
+              </div>
+
+              {measureStatus && (
+                <div className="measure-status">{measureStatus}</div>
+              )}
+
+              {measureResult && (
+                <div className="measure-result">
+                  <div className="measure-row">
+                    <span className="measure-lbl">H</span>
+                    <span>{measureResult.horizontal.toFixed(3)} m</span>
+                  </div>
+                  {measureResult.groundDz !== undefined && (
+                    <>
+                      <div className="measure-row">
+                        <span className="measure-lbl">Ground dZ</span>
+                        <span>{measureResult.groundDz.toFixed(3)} m</span>
+                      </div>
+                      <div className="measure-row">
+                        <span className="measure-lbl">3D</span>
+                        <span>{measureResult.ground3d?.toFixed(3)} m</span>
+                      </div>
+                    </>
+                  )}
+                  {measureResult.cloudPoints !== undefined && (
+                    <>
+                      <div className="measure-divider" />
+                      <div className="measure-row">
+                        <span className="measure-lbl">Cloud pts</span>
+                        <span>{measureResult.cloudPoints.toLocaleString()}</span>
+                      </div>
+                      <div className="measure-row">
+                        <span className="measure-lbl">Z min / max</span>
+                        <span>{measureResult.cloudMin?.toFixed(2)} / {measureResult.cloudMax?.toFixed(2)} m</span>
+                      </div>
+                      <div className="measure-row">
+                        <span className="measure-lbl">Z mean</span>
+                        <span>{measureResult.cloudMean?.toFixed(2)} m</span>
+                      </div>
+                      <div className="measure-row">
+                        <span className="measure-lbl">Length</span>
+                        <span>{measureResult.cloudLength?.toFixed(2)} m</span>
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+            </section>
+
+            <div className="divider" />
+
+            {/* Railway Analysis */}
+            <section className="tool-section">
+              <div className="section-header">
+                <div className="section-label">Railway Analysis</div>
+              </div>
+              <div className="coming-soon">
+                <div className="coming-soon-tools">
+                  <span>Corridor</span>
+                  <span>Clearance</span>
+                  <span>Export</span>
+                </div>
+                <div className="coming-soon-note">Backend endpoints in development</div>
+              </div>
+            </section>
+
+            <div className="divider" />
+
+            <div className={`status-bar status-${status}`}>
+              <span className={`status-dot dot-${status}`} />
+              <span className="status-text">{message}</span>
+            </div>
+          </div>
+        )}
+      </aside>
+    </div>
+  );
+}

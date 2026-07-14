@@ -1,0 +1,35 @@
+﻿# Large local datasets
+data/
+Download/
+
+# Frontend dependencies and outputs
+**/node_modules/
+**/dist/
+**/build/
+.vite/
+
+# Python cache and environments
+**/__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime files
+*.log
+*.tmp
+*.temp
+.cache/
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example

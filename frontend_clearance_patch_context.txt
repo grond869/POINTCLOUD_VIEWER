@@ -1,0 +1,196 @@
+﻿===== STATE AREA 100-135 =====
+ 100:   const basemapIdsRef=useRef<string[]>([]);
+ 101:   const xsMarkersRef=useRef<maplibregl.Marker[]>([]);
+ 102: 
+ 103:   const [panelOpen,setPanelOpen]=useState(true);
+ 104:   const [bboxUrl,setBboxUrl]=useState(DEFAULT_BBOX);
+ 105:   const [catalog,setCatalog]=useState<any[]>([]);
+ 106:   const [selDs,setSelDs]=useState("");
+ 107:   const [checked,setChecked]=useState<string[]>([]);
+ 108:   const [status,setStatus]=useState<ViewerStatus>("idle");
+ 109:   const [msg,setMsg]=useState("Initializing...");
+ 110:   const [basemap,setBasemap]=useState<BasemapMode>("dark");
+ 111:   const [colorScheme,setColorScheme]=useState("rgb");
+ 112:   const [activeMode,setActiveMode]=useState<ActiveMode>("none");
+ 113:   const [msrType,setMsrType]=useState<MeasureType>("length");
+ 114:   const [msrPts,setMsrPts]=useState<MP[]>([]);
+ 115:   const [msrResult,setMsrResult]=useState("");
+ 116:   const [xsPts,setXsPts]=useState<{lon:number,lat:number}[]>([]);
+ 117:   const [xsProfile,setXsProfile]=useState<{d:number,z:number}[]>([]);
+ 118:   const [xsLoading,setXsLoading]=useState(false);
+ 119: 
+ 120:   const activeModeRef=useRef<ActiveMode>("none");
+ 121:   const lidarPickRef=useRef<any>(null);
+ 122:   const msrTypeRef=useRef<MeasureType>("length");
+ 123:   const selDsRef=useRef("");
+ 124:   const xsPtsRef=useRef<{lon:number,lat:number}[]>([]);
+ 125:   useEffect(()=>{activeModeRef.current=activeMode;},[activeMode]);
+ 126:   useEffect(()=>{msrTypeRef.current=msrType;},[msrType]);
+ 127:   useEffect(()=>{selDsRef.current=selDs;},[selDs]);
+ 128:   useEffect(()=>{xsPtsRef.current=xsPts;},[xsPts]);
+ 129: 
+ 130:   // Map init
+ 131:   useEffect(()=>{
+ 132:     if (!mapContainerRef.current||mapRef.current) return;
+ 133:     const map=new maplibregl.Map({
+ 134:       container:mapContainerRef.current,
+ 135:       style:"https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json",
+
+===== CLICK HANDLER 340-405 =====
+ 340:   },[]);
+ 341:   // Click handler
+ 342:   useEffect(()=>{
+ 343:     const map=mapRef.current; if(!map) return;
+ 344: 
+ 345:     const canvas=map.getCanvas();
+ 346:     const container=map.getContainer();
+ 347: 
+ 348:     if(activeMode==="measure"||activeMode==="xsection"){
+ 349:       canvas.style.cursor="crosshair";
+ 350:       container.style.cursor="crosshair";
+ 351:       try{map.dragPan.disable();}catch{}
+ 352:     }else{
+ 353:       canvas.style.cursor="grab";
+ 354:       container.style.cursor="grab";
+ 355:       try{map.dragPan.enable();}catch{}
+ 356:     }
+ 357: 
+ 358:     const onClick=async(e:MapMouseEvent)=>{
+ 359:       const mode=activeModeRef.current;
+ 360: 
+ 361:       if(mode==="measure"){ return; }
+ 362: 
+ 363:       if(mode==="xsection"){
+ 364:         const lon=e.lngLat.lng;
+ 365:         const lat=e.lngLat.lat;
+ 366:         const cur=xsPtsRef.current;
+ 367:         const mk=new maplibregl.Marker({color:"#38bdf8"}).setLngLat([lon,lat]).addTo(map);
+ 368:         xsMarkersRef.current.push(mk);
+ 369:         const next=[...cur,{lon,lat}];
+ 370:         xsPtsRef.current=next;
+ 371:         setXsPts(next);
+ 372:         if(next.length===2){
+ 373:           xsMarkersRef.current.forEach(m=>m.remove());xsMarkersRef.current=[];
+ 374:           setActiveMode("none");xsPtsRef.current=[];setXsPts([]);
+ 375:           doFetchXS(next[0],next[1]);
+ 376:         }
+ 377:       }
+ 378:     };
+ 379: 
+ 380:     map.on("click",onClick);
+ 381: 
+ 382:     return()=>{
+ 383:       map.off("click",onClick);
+ 384:       canvas.style.cursor="";
+ 385:       container.style.cursor="";
+ 386:       try{map.dragPan.enable();}catch{}
+ 387:     };
+ 388:   },[activeMode]);
+ 389: 
+ 390:   const doFetchXS=async(p1:{lon:number,lat:number},p2:{lon:number,lat:number})=>{
+ 391:     const dsId=selDsRef.current;
+ 392:     if(!dsId){setMsg("Select and load a dataset first (for Z data)");return;}
+ 393:     setXsLoading(true);
+ 394:     try{
+ 395:       const url=`${BACKEND}/cross_section?dataset_id=${dsId}&lon1=${p1.lon}&lat1=${p1.lat}&lon2=${p2.lon}&lat2=${p2.lat}`;
+ 396:       const r=await fetch(url);if(!r.ok) throw new Error();
+ 397:       const data=await r.json();
+ 398:       setXsProfile(data.profile);
+ 399:       setMsg(`XSection: ${data.line_length_m.toFixed(0)}m | ${data.points_used} pts`);
+ 400:     }catch{setMsg("Cross section failed. Load a dataset first.");}
+ 401:     setXsLoading(false);
+ 402:   };
+ 403: 
+ 404:   const setBasemapMode=(mode:BasemapMode)=>{
+ 405:     const map=mapRef.current;if(!map) return;
+
+===== EXPORT/FUNCTION AREA 485-520 =====
+ 485:     a.download="msr_"+msrType+"_"+Date.now()+".csv";
+ 486:     a.click();
+ 487:     URL.revokeObjectURL(a.href);
+ 488:   };
+ 489:   const exportMsrGeoJSON=()=>{
+ 490:     if(!msrPts.length) return;
+ 491:     const feats:any[]=msrPts.map((p,i)=>({type:"Feature",geometry:{type:"Point",coordinates:p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat]},properties:{idx:i+1,z:p.z,type:msrType}}));
+ 492:     if(msrType==="length"&&msrPts.length>=2) feats.push({type:"Feature",geometry:{type:"LineString",coordinates:msrPts.map(p=>p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat])},properties:{type:"line",result:msrResult}});
+ 493:     if(msrType!=="length"&&msrPts.length>=3){
+ 494:       const ring=[...msrPts.map(p=>p.z!=null?[p.lon,p.lat,p.z]:[p.lon,p.lat]),msrPts[0].z!=null?[msrPts[0].lon,msrPts[0].lat,msrPts[0].z]:[msrPts[0].lon,msrPts[0].lat]];
+ 495:       feats.push({type:"Feature",geometry:{type:"Polygon",coordinates:[ring]},properties:{type:msrType,result:msrResult}});
+ 496:     }
+ 497:     const blob=new Blob([JSON.stringify({type:"FeatureCollection",features:feats},null,2)],{type:"application/json"});
+ 498:     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`msr_${msrType}_${Date.now()}.geojson`;a.click();
+ 499:   };
+ 500: 
+ 501:   const exportXSCSV=()=>{
+ 502:     if(!xsProfile.length) return;
+ 503:     const csv="distance_m,z_m\n"+xsProfile.map(p=>`${p.d},${p.z}`).join("\n");
+ 504:     const blob=new Blob([csv],{type:"text/csv"});
+ 505:     const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`xs_${Date.now()}.csv`;a.click();
+ 506:   };
+ 507: 
+ 508:   const setView=(mode:"top"|"oblique"|"north")=>{
+ 509:     const map=mapRef.current;if(!map) return;
+ 510:     if(mode==="top") map.easeTo({pitch:0,bearing:0,duration:500});
+ 511:     if(mode==="oblique") map.easeTo({pitch:65,duration:500});
+ 512:     if(mode==="north") map.easeTo({bearing:0,duration:500});
+ 513:   };
+ 514: 
+ 515:   return (
+ 516:     <div className={`viewer-shell ${panelOpen?"":"panel-closed"}`}>
+ 517:       <main className="map-wrap"><div ref={mapContainerRef} className="map-container"/></main>
+ 518:       <aside className="sidebar">
+ 519:         <button className="drawer-toggle" onClick={()=>setPanelOpen(!panelOpen)}>{panelOpen?">":"<"}</button>
+ 520:         {panelOpen&&(
+
+===== TOOL PANEL 610-660 =====
+ 610:                   {msrPts.map((p,i)=>(
+ 611:                     <div key={i} className="mpt-row">
+ 612:                       <span className="mpt-idx">#{i+1}</span>
+ 613:                       <span className="mpt-coord">{p.lon.toFixed(5)},{p.lat.toFixed(5)}</span>
+ 614:                       <span className="mpt-z">{p.z!=null?`${p.z.toFixed(3)}m`:"—"}</span>
+ 615:                     </div>
+ 616:                   ))}
+ 617:                 </div>
+ 618:               )}
+ 619:             </section>
+ 620:             <div className="divider"/>
+ 621: 
+ 622:             <section className="tool-section">
+ 623:               <div className="section-header">
+ 624:                 <div className="section-label">Railway Analysis</div>
+ 625:               </div>
+ 626: 
+ 627:               <div className="ra-tool">
+ 628:                 <div className="ra-tool-header">
+ 629:                   <span className="ra-tool-name">Cross Section</span>
+ 630:                   <button
+ 631:                     className={activeMode==="xsection"?"btn btn-active btn-sm":"btn btn-sm"}
+ 632:                     onClick={()=>{setActiveMode("xsection");setXsPts([]);xsPtsRef.current=[];setXsProfile([]);setMsg("Click 2 points on map...");}}>
+ 633:                     {activeMode==="xsection"?`${xsPts.length}/2`:"Draw"}
+ 634:                   </button>
+ 635:                 </div>
+ 636:                 {xsLoading&&<div className="ra-note">Computing...</div>}
+ 637:                 {xsProfile.length>0&&(
+ 638:                   <>
+ 639:                     <ElevChart data={xsProfile}/>
+ 640:                     <div className="btn-group mt-xs">
+ 641:                       <button className="btn btn-sm" onClick={exportXSCSV}>CSV</button>
+ 642:                       <button className="btn btn-sm" onClick={()=>{setXsProfile([]);setXsPts([]);}}>Clear</button>
+ 643:                     </div>
+ 644:                   </>
+ 645:                 )}
+ 646:               </div>
+ 647: 
+ 648:               <div className="coming-soon mt-xs">
+ 649:                 <div className="coming-soon-tools">
+ 650:                   <span>Corridor</span><span>Clearance</span><span>Drawing</span><span>E57</span>
+ 651:                 </div>
+ 652:                 <div className="coming-soon-note">Next steps</div>
+ 653:               </div>
+ 654:             </section>
+ 655:             <div className="divider"/>
+ 656: 
+ 657:             <div className={`status-bar status-${status}`}>
+ 658:               <span className={`status-dot dot-${status}`}/>
+ 659:               <span className="status-text">{msg}</span>
+ 660:             </div>
