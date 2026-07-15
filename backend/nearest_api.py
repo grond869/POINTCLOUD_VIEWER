@@ -1,6 +1,6 @@
-﻿from pathlib import Path
 import re
 from typing import Dict, Any
+from pathlib import Path
 
 import math
 import numpy as np
@@ -11,9 +11,7 @@ from fastapi.responses import Response
 from scipy.spatial import cKDTree
 from pyproj import Transformer
 
-ROOT = Path(r"C:\Users\MONSTER\Desktop\POINTCLOUD_VIEWER")
-SAMPLE_DIR = ROOT / "data" / "data" / "catalog" / "nearest_samples"
-DATA_DIR   = ROOT / "data" / "data"
+from config import DATA_DIR, SAMPLE_DIR, MANIFEST_PATH
 
 app = FastAPI(title="POINTCLOUD_VIEWER Dataset Nearest Point API")
 
@@ -138,8 +136,6 @@ def nearest(dataset_id: str = Query(...), lon: float = Query(...), lat: float = 
         },
         "sample": {"rows": idxdata["rows"], "csv": idxdata["csv"]}
     }
-
-MANIFEST_PATH = ROOT / "data" / "data" / "catalog" / "manifest.json"
 
 @app.get("/geojson/datasets")
 def geojson_datasets():

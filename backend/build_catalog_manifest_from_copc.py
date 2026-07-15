@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
 import laspy
+from config import ROOT
 
-ROOT = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER")
-DISPLAY_DIR = ROOT / "data" / "catalog" / "pointclouds" / "display"
-ANALYSIS_DIR = ROOT / "data" / "catalog" / "pointclouds" / "analysis"
-QA_DIR = ROOT / "data" / "catalog" / "pointclouds" / "qa"
-OUT = ROOT / "data" / "catalog" / "manifest.json"
+# Updated directories based on standard project structure
+DATA_ROOT = ROOT / "data" / "catalog"
+DISPLAY_DIR = DATA_ROOT / "pointclouds" / "display"
+ANALYSIS_DIR = DATA_ROOT / "pointclouds" / "analysis"
+QA_DIR = DATA_ROOT / "pointclouds" / "qa"
+OUT = DATA_ROOT / "manifest.json"
 
 OUT.parent.mkdir(parents=True, exist_ok=True)
 

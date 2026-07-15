@@ -1,9 +1,7 @@
 from pathlib import Path
 import json
 import laspy
-
-IN_DIR = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\data\POINTCLOUD")
-OUT_JSON = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER\data\POINTCLOUD_AUDIT.json")
+from config import IN_DIR, OUT_JSON
 
 exts_pc = {".las", ".laz"}
 exts_meta = {".xml", ".geojson", ".json"}

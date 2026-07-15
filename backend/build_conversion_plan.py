@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
-
-ROOT = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER")
+from config import ROOT
 
 RAW_DIR = ROOT / "data" / "POINTCLOUD"
 DISPLAY_DIR = ROOT / "data" / "catalog" / "pointclouds" / "display"

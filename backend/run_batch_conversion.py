@@ -2,8 +2,7 @@ import json
 import subprocess
 from pathlib import Path
 from datetime import datetime
-
-ROOT = Path(r"C:\Users\ahmet.kurt\Desktop\POINTCLOUD_VIEWER")
+from config import ROOT
 
 PLAN = ROOT / "data" / "catalog" / "conversion_plan.json"
 PIPE_DIR = ROOT / "backend" / "pdal_pipelines" / "batch"
